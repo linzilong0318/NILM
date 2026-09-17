@@ -1,0 +1,5 @@
+DRC Rules Export File for PCB: C:\project\NB2LE-ZT\NB2LE-80ZT-1PN-TF V4 - AMD2512\8599L1752-NB2LE-80ZTC-1PN-V1.0_PNLx2.PcbDoc
+RuleKind=SolderMaskExpansion|RuleName=SolderMaskExpansion|Scope=Board|Minimum=4.00
+RuleKind=Width|RuleName=Width|Scope=Board|Minimum=10.00
+RuleKind=Clearance|RuleName=Clearance|Scope=Board|Minimum=10.00
+RuleKind=ShortCircuit|RuleName=ShortCircuit|Scope=Board|Allowed=0

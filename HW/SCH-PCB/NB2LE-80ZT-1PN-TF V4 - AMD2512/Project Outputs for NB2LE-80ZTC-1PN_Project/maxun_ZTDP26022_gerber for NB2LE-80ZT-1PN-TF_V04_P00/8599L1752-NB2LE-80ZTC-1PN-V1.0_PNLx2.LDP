@@ -1,0 +1,3 @@
+Layer Pairs Export File for PCB: C:\project\NB2LE-ZT\NB2LE-80ZT-1PN-TF V4 - AMD2512\8599L1752-NB2LE-80ZTC-1PN-V1.0_PNLx2.PcbDoc
+LayersSetName=Top_Bot_Thru_Holes|DrillFile=8599l1752-nb2le-80ztc-1pn-v1.0_pnlx2-roundholes.txt|DrillLayers=gtl,g1,g2,gbl
+LayersSetName=Top_Bot_Slot_Holes|DrillFile=8599l1752-nb2le-80ztc-1pn-v1.0_pnlx2-slotholes.txt|DrillLayers=gtl,g1,g2,gbl
