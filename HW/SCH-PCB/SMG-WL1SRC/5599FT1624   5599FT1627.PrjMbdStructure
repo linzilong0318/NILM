@@ -1,0 +1,4 @@
+Record=DiagramHierarchy|SourceDocument=P000_TOP.MbsDoc|Kind=Multi-board Schematic Module|Designator=4G|Source=4G\5599FT1626.PrjPcb
+Record=SubProject|SourceDocument=P000_TOP.MbsDoc|ProjectPath=4G\5599FT1626.PrjPcb
+Record=DiagramHierarchy|SourceDocument=P000_TOP.MbsDoc|Kind=Multi-board Schematic Module|Designator=MAIN|Source=MAIN\5599FT1625  5599FT1628.PrjPcb
+Record=SubProject|SourceDocument=P000_TOP.MbsDoc|ProjectPath=MAIN\5599FT1625  5599FT1628.PrjPcb
