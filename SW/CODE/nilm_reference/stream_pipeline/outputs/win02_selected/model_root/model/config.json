@@ -1,0 +1,22 @@
+{
+  "num_classes": 18,
+  "cnn_modes": [
+    "3cyc"
+  ],
+  "cnn_input": "1ch: 电压过零对齐电流波形 (single=中间单周期, avg=3周期平均)",
+  "wave_len": 144,
+  "features": [
+    "h3_abs",
+    "phase3",
+    "vi_major_axis_angle",
+    "phase5",
+    "h5_abs",
+    "y1_imag_norm",
+    "p_active",
+    "v_rms",
+    "h8_abs",
+    "hr3",
+    "hr10"
+  ],
+  "note": "设备级(负载种类)识别; 滑窗数据集; 事件检测v5; 相位增强"
+}

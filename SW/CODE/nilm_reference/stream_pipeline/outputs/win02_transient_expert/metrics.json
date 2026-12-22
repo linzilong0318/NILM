@@ -1,0 +1,334 @@
+{
+  "main": {
+    "event": {
+      "accuracy": 0.7760416666666666,
+      "f1_macro": 0.6880799887842142,
+      "f1_weighted": 0.7916020319849545,
+      "n_events": 192
+    },
+    "recording": {
+      "accuracy": 0.8,
+      "f1_macro": 0.7064646464646465,
+      "f1_weighted": 0.7964790764790765,
+      "n_rec": 35
+    }
+  },
+  "tr_only": {
+    "expert_only": {
+      "accuracy": 0.5463917525773195,
+      "f1_macro": 0.4219561976837518,
+      "f1_weighted": 0.5621936385333659,
+      "n_events": 97
+    },
+    "alpha_0.1": {
+      "event": {
+        "accuracy": 0.7760416666666666,
+        "f1_macro": 0.6861941530903289,
+        "f1_weighted": 0.7889959285661576,
+        "n_events": 192
+      },
+      "recording": {
+        "accuracy": 0.8,
+        "f1_macro": 0.7064646464646465,
+        "f1_weighted": 0.7964790764790765,
+        "n_rec": 35
+      }
+    },
+    "alpha_0.2": {
+      "event": {
+        "accuracy": 0.78125,
+        "f1_macro": 0.6890983302902808,
+        "f1_weighted": 0.7890993804741869,
+        "n_events": 192
+      },
+      "recording": {
+        "accuracy": 0.8,
+        "f1_macro": 0.7064646464646465,
+        "f1_weighted": 0.7964790764790765,
+        "n_rec": 35
+      }
+    },
+    "alpha_0.3": {
+      "event": {
+        "accuracy": 0.7708333333333334,
+        "f1_macro": 0.6775818137737643,
+        "f1_weighted": 0.7786170231168296,
+        "n_events": 192
+      },
+      "recording": {
+        "accuracy": 0.7714285714285715,
+        "f1_macro": 0.6812698412698411,
+        "f1_weighted": 0.7655328798185941,
+        "n_rec": 35
+      }
+    },
+    "alpha_0.5": {
+      "event": {
+        "accuracy": 0.7552083333333334,
+        "f1_macro": 0.6540435312881133,
+        "f1_weighted": 0.7631285767895676,
+        "n_events": 192
+      },
+      "recording": {
+        "accuracy": 0.7714285714285715,
+        "f1_macro": 0.6812698412698411,
+        "f1_weighted": 0.7655328798185941,
+        "n_rec": 35
+      }
+    },
+    "gate_0.1": {
+      "event": {
+        "accuracy": 0.7708333333333334,
+        "f1_macro": 0.6838412119138584,
+        "f1_weighted": 0.7860547520955694,
+        "n_events": 192
+      },
+      "recording": {
+        "accuracy": 0.8,
+        "f1_macro": 0.7064646464646465,
+        "f1_weighted": 0.7964790764790765,
+        "n_rec": 35
+      }
+    },
+    "gate_0.2": {
+      "event": {
+        "accuracy": 0.7760416666666666,
+        "f1_macro": 0.6848248260167765,
+        "f1_weighted": 0.7864284403032468,
+        "n_events": 192
+      },
+      "recording": {
+        "accuracy": 0.8,
+        "f1_macro": 0.7064646464646465,
+        "f1_weighted": 0.7964790764790765,
+        "n_rec": 35
+      }
+    },
+    "gate_0.3": {
+      "event": {
+        "accuracy": 0.78125,
+        "f1_macro": 0.6890983302902808,
+        "f1_weighted": 0.7890993804741869,
+        "n_events": 192
+      },
+      "recording": {
+        "accuracy": 0.8,
+        "f1_macro": 0.7064646464646465,
+        "f1_weighted": 0.7964790764790765,
+        "n_rec": 35
+      }
+    }
+  },
+  "tr_power": {
+    "expert_only": {
+      "accuracy": 0.5360824742268041,
+      "f1_macro": 0.429047619047619,
+      "f1_weighted": 0.5590574374079529,
+      "n_events": 97
+    },
+    "alpha_0.1": {
+      "event": {
+        "accuracy": 0.7760416666666666,
+        "f1_macro": 0.6858175453453002,
+        "f1_weighted": 0.7916585930709275,
+        "n_events": 192
+      },
+      "recording": {
+        "accuracy": 0.8,
+        "f1_macro": 0.7064646464646465,
+        "f1_weighted": 0.7964790764790765,
+        "n_rec": 35
+      }
+    },
+    "alpha_0.2": {
+      "event": {
+        "accuracy": 0.7760416666666666,
+        "f1_macro": 0.6844482182717477,
+        "f1_weighted": 0.7890911048080166,
+        "n_events": 192
+      },
+      "recording": {
+        "accuracy": 0.8,
+        "f1_macro": 0.7064646464646465,
+        "f1_weighted": 0.7964790764790765,
+        "n_rec": 35
+      }
+    },
+    "alpha_0.3": {
+      "event": {
+        "accuracy": 0.7708333333333334,
+        "f1_macro": 0.680209441401392,
+        "f1_weighted": 0.7835438249186314,
+        "n_events": 192
+      },
+      "recording": {
+        "accuracy": 0.8,
+        "f1_macro": 0.7064646464646465,
+        "f1_weighted": 0.7964790764790765,
+        "n_rec": 35
+      }
+    },
+    "alpha_0.5": {
+      "event": {
+        "accuracy": 0.7552083333333334,
+        "f1_macro": 0.6588707209450243,
+        "f1_weighted": 0.7672461737864215,
+        "n_events": 192
+      },
+      "recording": {
+        "accuracy": 0.8,
+        "f1_macro": 0.7064646464646465,
+        "f1_weighted": 0.7964790764790765,
+        "n_rec": 35
+      }
+    },
+    "gate_0.1": {
+      "event": {
+        "accuracy": 0.7708333333333334,
+        "f1_macro": 0.6834646041688296,
+        "f1_weighted": 0.7887174166003392,
+        "n_events": 192
+      },
+      "recording": {
+        "accuracy": 0.8,
+        "f1_macro": 0.7064646464646465,
+        "f1_weighted": 0.7964790764790765,
+        "n_rec": 35
+      }
+    },
+    "gate_0.2": {
+      "event": {
+        "accuracy": 0.7760416666666666,
+        "f1_macro": 0.6844482182717477,
+        "f1_weighted": 0.7890911048080166,
+        "n_events": 192
+      },
+      "recording": {
+        "accuracy": 0.8,
+        "f1_macro": 0.7064646464646465,
+        "f1_weighted": 0.7964790764790765,
+        "n_rec": 35
+      }
+    },
+    "gate_0.3": {
+      "event": {
+        "accuracy": 0.7708333333333334,
+        "f1_macro": 0.680209441401392,
+        "f1_weighted": 0.7835438249186314,
+        "n_events": 192
+      },
+      "recording": {
+        "accuracy": 0.8,
+        "f1_macro": 0.7064646464646465,
+        "f1_weighted": 0.7964790764790765,
+        "n_rec": 35
+      }
+    }
+  },
+  "tr_compact": {
+    "expert_only": {
+      "accuracy": 0.6701030927835051,
+      "f1_macro": 0.5717178576940886,
+      "f1_weighted": 0.7047908946111385,
+      "n_events": 97
+    },
+    "alpha_0.1": {
+      "event": {
+        "accuracy": 0.78125,
+        "f1_macro": 0.6923534930577184,
+        "f1_weighted": 0.7942729721558948,
+        "n_events": 192
+      },
+      "recording": {
+        "accuracy": 0.8,
+        "f1_macro": 0.7064646464646465,
+        "f1_weighted": 0.7964790764790765,
+        "n_rec": 35
+      }
+    },
+    "alpha_0.2": {
+      "event": {
+        "accuracy": 0.78125,
+        "f1_macro": 0.6896523547208478,
+        "f1_weighted": 0.7892083377742626,
+        "n_events": 192
+      },
+      "recording": {
+        "accuracy": 0.8,
+        "f1_macro": 0.7064646464646465,
+        "f1_weighted": 0.7964790764790765,
+        "n_rec": 35
+      }
+    },
+    "alpha_0.3": {
+      "event": {
+        "accuracy": 0.7760416666666666,
+        "f1_macro": 0.6872033751290111,
+        "f1_weighted": 0.7861471132844665,
+        "n_events": 192
+      },
+      "recording": {
+        "accuracy": 0.8,
+        "f1_macro": 0.7064646464646465,
+        "f1_weighted": 0.7964790764790765,
+        "n_rec": 35
+      }
+    },
+    "alpha_0.5": {
+      "event": {
+        "accuracy": 0.765625,
+        "f1_macro": 0.6742859637905472,
+        "f1_weighted": 0.7787294033174145,
+        "n_events": 192
+      },
+      "recording": {
+        "accuracy": 0.8,
+        "f1_macro": 0.7064646464646465,
+        "f1_weighted": 0.7964790764790765,
+        "n_rec": 35
+      }
+    },
+    "gate_0.1": {
+      "event": {
+        "accuracy": 0.78125,
+        "f1_macro": 0.6923534930577184,
+        "f1_weighted": 0.7942729721558948,
+        "n_events": 192
+      },
+      "recording": {
+        "accuracy": 0.8,
+        "f1_macro": 0.7064646464646465,
+        "f1_weighted": 0.7964790764790765,
+        "n_rec": 35
+      }
+    },
+    "gate_0.2": {
+      "event": {
+        "accuracy": 0.78125,
+        "f1_macro": 0.6896523547208478,
+        "f1_weighted": 0.7892083377742626,
+        "n_events": 192
+      },
+      "recording": {
+        "accuracy": 0.8,
+        "f1_macro": 0.7064646464646465,
+        "f1_weighted": 0.7964790764790765,
+        "n_rec": 35
+      }
+    },
+    "gate_0.3": {
+      "event": {
+        "accuracy": 0.78125,
+        "f1_macro": 0.6896523547208478,
+        "f1_weighted": 0.7892083377742626,
+        "n_events": 192
+      },
+      "recording": {
+        "accuracy": 0.8,
+        "f1_macro": 0.7064646464646465,
+        "f1_weighted": 0.7964790764790765,
+        "n_rec": 35
+      }
+    }
+  }
+}

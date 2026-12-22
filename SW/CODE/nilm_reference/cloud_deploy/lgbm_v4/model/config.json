@@ -1,0 +1,73 @@
+{
+  "model_name": "nilm_lgbm_v4_11f_18c",
+  "model_version": "2026-12-21",
+  "model_type": "LightGBM multiclass",
+  "num_classes": 18,
+  "input_dim": 11,
+  "feature_names": [
+    "h3_abs",
+    "phase3",
+    "vi_major_axis_angle",
+    "phase5",
+    "h5_abs",
+    "y1_imag_norm",
+    "p_active",
+    "v_rms",
+    "h8_abs",
+    "hr3",
+    "hr10"
+  ],
+  "labels": [
+    "LED吸顶灯",
+    "LED灯",
+    "LED灯泡",
+    "LED筒灯",
+    "TCL电风扇",
+    "卤素灯",
+    "小熊养生壶",
+    "微蒸烤一体机",
+    "志高电煮锅",
+    "电饭煲",
+    "白炽灯",
+    "笔记本充电器",
+    "美的咖啡机",
+    "美的电磁炉",
+    "美的空气炸锅",
+    "苏泊尔电热水壶",
+    "荧光灯带镇流器",
+    "飞科吹风机"
+  ],
+  "unknown_threshold": 0.0,
+  "feature_definition": {
+    "h3_abs": "事件差分电流的 3 次谐波绝对幅值，单位与输入电流 ADC counts 一致",
+    "phase3": "事件差分电流 3 次谐波相位，弧度，要求电压上升过零对齐",
+    "vi_major_axis_angle": "V-I 轨迹主轴角，弧度；V/I 各自按最大绝对值归一化后做 PCA",
+    "phase5": "事件差分电流 5 次谐波相位，弧度，要求电压上升过零对齐",
+    "h5_abs": "事件差分电流的 5 次谐波绝对幅值，ADC counts",
+    "y1_imag_norm": "基波导纳虚部 / 基波导纳幅值，无量纲",
+    "p_active": "基波有功功率特征，原始 V*I 的 counts^2 量纲，不是物理 W",
+    "v_rms": "事件后电压段 RMS，ADC counts",
+    "h8_abs": "事件差分电流的 8 次谐波绝对幅值，ADC counts",
+    "hr3": "3 次谐波含有率 h3_abs / h1_abs，无量纲",
+    "hr10": "10 次谐波含有率 h10_abs / h1_abs，无量纲"
+  },
+  "input_window": {
+    "sample_rate_hz": 7200,
+    "power_frequency_hz": 50,
+    "period_samples": 144,
+    "pre_window": "事件前 [event-1.2s, event-1.0s)",
+    "post_window": "事件后 [event+1.0s, event+1.2s)",
+    "alignment": "pre/post 分别按电压上升过零点对齐",
+    "differential_current": "i_diff = sign * (i_post - i_pre)，on: sign=+1，off: sign=-1",
+    "voltage_reference": "使用对齐后的 v_post 作为参考电压"
+  },
+  "training_data": "95 个单支线单负载录制，0.2 s 差分窗，设备级 18 类；与 nilm_c_v4 LGBM-only 模型一致",
+  "notes": [
+    "模型输入是 11 维差分特征，不是原始电压电流波形，也不是稳态绝对特征",
+    "h3_abs/h5_abs/h8_abs/v_rms/p_active 依赖 ADC 计数尺度；云端前端若增益不同，需要重标定或重训",
+    "phase3/phase5 依赖电压上升过零对齐；未对齐时相位特征无意义",
+    "模型为闭集 18 类，未知负载会被归到某一已知类；可将 confidence 与 unknown_threshold 比较后标记未知",
+    "模型只输出设备类别，不输出物理功率；物理功率需由上游事件检测/标定链路提供",
+    "度量单位均为未标定/原始 ADC 口径，不能直接当作物理 V/A/W 使用"
+  ]
+}

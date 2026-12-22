@@ -1,0 +1,166 @@
+﻿python : WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+At line:15 char:2294
++ ... pgrep\bin'; python -u train_new_lgbm_cnn_v2.py --features all --merge ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (WARNING: All lo...itten to STDERR:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+I0000 00:00:1797412904.386096   14592 port.cc:153] oneDNN custom operations are on. You may see slightly different nume
+rical results due to floating-point round-off errors from different computation orders. To turn them off, set the envir
+onment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797412908.060017   14592 port.cc:153] oneDNN custom operations are on. You may see slightly different nume
+rical results due to floating-point round-off errors from different computation orders. To turn them off, set the envir
+onment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+步骤1: 构建滑窗数据集 (全部非待机录制)
+加载缓存: 1284 个窗口 / 81 个文件
+已按设备合并模式/档位 -> 18 类
+窗口 1284, 文件 81, 标签 18
+label
+LED吸顶灯     12
+飞科吹风机      12
+LED灯        8
+白炽灯         8
+TCL电风扇      6
+笔记本充电器      5
+卤素灯         4
+LED筒灯       4
+志高电煮锅       4
+小熊养生壶       3
+苏泊尔电热水壶     3
+美的电磁炉       2
+LED灯泡       2
+电饭煲         2
+荧光灯带镇流器     2
+美的咖啡机       2
+微蒸烤一体机      1
+美的空气炸锅      1
+
+步骤2: LGBM 分组 CV (特征集=all, 59 维)
+D:\Miniforge\Lib\site-packages\lightgbm\engine.py:172: UserWarning: Found `n_estimators` in params. Will use it instead
+ of argument
+  _log_warning(f"Found `{alias}` in params. Will use it instead of argument")
+D:\Miniforge\Lib\site-packages\lightgbm\engine.py:172: UserWarning: Found `n_estimators` in params. Will use it instead
+ of argument
+  _log_warning(f"Found `{alias}` in params. Will use it instead of argument")
+D:\Miniforge\Lib\site-packages\lightgbm\engine.py:172: UserWarning: Found `n_estimators` in params. Will use it instead
+ of argument
+  _log_warning(f"Found `{alias}` in params. Will use it instead of argument")
+D:\Miniforge\Lib\site-packages\lightgbm\engine.py:172: UserWarning: Found `n_estimators` in params. Will use it instead
+ of argument
+  _log_warning(f"Found `{alias}` in params. Will use it instead of argument")
+D:\Miniforge\Lib\site-packages\lightgbm\engine.py:172: UserWarning: Found `n_estimators` in params. Will use it instead
+ of argument
+  _log_warning(f"Found `{alias}` in params. Will use it instead of argument")
+LGBM     录制级: acc=0.7848 F1m=0.6660 F1w=0.7700 (79/81 录制可评估)
+[LGBM] 关注类录制级:
+  TCL电风扇: 6/6
+  笔记本充电器: 5/5
+
+步骤3: 1DCNN 分组 CV (输入=single, 单通道波形, 相位增强)
+WARNING:tensorflow:From D:\Miniforge\Lib\site-packages\keras\src\backend\common\global_state.py:82: The name tf.reset_d
+efault_graph is deprecated. Please use tf.compat.v1.reset_default_graph instead.
+
+WARNING:tensorflow:5 out of the last 18 calls to <function TensorFlowTrainer.make_predict_function.<locals>.one_step_on
+_data_distributed at 0x00000166174459E0> triggered tf.function retracing. Tracing is expensive and the excessive number
+ of tracings could be due to (1) creating @tf.function repeatedly in a loop, (2) passing tensors with different shapes,
+ (3) passing Python objects instead of tensors. For (1), please define your @tf.function outside of the loop. For (2), 
+@tf.function has reduce_retracing=True option that can avoid unnecessary retracing. For (3), please refer to https://ww
+w.tensorflow.org/guide/function#controlling_retracing and https://www.tensorflow.org/api_docs/python/tf/function for  m
+ore details.
+CNN_single 录制级: acc=0.7342 F1m=0.6428 F1w=0.7297 (79/81 录制可评估)
+
+步骤4: 加权融合 (LGBM + CNN_single)
+Fusion_single_0.5 录制级: acc=0.8101 F1m=0.7026 F1w=0.7968 (79/81 录制可评估)
+[Fusion_single0.5] 关注类录制级:
+  TCL电风扇: 6/6
+  笔记本充电器: 5/5
+Fusion_single_0.7 录制级: acc=0.8354 F1m=0.7317 F1w=0.8154 (79/81 录制可评估)
+[Fusion_single0.7] 关注类录制级:
+  TCL电风扇: 6/6
+  笔记本充电器: 5/5
+
+融合(single 0.7/0.3)录制级分类报告:
+              precision    recall  f1-score   support
+
+      LED吸顶灯       0.92      1.00      0.96        12
+        LED灯       1.00      0.75      0.86         8
+       LED灯泡       1.00      1.00      1.00         2
+       LED筒灯       0.57      1.00      0.73         4
+      TCL电风扇       1.00      1.00      1.00         6
+         卤素灯       0.75      0.75      0.75         4
+       小熊养生壶       0.00      0.00      0.00         3
+       志高电煮锅       0.80      1.00      0.89         4
+         电饭煲       0.00      0.00      0.00         2
+         白炽灯       0.75      0.75      0.75         8
+      笔记本充电器       1.00      1.00      1.00         5
+       美的咖啡机       1.00      1.00      1.00         2
+       美的电磁炉       0.00      0.00      0.00         2
+     苏泊尔电热水壶       0.75      1.00      0.86         3
+     荧光灯带镇流器       1.00      1.00      1.00         2
+       飞科吹风机       0.92      0.92      0.92        12
+
+   micro avg       0.86      0.84      0.85        79
+   macro avg       0.72      0.76      0.73        79
+weighted avg       0.81      0.84      0.82        79
+
+Fusion_single_0.8 录制级: acc=0.8228 F1m=0.6942 F1w=0.7902 (79/81 录制可评估)
+[Fusion_single0.8] 关注类录制级:
+  TCL电风扇: 6/6
+  笔记本充电器: 5/5
+
+步骤3: 1DCNN 分组 CV (输入=avg, 单通道波形, 相位增强)
+WARNING:tensorflow:5 out of the last 17 calls to <function TensorFlowTrainer.make_predict_function.<locals>.one_step_on
+_data_distributed at 0x0000016616316520> triggered tf.function retracing. Tracing is expensive and the excessive number
+ of tracings could be due to (1) creating @tf.function repeatedly in a loop, (2) passing tensors with different shapes,
+ (3) passing Python objects instead of tensors. For (1), please define your @tf.function outside of the loop. For (2), 
+@tf.function has reduce_retracing=True option that can avoid unnecessary retracing. For (3), please refer to https://ww
+w.tensorflow.org/guide/function#controlling_retracing and https://www.tensorflow.org/api_docs/python/tf/function for  m
+ore details.
+CNN_avg  录制级: acc=0.6076 F1m=0.5116 F1w=0.6019 (79/81 录制可评估)
+
+步骤4: 加权融合 (LGBM + CNN_avg)
+Fusion_avg_0.5 录制级: acc=0.7722 F1m=0.6661 F1w=0.7705 (79/81 录制可评估)
+[Fusion_avg0.5] 关注类录制级:
+  TCL电风扇: 5/6  错判-> 白炽灯×1
+  笔记本充电器: 4/5  错判-> LED筒灯×1
+Fusion_avg_0.7 录制级: acc=0.7975 F1m=0.6872 F1w=0.7797 (79/81 录制可评估)
+[Fusion_avg0.7] 关注类录制级:
+  TCL电风扇: 5/6  错判-> 白炽灯×1
+  笔记本充电器: 5/5
+
+融合(avg 0.7/0.3)录制级分类报告:
+              precision    recall  f1-score   support
+
+      LED吸顶灯       0.92      1.00      0.96        12
+        LED灯       1.00      0.75      0.86         8
+       LED灯泡       1.00      1.00      1.00         2
+       LED筒灯       0.57      1.00      0.73         4
+      TCL电风扇       1.00      0.83      0.91         6
+         卤素灯       0.57      1.00      0.73         4
+       小熊养生壶       0.00      0.00      0.00         3
+       志高电煮锅       0.80      1.00      0.89         4
+         电饭煲       0.00      0.00      0.00         2
+         白炽灯       0.75      0.75      0.75         8
+      笔记本充电器       1.00      1.00      1.00         5
+       美的咖啡机       0.50      0.50      0.50         2
+       美的电磁炉       0.00      0.00      0.00         2
+     苏泊尔电热水壶       0.75      1.00      0.86         3
+     荧光灯带镇流器       1.00      1.00      1.00         2
+       飞科吹风机       0.90      0.75      0.82        12
+
+   micro avg       0.82      0.80      0.81        79
+   macro avg       0.67      0.72      0.69        79
+weighted avg       0.78      0.80      0.78        79
+
+Fusion_avg_0.8 录制级: acc=0.7848 F1m=0.6760 F1w=0.7628 (79/81 录制可评估)
+[Fusion_avg0.8] 关注类录制级:
+  TCL电风扇: 5/6  错判-> 白炽灯×1
+  笔记本充电器: 5/5
+
+步骤5: 全量重训最终模型
+D:\Miniforge\Lib\site-packages\lightgbm\engine.py:172: UserWarning: Found `n_estimators` in params. Will use it instead
+ of argument
+  _log_warning(f"Found `{alias}` in params. Will use it instead of argument")
+
+最终模型已保存: D:\Workspace\PythonSpace\NILM_仪表\nilm_reference\nilm_algorithm\models\saved\new_lgbm_cnn_v6_device

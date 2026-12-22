@@ -1,0 +1,1 @@
+{'input_layer': [7, 0], 'conv1d': [7, 0], 're_lu': [7, 0], 'max_pooling1d': [7, 0], 'conv1d_1': [5, 0], 're_lu_1': [5, 0], 'max_pooling1d_1': [5, 0], 'conv1d_2': [5, 0], 're_lu_2': [5, 0], 'average_pooling1d': [5, 0], 'flatten': [5, 0], 'dense': [2, 0], 're_lu_3': [3, 0], 'dense_1': [2, 0], 'softmax': [7, 0]}

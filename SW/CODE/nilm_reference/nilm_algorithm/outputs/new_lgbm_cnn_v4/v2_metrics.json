@@ -1,0 +1,14 @@
+{
+  "n_windows": 1284,
+  "n_recordings": 81,
+  "n_labels": 34,
+  "feature_set": "invgear",
+  "n_features": 49,
+  "results": {
+    "LGBM": {
+      "accuracy": 0.7857142857142857,
+      "f1_macro": 0.7500345065562458,
+      "f1_weighted": 0.7760997732426305
+    }
+  }
+}

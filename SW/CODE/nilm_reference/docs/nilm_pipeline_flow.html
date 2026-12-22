@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NILM 算法流程图 — 事件检测与负荷识别</title>
+<style>
+  :root{
+    --bg:#f3f6fb; --ink:#1e293b; --muted:#64748b; --line:#e2e8f0;
+    --blue:#2563eb; --blue-bg:#eff6ff;
+    --orange:#ea580c; --orange-bg:#fff7ed;
+    --purple:#7c3aed; --purple-bg:#f5f3ff;
+    --green:#059669; --green-bg:#ecfdf5;
+    --slate:#475569; --slate-bg:#f8fafc;
+    --card:#ffffff;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Microsoft YaHei","PingFang SC","Noto Sans SC",system-ui,sans-serif;
+    line-height:1.7; -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1180px;margin:0 auto;padding:0 20px 64px}
+  header{
+    background:linear-gradient(135deg,#0f172a 0%,#1e3a8a 60%,#1d4ed8 100%);
+    color:#fff; padding:38px 20px 30px;
+  }
+  header .inner{max-width:1140px;margin:0 auto}
+  h1{margin:0 0 6px;font-size:28px;letter-spacing:.5px}
+  .sub{color:#c7d2fe;font-size:15px;margin:0}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+  .chip{
+    background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);
+    color:#e0e7ff;border-radius:999px;padding:4px 12px;font-size:12.5px;
+  }
+  h2{font-size:19px;margin:0 0 4px}
+  h3{font-size:15.5px;margin:18px 0 10px;color:#334155}
+  h4{font-size:14px;margin:0 0 6px}
+  p{margin:8px 0}
+  .muted{color:var(--muted);font-size:13.5px}
+  code{
+    background:#f1f5f9;border:1px solid #e2e8f0;border-radius:4px;
+    padding:1px 6px;font-family:Consolas,"Cascadia Mono",monospace;font-size:12.8px;color:#0f172a;
+  }
+  .stage{
+    background:var(--card);border-radius:16px;margin:22px 0;padding:24px 28px;
+    box-shadow:0 6px 22px rgba(15,23,42,.06);border-top:4px solid var(--accent,var(--blue));
+  }
+  .stage.blue{--accent:var(--blue)}
+  .stage.orange{--accent:var(--orange)}
+  .stage.purple{--accent:var(--purple)}
+  .stage.green{--accent:var(--green)}
+  .stage.slate{--accent:var(--slate)}
+  .stage-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+  .idx{
+    width:30px;height:30px;border-radius:9px;background:var(--accent);color:#fff;
+    display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px;flex:none;
+  }
+  .tag{
+    margin-left:auto;font-size:12px;color:var(--accent);
+    background:var(--accent-bg,#f8fafc);border:1px solid currentColor;border-radius:999px;padding:2px 10px;
+  }
+  .blue .tag{background:var(--blue-bg)} .orange .tag{background:var(--orange-bg)}
+  .purple .tag{background:var(--purple-bg)} .green .tag{background:var(--green-bg)}
+  .slate .tag{background:var(--slate-bg)}
+  .flow{display:flex;align-items:stretch;flex-wrap:wrap;gap:0;margin-top:14px}
+  .fnode{
+    flex:1 1 130px;min-width:132px;background:#fff;border:1px solid var(--line);
+    border-radius:12px;padding:13px 12px;text-align:center;box-shadow:0 2px 8px rgba(15,23,42,.04);
+  }
+  .fnode b{display:block;font-size:14px;color:#0f172a}
+  .fnode span{display:block;font-size:12px;color:var(--muted);margin-top:3px}
+  .farrow{display:flex;align-items:center;justify-content:center;color:#94a3b8;font-size:18px;padding:0 7px;flex:none}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:12px}
+  .card{
+    background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;
+  }
+  .card.soft{background:var(--slate-bg)}
+  .card ul{margin:6px 0 0 18px;padding:0}
+  .card li{margin:4px 0}
+  .branches{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:12px 0}
+  .branch{
+    background:var(--orange-bg);border:1px solid #fed7aa;border-radius:12px;padding:14px 16px;
+  }
+  .branch h4{color:#9a3412}
+  .branch p{font-size:13px;color:#7c2d12;margin:4px 0}
+  .converge{
+    background:#fffbeb;border:1px dashed #f59e0b;border-radius:10px;
+    padding:10px 14px;text-align:center;font-size:13.5px;color:#92400e;
+  }
+  .arrowdown{
+    width:0;height:18px;border-left:2px dashed #cbd5e1;margin:6px auto;
+  }
+  .checks{list-style:none;margin:10px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:10px;counter-reset:chk}
+  .checks li{
+    position:relative;background:#f8fafc;border:1px solid var(--line);border-radius:10px;
+    padding:10px 12px 10px 42px;font-size:13.5px;
+  }
+  .checks li::before{
+    counter-increment:chk;content:counter(chk);
+    position:absolute;left:10px;top:10px;width:22px;height:22px;border-radius:50%;
+    background:var(--orange);color:#fff;font-size:12px;font-weight:700;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .post{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+  .post .card{border-left:3px solid var(--orange)}
+  table{width:100%;border-collapse:collapse;margin:10px 0;font-size:13.5px}
+  th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+  th{background:#f8fafc;color:#475569;font-weight:600}
+  .win{
+    display:flex;height:44px;border-radius:9px;overflow:hidden;border:1px solid var(--line);
+    margin:10px 0 6px;font-size:12px;
+  }
+  .win div{display:flex;align-items:center;justify-content:center;text-align:center;padding:0 8px}
+  .w-pre{background:#e0e7ff;color:#3730a3;flex:30}
+  .w-evt{background:#fecaca;color:#991b1b;flex:10;font-weight:700}
+  .w-post{background:#dcfce7;color:#166534;flex:30}
+  .w-note{background:#f8fafc;color:#64748b;flex:30}
+  .vec{
+    display:flex;gap:8px;flex-wrap:wrap;margin:10px 0;
+  }
+  .vec span{
+    background:var(--purple-bg);border:1px solid #ddd6fe;color:#5b21b6;
+    border-radius:8px;padding:8px 12px;font-family:Consolas,monospace;font-size:13px;
+  }
+  .formula{
+    background:#0f172a;color:#e2e8f0;border-radius:10px;padding:12px 16px;
+    font-family:Consolas,monospace;font-size:13px;overflow-x:auto;margin:10px 0;
+  }
+  .formula em{color:#93c5fd;font-style:normal}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:12px}
+  .stat{
+    border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:#fff;
+  }
+  .stat b{display:block;font-size:23px;color:var(--accent);line-height:1.2}
+  .stat span{font-size:12.5px;color:var(--muted)}
+  .note{
+    background:#fffbeb;border-left:4px solid #f59e0b;border-radius:8px;
+    padding:10px 14px;font-size:13px;color:#78350f;margin-top:12px;
+  }
+  .legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--muted);margin-top:10px}
+  .legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px}
+  footer{color:var(--muted);font-size:12.5px;text-align:center;padding:18px 20px 40px}
+  @media (max-width:860px){
+    .grid2,.post,.checks,.stats{grid-template-columns:1fr}
+    .branches{grid-template-columns:1fr}
+    .farrow{transform:rotate(90deg);padding:4px 0}
+    .flow{flex-direction:column}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="inner">
+    <h1>NILM 流式算法流程图</h1>
+    <p class="sub">事件检测 · 差分特征提取 · 负荷识别（单支线单通道，7200 Hz）</p>
+    <div class="chips">
+      <span class="chip">0.1 s 分箱（720 点）</span>
+      <span class="chip">4 等效瓦最小事件</span>
+      <span class="chip">34 个设备·模式标签</span>
+      <span class="chip">83 个模板</span>
+      <span class="chip">6 s 前瞻确认</span>
+      <span class="chip">功率为未标定等效瓦</span>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <!-- 0 总览 -->
+  <section class="stage blue">
+    <div class="stage-head">
+      <span class="idx">0</span>
+      <h2>总览：一条流的处理链路</h2>
+      <span class="tag">streaming</span>
+    </div>
+    <p class="muted">输入一帧 V/I 采样，内部按 0.1 s 分箱；事件确认后复用同一份分箱特征做识别，不重复做 FFT。</p>
+    <div class="flow">
+      <div class="fnode"><b>帧输入</b><span>720 点 / 0.1 s</span></div>
+      <div class="farrow">→</div>
+      <div class="fnode"><b>信号预处理</b><span>P / Q / RMS / HARM</span></div>
+      <div class="farrow">→</div>
+      <div class="fnode"><b>分箱缓冲</b><span>1800 bin 有界</span></div>
+      <div class="farrow">→</div>
+      <div class="fnode"><b>事件检测</b><span>v5 两阶段</span></div>
+      <div class="farrow">→</div>
+      <div class="fnode"><b>特征提取</b><span>ΔP / ΔQ / RMS / HARM</span></div>
+      <div class="farrow">→</div>
+      <div class="fnode"><b>负荷识别</b><span>模板最近邻</span></div>
+      <div class="farrow">→</div>
+      <div class="fnode"><b>输出</b><span>标签 + 功率</span></div>
+    </div>
+    <div class="legend">
+      <span><i style="background:#2563eb"></i>预处理</span>
+      <span><i style="background:#ea580c"></i>事件检测</span>
+      <span><i style="background:#7c3aed"></i>特征</span>
+      <span><i style="background:#059669"></i>识别</span>
+      <span><i style="background:#475569"></i>输出</span>
+    </div>
+  </section>
+
+  <!-- 1 预处理 -->
+  <section class="stage blue">
+    <div class="stage-head">
+      <span class="idx">1</span>
+      <h2>信号预处理：增量分箱 + 单频 DFT</h2>
+      <span class="tag">nilm_preprocess.c</span>
+    </div>
+    <div class="grid2">
+      <div class="card">
+        <h4>增量分箱</h4>
+        <ul>
+          <li>采样率 7200 Hz，每 720 点 = 5 个工频周期 = 0.1 s</li>
+          <li>每帧长度任意，内部攒满 720 点产出一个 bin</li>
+          <li>逐 bin 去直流：减去该 bin 的 V/I 均值</li>
+          <li>bin 时间戳取该 bin 首样本时间</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h4>Goertzel 单频 DFT</h4>
+        <ul>
+          <li>只算 50 / 150 / 250 / 350 Hz 四个频点（基波 + 3/5/7 次谐波）</li>
+          <li>无需完整 FFT，内存与算力开销小，适合嵌入式</li>
+          <li>复功率 <code>S = 0.5 · V1 · conj(I1) · POWER_SCALE</code></li>
+          <li><code>P = Re(S)</code>，<code>Q = Im(S)</code></li>
+          <li><code>RMS = sqrt(mean(i_ac²))</code></li>
+          <li><code>HARM = |I3| + |I5| + |I7|</code>（乘 2/N）</li>
+        </ul>
+      </div>
+    </div>
+    <div class="formula">
+      POWER_SCALE = 1 / (SU × SI) = 1 / (3214 × 7730) ≈ 4.028e-8
+      <br>P/Q 单位为<em>等效瓦</em>（未标定）；RMS/HARM 为原始 counts。
+    </div>
+    <p class="muted">检测与识别共用同一份分箱缓冲：检测使用去尖峰后的 P/Q/RMS，识别使用原始 bin 特征。</p>
+  </section>
+
+  <!-- 2 事件检测 -->
+  <section class="stage orange">
+    <div class="stage-head">
+      <span class="idx">2</span>
+      <h2>事件检测：v5 两阶段（宽检测 → 验证）</h2>
+      <span class="tag">nilm_detect.c</span>
+    </div>
+
+    <h3>前置：去尖峰与噪声估计</h3>
+    <div class="grid2">
+      <div class="card soft">
+        <h4>仅剔除孤立尖峰</h4>
+        <p>5 点中位数滤波；仅当单点偏离中位数超过 <code>4×|med| + 0.5</code> 时替换。避免把 ON 占空比 &gt; 50% 的方波整体压平。</p>
+      </div>
+      <div class="card soft">
+        <h4>自适应噪声</h4>
+        <p><code>σ = 1.4826 · MAD(ΔP) / √2</code>，下限 0.5 等效瓦。短窗差分阈值取 <code>max(3σ, 4 eqW)</code>。</p>
+      </div>
+    </div>
+
+    <h3>阶段 1：宽检测（高召回，三路取并集）</h3>
+    <div class="branches">
+      <div class="branch">
+        <h4>A. 短窗差分</h4>
+        <p>前后各 0.5 s（5 bin）中位数之差。</p>
+        <p>阈值：<code>max(3σ, 4 eqW)</code></p>
+        <p>触发后不应期 0.3 s，避免同一跳变反复检出。</p>
+      </div>
+      <div class="branch">
+        <h4>B. 长窗中位数差</h4>
+        <p>窗口最长 60 s，步长约为窗长的 1/6，用于捕捉缓慢爬升。</p>
+        <p>门槛：<code>|ΔP| ≥ 4 eqW</code></p>
+        <p>窗内取最大差分点作为精确候选 bin。</p>
+      </div>
+      <div class="branch">
+        <h4>C. CUSUM</h4>
+        <p>按 10 bin 降采样，30 点滚动中位数基线。</p>
+        <p><code>k=0.3，h=8</code></p>
+        <p>触发后要求局部极差 ≥ 4 eqW，过滤零功率漂移。</p>
+      </div>
+    </div>
+    <div class="converge">候选事件按 bin 去重，同 bin 保留 |score| 更大的检测方法</div>
+
+    <div class="arrowdown"></div>
+
+    <h3>阶段 2：验证 + 时间精化</h3>
+    <ol class="checks">
+      <li><b>时间回退</b>：候选点 ±2 s 内搜索最大稳态跳变，定位真实跳变沿</li>
+      <li><b>稳态窗</b>：前窗 <code>[j-30, j-10]</code>（1 s 跳变 + 2 s 稳态），后窗 <code>[j+10, j+30]</code></li>
+      <li><b>近端一致性</b>：跳变沿两侧 0.5 s 电平需与稳态中位数一致，容差 <code>max(4, 0.6|ΔP|)</code></li>
+      <li><b>窗内二次跳变</b>：半窗中位数差不得超过 <code>0.5|ΔP|</code></li>
+      <li><b>最小功率</b>：<code>|ΔP| ≥ 4 eqW</code>，跨零投切同样适用</li>
+      <li><b>零功率伪事件</b>：前后稳态都 &lt; 2 eqW 时剔除</li>
+      <li><b>稳态保持</b>：事件后紧邻 1 s 不得大幅回弹（排除毛刺）</li>
+      <li><b>谐波门槛</b>：仅 <code>|ΔP| &lt; 30 eqW</code> 时，要求 3/5/7 次谐波至少一路变化 &gt; 2σ</li>
+    </ol>
+
+    <div class="arrowdown"></div>
+
+    <h3>后处理：合并 → 状态门限 → 前瞻确认</h3>
+    <div class="post">
+      <div class="card">
+        <h4>WBF 合并</h4>
+        <p>同类型、bin 间距 &lt; 20（2 s）的事件按 <code>|ΔP|</code> 加权融合：</p>
+        <ul>
+          <li>时间戳 / bin / ΔP / ΔQ / ΔRMS 取加权平均</li>
+          <li>前/后稳态值取组内 |ΔP| 最大的成员</li>
+          <li>时间戳用 double 累加，避免浮点误差被 epoch 毫秒放大</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h4>状态门限</h4>
+        <p>跨零投切（前或后 &lt; 2 eqW）直接保留；</p>
+        <p>其余事件要求 <code>|ΔP| / max(|pre|, |post|, 1) ≥ 10%</code>，抑制高功率负载上的电压波动与温控抖动。</p>
+      </div>
+    </div>
+
+    <div class="note">
+      <b>流式确认策略</b>：检测每 1 s 运行一次；只输出位于 <code>总 bin − 60</code>（6 s 前瞻）之前的事件，保证后稳态窗和时间回退都已就绪；结束输入时 flush 尾部事件。跨窗口重检的同类事件在 1.5 s 内去重。
+    </div>
+  </section>
+
+  <!-- 3 特征提取 -->
+  <section class="stage purple">
+    <div class="stage-head">
+      <span class="idx">3</span>
+      <h2>特征提取：事件前后稳态差分</h2>
+      <span class="tag">nilm_recognize.c</span>
+    </div>
+    <div class="win">
+      <div class="w-pre">前稳态 3 s<br>[j-40, j-10]</div>
+      <div class="w-evt">事件<br>j</div>
+      <div class="w-post">后稳态 3 s<br>[j+10, j+40]</div>
+      <div class="w-note">1 s 跳变<br>settle</div>
+    </div>
+    <div class="vec">
+      <span>f1 = |ΔP|</span>
+      <span>f2 = |ΔQ|</span>
+      <span>f3 = max(pre_RMS, post_RMS)</span>
+      <span>f4 = max(pre_HARM, post_HARM)</span>
+    </div>
+    <div class="grid2">
+      <div class="card">
+        <h4>为什么 P/Q 用差分</h4>
+        <p>设备投切前 P/Q 接近 0，差分即设备运行态；on/off 方向不影响身份，取绝对值。</p>
+      </div>
+      <div class="card">
+        <h4>为什么 RMS/HARM 取 max</h4>
+        <p>模板存的是<strong>绝对稳态值</strong>，而待机背景 RMS 约 37~69 counts。若用 <code>|ΔRMS|</code>，每台设备的 RMS 会被背景扣低约 5%，导致 P 与 RMS 维度互相冲突（LED 暖光/白光曾因此误判）。取前后较大值后与模板量纲一致。</p>
+      </div>
+    </div>
+    <p class="muted">特征提取直接切片复用分箱缓冲，不重复做 FFT / 去直流。</p>
+  </section>
+
+  <!-- 4 负荷识别 -->
+  <section class="stage green">
+    <div class="stage-head">
+      <span class="idx">4</span>
+      <h2>负荷识别：归一化模板最近邻</h2>
+      <span class="tag">nilm_recognize.c</span>
+    </div>
+
+    <div class="grid2">
+      <div class="card">
+        <h4>模板库</h4>
+        <ul>
+          <li>34 个 <code>设备·模式</code> 标签，83 个模板</li>
+          <li>模板向量：<code>[P, |Q|, RMS, HARM]</code>（设备稳态值）</li>
+          <li>静态编译进 C 工程：<code>nilm_templates.c</code></li>
+          <li>按标签保留全部样本，识别时取最近样本</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h4>相对尺度归一化</h4>
+        <ul>
+          <li><code>sP = max(max|P|·0.35, 5)</code></li>
+          <li><code>sQ = max(max|Q|·0.5, 30)</code></li>
+          <li><code>sRMS = max(max RMS·0.35, 0.3)</code></li>
+          <li><code>sHARM = max(max HARM·0.5, 0.05)</code></li>
+          <li>大功率设备容忍更大绝对误差，小功率设备更敏感</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="formula">
+      d(label) = min<sub>template</sub> sqrt( (1/4) · Σ<sub>k=1..4</sub> ( (tpl<sub>k</sub> − f<sub>k</sub>) / s<sub>k</sub> )² )
+      <br>若 min d &gt; 0.85 → 判为<em>未知</em>；否则取最近模板的标签。
+    </div>
+
+    <table>
+      <tr><th>环节</th><th>设计</th><th>作用</th></tr>
+      <tr><td>P 尺度地板</td><td>5 等效瓦</td><td>让 4 W / 5 W 级 LED 在 P 维度可分，避免被大功率 LED 模板通吃</td></tr>
+      <tr><td>Q 尺度地板</td><td>30 等效瓦</td><td>避免高功率低 Q 设备的 Q 噪声被放大（惠普充电器、电风扇档位）</td></tr>
+      <tr><td>RMS/HARM</td><td>取 max(pre, post)</td><td>与模板绝对稳态值对齐，修复背景扣除造成的维度冲突</td></tr>
+      <tr><td>拒识</td><td>距离 &gt; 0.85</td><td>输出「未知」，避免强行归类</td></tr>
+    </table>
+  </section>
+
+  <!-- 5 输出与指标 -->
+  <section class="stage slate">
+    <div class="stage-head">
+      <span class="idx">5</span>
+      <h2>输出结果与当前指标</h2>
+      <span class="tag">nilm.h · main.c</span>
+    </div>
+    <div class="grid2">
+      <div class="card">
+        <h4>单事件输出结构</h4>
+        <ul>
+          <li><code>ts_ms</code>：事件时刻（epoch 毫秒）</li>
+          <li><code>event_type</code>：ON / OFF</li>
+          <li><code>label_id / label</code>：标签索引与名称（未知为 -1）</li>
+          <li><code>delta_p / pre_p / post_p</code>：等效瓦（未标定）</li>
+          <li><code>distance</code>：归一化模板距离</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h4>流式调度</h4>
+        <ul>
+          <li>每 0.1 s 产出一个 bin</li>
+          <li>每 1 s 运行一次检测</li>
+          <li>6 s 前瞻后确认事件</li>
+          <li>缓冲上限 1800 bin（180 s）；C 上下文约 112.9 KB</li>
+          <li>结束输入时 flush 尾部事件</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><b>0.943</b><span>事件检测 F1（95 场景，P=0.891 / R=1.000）</span></div>
+      <div class="stat"><b>0.995</b><span>负荷识别 F1（P=0.990 / R=1.000）</span></div>
+      <div class="stat"><b>48/48</b><span>C 版本 10 条数据中 8 个有真值文件全部识别正确</span></div>
+    </div>
+    <div class="note">
+      指标基于 LoadStatus 弱真值（±2 s 容差）。事件检测的 FP 主要来自弱真值未标注的真实内部功率阶跃（咖啡机泵/加热循环、LED 筒灯等）；识别残余 FP 同样来自弱真值漏标。功率始终为<strong>未标定等效瓦</strong>，仅用于相对比较与内部阈值。
+    </div>
+  </section>
+
+</div>
+
+<footer>
+  NILM 流式算法流程图 · 依据当前最新方案（v5 检测 + RMS/HARM 绝对稳态对齐 + P=5/Q=30 尺度地板）整理
+</footer>
+
+</body>
+</html>

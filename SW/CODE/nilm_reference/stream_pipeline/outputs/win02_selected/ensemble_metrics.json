@@ -1,0 +1,170 @@
+{
+  "freq>=4+freq>=3": {
+    "event": {
+      "accuracy": 0.75,
+      "f1_macro": 0.6678680350838884,
+      "f1_weighted": 0.7610905825781563,
+      "n_events": 192
+    },
+    "recording": {
+      "accuracy": 0.7714285714285715,
+      "f1_macro": 0.6812698412698411,
+      "f1_weighted": 0.7655328798185941,
+      "n_rec": 35
+    }
+  },
+  "freq>=4+freq>=3_prior_0.03": {
+    "event": {
+      "accuracy": 0.7760416666666666,
+      "f1_macro": 0.6880799887842142,
+      "f1_weighted": 0.7916020319849545,
+      "n_events": 192
+    },
+    "recording": {
+      "accuracy": 0.8,
+      "f1_macro": 0.7064646464646465,
+      "f1_weighted": 0.7964790764790765,
+      "n_rec": 35
+    }
+  },
+  "freq>=4+freq>=3_prior_0.05": {
+    "event": {
+      "accuracy": 0.7395833333333334,
+      "f1_macro": 0.6360460578029148,
+      "f1_weighted": 0.7531284441692615,
+      "n_events": 192
+    },
+    "recording": {
+      "accuracy": 0.7714285714285715,
+      "f1_macro": 0.666940836940837,
+      "f1_weighted": 0.7684518655947228,
+      "n_rec": 35
+    }
+  },
+  "freq>=4+freq>=3_prior_0.1": {
+    "event": {
+      "accuracy": 0.71875,
+      "f1_macro": 0.59394079464502,
+      "f1_weighted": 0.7268126546955772,
+      "n_events": 192
+    },
+    "recording": {
+      "accuracy": 0.7428571428571429,
+      "f1_macro": 0.6169408369408369,
+      "f1_weighted": 0.7398804370232942,
+      "n_rec": 35
+    }
+  },
+  "freq>=4+freq>=3+all60": {
+    "event": {
+      "accuracy": 0.765625,
+      "f1_macro": 0.6768328424578425,
+      "f1_weighted": 0.7698495069588821,
+      "n_events": 192
+    },
+    "recording": {
+      "accuracy": 0.8,
+      "f1_macro": 0.7064646464646465,
+      "f1_weighted": 0.7964790764790765,
+      "n_rec": 35
+    }
+  },
+  "freq>=4+freq>=3+all60_prior_0.03": {
+    "event": {
+      "accuracy": 0.7135416666666666,
+      "f1_macro": 0.586913536913537,
+      "f1_weighted": 0.7136365464490465,
+      "n_events": 192
+    },
+    "recording": {
+      "accuracy": 0.7428571428571429,
+      "f1_macro": 0.6169408369408369,
+      "f1_weighted": 0.7398804370232942,
+      "n_rec": 35
+    }
+  },
+  "freq>=4+freq>=3+all60_prior_0.05": {
+    "event": {
+      "accuracy": 0.7135416666666666,
+      "f1_macro": 0.586913536913537,
+      "f1_weighted": 0.7136365464490465,
+      "n_events": 192
+    },
+    "recording": {
+      "accuracy": 0.7428571428571429,
+      "f1_macro": 0.6169408369408369,
+      "f1_weighted": 0.7398804370232942,
+      "n_rec": 35
+    }
+  },
+  "freq>=4+freq>=3+all60_prior_0.1": {
+    "event": {
+      "accuracy": 0.71875,
+      "f1_macro": 0.5885869878407192,
+      "f1_weighted": 0.7167742669375133,
+      "n_events": 192
+    },
+    "recording": {
+      "accuracy": 0.7428571428571429,
+      "f1_macro": 0.6169408369408369,
+      "f1_weighted": 0.7398804370232942,
+      "n_rec": 35
+    }
+  },
+  "freq>=3+all60": {
+    "event": {
+      "accuracy": 0.7552083333333334,
+      "f1_macro": 0.6699067341924485,
+      "f1_weighted": 0.7673780430476859,
+      "n_events": 192
+    },
+    "recording": {
+      "accuracy": 0.7714285714285715,
+      "f1_macro": 0.6849999999999999,
+      "f1_weighted": 0.7676190476190476,
+      "n_rec": 35
+    }
+  },
+  "freq>=3+all60_prior_0.03": {
+    "event": {
+      "accuracy": 0.703125,
+      "f1_macro": 0.5803829246686389,
+      "f1_weighted": 0.7054732811429241,
+      "n_events": 192
+    },
+    "recording": {
+      "accuracy": 0.7142857142857143,
+      "f1_macro": 0.5954761904761904,
+      "f1_weighted": 0.7110204081632653,
+      "n_rec": 35
+    }
+  },
+  "freq>=3+all60_prior_0.05": {
+    "event": {
+      "accuracy": 0.703125,
+      "f1_macro": 0.581913536913537,
+      "f1_weighted": 0.7073865464490465,
+      "n_events": 192
+    },
+    "recording": {
+      "accuracy": 0.7142857142857143,
+      "f1_macro": 0.5954761904761904,
+      "f1_weighted": 0.7110204081632653,
+      "n_rec": 35
+    }
+  },
+  "freq>=3+all60_prior_0.1": {
+    "event": {
+      "accuracy": 0.703125,
+      "f1_macro": 0.581913536913537,
+      "f1_weighted": 0.7073865464490465,
+      "n_events": 192
+    },
+    "recording": {
+      "accuracy": 0.7142857142857143,
+      "f1_macro": 0.5954761904761904,
+      "f1_weighted": 0.7110204081632653,
+      "n_rec": 35
+    }
+  }
+}

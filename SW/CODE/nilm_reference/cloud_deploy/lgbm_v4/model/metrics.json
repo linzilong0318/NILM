@@ -1,0 +1,27 @@
+{
+  "features": [
+    "h3_abs",
+    "phase3",
+    "vi_major_axis_angle",
+    "phase5",
+    "h5_abs",
+    "y1_imag_norm",
+    "p_active",
+    "v_rms",
+    "h8_abs",
+    "hr3",
+    "hr10"
+  ],
+  "event": {
+    "accuracy": 0.75,
+    "f1_macro": 0.6576676707851634,
+    "f1_weighted": 0.7530760106291581,
+    "n_events": 192
+  },
+  "recording": {
+    "accuracy": 0.7714285714285715,
+    "f1_macro": 0.6812698412698411,
+    "f1_weighted": 0.7655328798185941,
+    "n_rec": 35
+  }
+}

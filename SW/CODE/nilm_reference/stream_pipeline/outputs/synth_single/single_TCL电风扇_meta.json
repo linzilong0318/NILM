@@ -1,0 +1,23 @@
+{
+  "name": "single_TCL电风扇",
+  "states": [
+    [
+      0,
+      []
+    ],
+    [
+      10,
+      [
+        "TCL电风扇"
+      ]
+    ],
+    [
+      20,
+      []
+    ]
+  ],
+  "total_s": 25.0,
+  "noise_std": 1.0,
+  "ref_v1_counts": 985817.8095620396,
+  "npz": "single_TCL电风扇.npz"
+}

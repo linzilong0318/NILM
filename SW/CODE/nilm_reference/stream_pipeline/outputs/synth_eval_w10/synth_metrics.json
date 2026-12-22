@@ -1,0 +1,248 @@
+{
+  "event": {
+    "tp": 24,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+  },
+  "out_envelope": {
+    "hit": 0,
+    "total": 6
+  },
+  "recognition": {
+    "accuracy": 1.0,
+    "n": 24
+  },
+  "scenarios": [
+    {
+      "scenario": "s1_kettle_led_coffee",
+      "total_s": 60.0,
+      "n_gt": 5,
+      "n_env": 3,
+      "n_det": 3,
+      "tp_env": 3,
+      "fn_env": 0,
+      "fp": 0,
+      "out_env_hit": 0,
+      "out_env_total": 2,
+      "init_label": "苏泊尔电热水壶",
+      "final_pred": [],
+      "final_gt": [],
+      "energy_gt_eqwh": 24.457,
+      "energy_pred_eqwh": 24.272,
+      "energy_rel_err": 0.008,
+      "per_device": [
+        {
+          "device": "LED吸顶灯",
+          "gt_eqwh": 0.198,
+          "pred_eqwh": 0.0,
+          "rel_err": 1.0
+        },
+        {
+          "device": "美的咖啡机",
+          "gt_eqwh": 9.885,
+          "pred_eqwh": 9.913,
+          "rel_err": 0.003
+        },
+        {
+          "device": "苏泊尔电热水壶",
+          "gt_eqwh": 14.374,
+          "pred_eqwh": 14.358,
+          "rel_err": 0.001
+        }
+      ]
+    },
+    {
+      "scenario": "s2_fan_led_charger",
+      "total_s": 60.0,
+      "n_gt": 5,
+      "n_env": 5,
+      "n_det": 5,
+      "tp_env": 5,
+      "fn_env": 0,
+      "fp": 0,
+      "out_env_hit": 0,
+      "out_env_total": 0,
+      "init_label": "TCL电风扇",
+      "final_pred": [],
+      "final_gt": [],
+      "energy_gt_eqwh": 1.134,
+      "energy_pred_eqwh": 1.079,
+      "energy_rel_err": 0.049,
+      "per_device": [
+        {
+          "device": "LED灯",
+          "gt_eqwh": 0.14,
+          "pred_eqwh": 0.134,
+          "rel_err": 0.048
+        },
+        {
+          "device": "TCL电风扇",
+          "gt_eqwh": 0.351,
+          "pred_eqwh": 0.335,
+          "rel_err": 0.046
+        },
+        {
+          "device": "笔记本充电器",
+          "gt_eqwh": 0.643,
+          "pred_eqwh": 0.61,
+          "rel_err": 0.051
+        }
+      ]
+    },
+    {
+      "scenario": "s3_small_bg",
+      "total_s": 60.0,
+      "n_gt": 5,
+      "n_env": 3,
+      "n_det": 3,
+      "tp_env": 3,
+      "fn_env": 0,
+      "fp": 0,
+      "out_env_hit": 0,
+      "out_env_total": 2,
+      "init_label": "LED筒灯",
+      "final_pred": [],
+      "final_gt": [],
+      "energy_gt_eqwh": 15.061,
+      "energy_pred_eqwh": 15.239,
+      "energy_rel_err": 0.012,
+      "per_device": [
+        {
+          "device": "LED筒灯",
+          "gt_eqwh": 0.044,
+          "pred_eqwh": 0.068,
+          "rel_err": 0.559
+        },
+        {
+          "device": "笔记本充电器",
+          "gt_eqwh": 0.643,
+          "pred_eqwh": 0.795,
+          "rel_err": 0.236
+        },
+        {
+          "device": "苏泊尔电热水壶",
+          "gt_eqwh": 14.374,
+          "pred_eqwh": 14.377,
+          "rel_err": 0.0
+        }
+      ]
+    },
+    {
+      "scenario": "s4_rice_kettle",
+      "total_s": 60.0,
+      "n_gt": 3,
+      "n_env": 2,
+      "n_det": 2,
+      "tp_env": 2,
+      "fn_env": 0,
+      "fp": 0,
+      "out_env_hit": 0,
+      "out_env_total": 1,
+      "init_label": "电饭煲",
+      "final_pred": [],
+      "final_gt": [],
+      "energy_gt_eqwh": 12.531,
+      "energy_pred_eqwh": 12.55,
+      "energy_rel_err": 0.001,
+      "per_device": [
+        {
+          "device": "电饭煲",
+          "gt_eqwh": 0.211,
+          "pred_eqwh": 0.309,
+          "rel_err": 0.469
+        },
+        {
+          "device": "苏泊尔电热水壶",
+          "gt_eqwh": 12.321,
+          "pred_eqwh": 12.241,
+          "rel_err": 0.007
+        }
+      ]
+    },
+    {
+      "scenario": "s5_fan_hairdryer_coffee",
+      "total_s": 60.0,
+      "n_gt": 5,
+      "n_env": 4,
+      "n_det": 4,
+      "tp_env": 4,
+      "fn_env": 0,
+      "fp": 0,
+      "out_env_hit": 0,
+      "out_env_total": 1,
+      "init_label": "TCL电风扇",
+      "final_pred": [],
+      "final_gt": [],
+      "energy_gt_eqwh": 11.776,
+      "energy_pred_eqwh": 11.924,
+      "energy_rel_err": 0.013,
+      "per_device": [
+        {
+          "device": "TCL电风扇",
+          "gt_eqwh": 0.351,
+          "pred_eqwh": 0.525,
+          "rel_err": 0.497
+        },
+        {
+          "device": "美的咖啡机",
+          "gt_eqwh": 9.885,
+          "pred_eqwh": 9.899,
+          "rel_err": 0.001
+        },
+        {
+          "device": "飞科吹风机",
+          "gt_eqwh": 1.54,
+          "pred_eqwh": 1.499,
+          "rel_err": 0.027
+        }
+      ]
+    },
+    {
+      "scenario": "s6_led_group",
+      "total_s": 65.0,
+      "n_gt": 7,
+      "n_env": 7,
+      "n_det": 7,
+      "tp_env": 7,
+      "fn_env": 0,
+      "fp": 0,
+      "out_env_hit": 0,
+      "out_env_total": 0,
+      "init_label": "LED灯",
+      "final_pred": [],
+      "final_gt": [],
+      "energy_gt_eqwh": 0.443,
+      "energy_pred_eqwh": 0.428,
+      "energy_rel_err": 0.034,
+      "per_device": [
+        {
+          "device": "LED吸顶灯",
+          "gt_eqwh": 0.203,
+          "pred_eqwh": 0.196,
+          "rel_err": 0.033
+        },
+        {
+          "device": "LED灯",
+          "gt_eqwh": 0.144,
+          "pred_eqwh": 0.138,
+          "rel_err": 0.044
+        },
+        {
+          "device": "LED灯泡",
+          "gt_eqwh": 0.05,
+          "pred_eqwh": 0.048,
+          "rel_err": 0.035
+        },
+        {
+          "device": "LED筒灯",
+          "gt_eqwh": 0.045,
+          "pred_eqwh": 0.045,
+          "rel_err": 0.003
+        }
+      ]
+    }
+  ]
+}

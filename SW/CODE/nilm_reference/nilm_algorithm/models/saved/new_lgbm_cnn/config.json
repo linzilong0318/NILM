@@ -1,0 +1,12 @@
+{
+  "num_classes": 34,
+  "wave_len": 144,
+  "cnn_input": "2ch: normalized waveform + standardized log10(1+i_rms)",
+  "amp_log_mean": 3.3977236082020292,
+  "amp_log_std": 0.6534707748479488,
+  "fusion_weights": {
+    "lgbm": 0.5714285714285715,
+    "cnn1d": 0.4285714285714286
+  },
+  "note": "特征为旧版稳态特征(见 feature_names.txt); 事件检测为v5"
+}

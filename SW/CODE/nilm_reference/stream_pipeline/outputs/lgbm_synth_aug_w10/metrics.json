@@ -1,0 +1,19 @@
+{
+  "n_real": 218,
+  "n_synth": 60,
+  "real_oof_acc": 0.6238532110091743,
+  "real_oof_f1m": 0.35439812720238795,
+  "features": [
+    "h3_abs",
+    "phase3",
+    "vi_major_axis_angle",
+    "phase5",
+    "h5_abs",
+    "y1_imag_norm",
+    "p_active",
+    "v_rms",
+    "h8_abs",
+    "hr3",
+    "hr10"
+  ]
+}

@@ -1,0 +1,134 @@
+﻿python : WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+At line:15 char:3223
++ ... pgrep\bin'; python train_new_lgbm_cnn_v2.py --features all --epochs 5 ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (WARNING: All lo...itten to STDERR:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+I0000 00:00:1797402473.184644   15896 port.cc:153] oneDNN custom operations are on. You may see slightly different nume
+rical results due to floating-point round-off errors from different computation orders. To turn them off, set the envir
+onment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797402478.985354   15896 port.cc:153] oneDNN custom operations are on. You may see slightly different nume
+rical results due to floating-point round-off errors from different computation orders. To turn them off, set the envir
+onment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+D:\Miniforge\Lib\site-packages\lightgbm\engine.py:172: UserWarning: Found `n_estimators` in params. Will use it instead
+ of argument
+  _log_warning(f"Found `{alias}` in params. Will use it instead of argument")
+D:\Miniforge\Lib\site-packages\lightgbm\engine.py:172: UserWarning: Found `n_estimators` in params. Will use it instead
+ of argument
+  _log_warning(f"Found `{alias}` in params. Will use it instead of argument")
+D:\Miniforge\Lib\site-packages\lightgbm\engine.py:172: UserWarning: Found `n_estimators` in params. Will use it instead
+ of argument
+  _log_warning(f"Found `{alias}` in params. Will use it instead of argument")
+D:\Miniforge\Lib\site-packages\lightgbm\engine.py:172: UserWarning: Found `n_estimators` in params. Will use it instead
+ of argument
+  _log_warning(f"Found `{alias}` in params. Will use it instead of argument")
+D:\Miniforge\Lib\site-packages\lightgbm\engine.py:172: UserWarning: Found `n_estimators` in params. Will use it instead
+ of argument
+  _log_warning(f"Found `{alias}` in params. Will use it instead of argument")
+WARNING:tensorflow:From D:\Miniforge\Lib\site-packages\keras\src\backend\common\global_state.py:82: The name tf.reset_d
+efault_graph is deprecated. Please use tf.compat.v1.reset_default_graph instead.
+
+WARNING:tensorflow:5 out of the last 18 calls to <function TensorFlowTrainer.make_predict_function.<locals>.one_step_on
+_data_distributed at 0x000002D746056340> triggered tf.function retracing. Tracing is expensive and the excessive number
+ of tracings could be due to (1) creating @tf.function repeatedly in a loop, (2) passing tensors with different shapes,
+ (3) passing Python objects instead of tensors. For (1), please define your @tf.function outside of the loop. For (2), 
+@tf.function has reduce_retracing=True option that can avoid unnecessary retracing. For (3), please refer to https://ww
+w.tensorflow.org/guide/function#controlling_retracing and https://www.tensorflow.org/api_docs/python/tf/function for  m
+ore details.
+WARNING:tensorflow:5 out of the last 17 calls to <function TensorFlowTrainer.make_predict_function.<locals>.one_step_on
+_data_distributed at 0x000002D745993060> triggered tf.function retracing. Tracing is expensive and the excessive number
+ of tracings could be due to (1) creating @tf.function repeatedly in a loop, (2) passing tensors with different shapes,
+ (3) passing Python objects instead of tensors. For (1), please define your @tf.function outside of the loop. For (2), 
+@tf.function has reduce_retracing=True option that can avoid unnecessary retracing. For (3), please refer to https://ww
+w.tensorflow.org/guide/function#controlling_retracing and https://www.tensorflow.org/api_docs/python/tf/function for  m
+ore details.
+D:\Miniforge\Lib\site-packages\lightgbm\engine.py:172: UserWarning: Found `n_estimators` in params. Will use it instead
+ of argument
+  _log_warning(f"Found `{alias}` in params. Will use it instead of argument")
+步骤1: 构建滑窗数据集 (全部非待机录制)
+加载缓存: 1284 个窗口 / 81 个文件
+窗口 1284, 文件 81, 标签 34
+label
+白炽灯            8
+LED灯           8
+LED吸顶灯·暖白光     4
+LED吸顶灯·暖光      4
+LED筒灯          4
+LED吸顶灯·白光      4
+卤素灯            4
+戴尔笔记本充电器       3
+苏泊尔电热水壶        3
+LED灯泡          2
+TCL电风扇·3档      2
+小熊养生壶·烧水       2
+志高电煮锅·小火       2
+惠普笔记本充电器       2
+飞科吹风机·暖风二档低    2
+飞科吹风机·暖风一档高    2
+TCL电风扇·2档      2
+TCL电风扇·1档      2
+飞科吹风机·暖风二档高    2
+飞科吹风机·冷风低      2
+荧光灯带镇流器        2
+飞科吹风机·暖风一档低    2
+飞科吹风机·冷风高      2
+小熊养生壶·保温       1
+微蒸烤一体机·微波      1
+志高电煮锅·大火       1
+志高电煮锅·火锅       1
+美的空气炸锅·C01     1
+美的电磁炉·炒菜240    1
+美的电磁炉·炒菜60     1
+美的咖啡机·热水       1
+电饭煲·煮饭         1
+电饭煲·保温         1
+美的咖啡机·自清洁      1
+
+步骤2: LGBM 分组 CV (特征集=all, 59 维)
+LGBM     录制级: acc=0.8143 F1m=0.7844 F1w=0.8188 (70/81 录制可评估)
+
+步骤3: 1DCNN 分组 CV (3 周期波形 + 幅值, 相位/幅值增强)
+CNN1D    录制级: acc=0.7286 F1m=0.7433 F1w=0.7329 (70/81 录制可评估)
+
+步骤4: 加权融合
+Fusion0.5 录制级: acc=0.8000 F1m=0.8038 F1w=0.8063 (70/81 录制可评估)
+Fusion0.7 录制级: acc=0.8286 F1m=0.8292 F1w=0.8380 (70/81 录制可评估)
+
+融合(0.7/0.3)录制级分类报告:
+              precision    recall  f1-score   support
+
+   LED吸顶灯·暖光       1.00      0.75      0.86         4
+  LED吸顶灯·暖白光       1.00      1.00      1.00         4
+   LED吸顶灯·白光       0.80      1.00      0.89         4
+        LED灯       1.00      0.75      0.86         8
+       LED灯泡       0.50      1.00      0.67         2
+       LED筒灯       1.00      1.00      1.00         4
+   TCL电风扇·1档       1.00      1.00      1.00         2
+   TCL电风扇·2档       0.00      0.00      0.00         2
+   TCL电风扇·3档       0.33      0.50      0.40         2
+         卤素灯       0.67      1.00      0.80         4
+    小熊养生壶·烧水       1.00      0.50      0.67         2
+    志高电煮锅·小火       1.00      1.00      1.00         2
+    惠普笔记本充电器       0.50      0.50      0.50         2
+    戴尔笔记本充电器       0.67      0.67      0.67         3
+         白炽灯       1.00      0.62      0.77         8
+     苏泊尔电热水壶       1.00      1.00      1.00         3
+     荧光灯带镇流器       1.00      1.00      1.00         2
+   飞科吹风机·冷风低       1.00      1.00      1.00         2
+   飞科吹风机·冷风高       1.00      1.00      1.00         2
+ 飞科吹风机·暖风一档低       1.00      1.00      1.00         2
+ 飞科吹风机·暖风一档高       1.00      1.00      1.00         2
+ 飞科吹风机·暖风二档低       1.00      1.00      1.00         2
+ 飞科吹风机·暖风二档高       1.00      1.00      1.00         2
+
+   micro avg       0.85      0.83      0.84        70
+   macro avg       0.85      0.84      0.83        70
+weighted avg       0.88      0.83      0.84        70
+
+Fusion0.8 录制级: acc=0.8429 F1m=0.8221 F1w=0.8493 (70/81 录制可评估)
+
+步骤5: 全量重训最终模型
+
+最终模型已保存: D:\Workspace\PythonSpace\NILM_仪表\nilm_reference\nilm_algorithm\models\saved\new_lgbm_cnn_v2
