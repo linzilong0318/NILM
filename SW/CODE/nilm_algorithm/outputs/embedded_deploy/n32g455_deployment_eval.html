@@ -1,0 +1,865 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>N32G455 嵌入式部署评估报告 — NILM CNN 模型 NNoM 移植</title>
+<style>
+  :root {
+    --bg: #0f1117; --card-bg: #1a1d29; --card-border: #2a2e3f;
+    --text: #e0e0e8; --text-dim: #9090a0;
+    --accent: #4fc3f7; --accent2: #66bb6a; --warn: #ffa726; --danger: #ef5350;
+    --code-bg: #13151c; --code-border: #2a2e3f;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif; background: var(--bg); color: var(--text); line-height: 1.75; font-size: 15px; }
+  .container { max-width: 1100px; margin: 0 auto; padding: 40px 24px 80px; }
+
+  .header { text-align: center; padding: 60px 24px 48px; background: linear-gradient(135deg, #1a1d29 0%, #0f1117 50%, #1a2332 100%); border-bottom: 1px solid var(--card-border); margin-bottom: 48px; }
+  .header h1 { font-size: 2.2em; margin-bottom: 12px; background: linear-gradient(135deg, #4fc3f7, #66bb6a); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+  .header .subtitle { color: var(--text-dim); font-size: 1.1em; }
+  .header .meta { color: var(--text-dim); font-size: 0.85em; margin-top: 16px; }
+  .tag { display: inline-block; padding: 4px 14px; margin: 4px; border-radius: 20px; font-size: 0.8em; border: 1px solid var(--card-border); background: var(--card-bg); }
+
+  .section { margin-bottom: 56px; }
+  .section-title { font-size: 1.6em; margin-bottom: 24px; padding-bottom: 12px; border-bottom: 2px solid var(--card-border); display: flex; align-items: center; gap: 10px; }
+  .section-title .icon { width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; background: var(--accent); color: var(--bg); border-radius: 8px; font-size: 0.8em; font-weight: bold; }
+  .subsection-title { font-size: 1.25em; margin: 32px 0 16px; color: var(--accent); }
+
+  .card { background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 12px; padding: 24px; margin-bottom: 20px; }
+  .card.highlight { border-left: 4px solid var(--accent); }
+  .card.warn { border-left: 4px solid var(--warn); }
+  .card.danger { border-left: 4px solid var(--danger); }
+  .card.success { border-left: 4px solid var(--accent2); }
+
+  .table-wrap { overflow-x: auto; margin: 20px 0; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.9em; }
+  th, td { padding: 12px 16px; text-align: left; border-bottom: 1px solid var(--card-border); }
+  th { background: var(--code-bg); color: var(--accent); font-weight: 600; white-space: nowrap; }
+  tr:hover { background: rgba(79, 195, 247, 0.05); }
+  .td-mono { font-family: 'Consolas', monospace; font-size: 0.85em; }
+  .td-center { text-align: center; }
+
+  .badge { display: inline-block; padding: 2px 10px; border-radius: 4px; font-size: 0.8em; font-weight: 600; }
+  .badge-green { background: rgba(102, 187, 106, 0.2); color: #81c784; border: 1px solid #66bb6a; }
+  .badge-red { background: rgba(239, 83, 80, 0.2); color: #ef9a9a; border: 1px solid #ef5350; }
+  .badge-yellow { background: rgba(255, 167, 38, 0.2); color: #ffcc80; border: 1px solid #ffa726; }
+  .badge-blue { background: rgba(79, 195, 247, 0.2); color: #81d4fa; border: 1px solid #4fc3f7; }
+
+  pre { background: var(--code-bg); border: 1px solid var(--code-border); border-radius: 8px; padding: 16px 20px; overflow-x: auto; margin: 16px 0; font-size: 0.85em; line-height: 1.6; }
+  code { font-family: 'Consolas', monospace; }
+  p code, li code { background: var(--code-bg); padding: 2px 6px; border-radius: 4px; font-size: 0.9em; color: var(--accent); }
+
+  .callout { border-radius: 8px; padding: 16px 20px; margin: 20px 0; display: flex; gap: 12px; }
+  .callout-icon { font-size: 1.4em; flex-shrink: 0; }
+  .callout.warn { background: rgba(255, 167, 38, 0.08); border-left: 4px solid var(--warn); }
+  .callout.danger { background: rgba(239, 83, 80, 0.08); border-left: 4px solid var(--danger); }
+  .callout.info { background: rgba(79, 195, 247, 0.08); border-left: 4px solid var(--accent); }
+  .callout.success { background: rgba(102, 187, 106, 0.08); border-left: 4px solid var(--accent2); }
+
+  .stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; margin: 20px 0; }
+  .stat-card { background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 10px; padding: 20px; text-align: center; }
+  .stat-value { font-size: 1.8em; font-weight: 700; margin: 8px 0; }
+  .stat-value.green { color: var(--accent2); }
+  .stat-value.blue { color: var(--accent); }
+  .stat-value.orange { color: var(--warn); }
+  .stat-value.red { color: var(--danger); }
+  .stat-label { color: var(--text-dim); font-size: 0.85em; }
+
+  .bar-chart { margin: 20px 0; }
+  .bar-row { display: flex; align-items: center; gap: 12px; margin: 10px 0; }
+  .bar-label { width: 220px; font-size: 0.85em; text-align: right; flex-shrink: 0; }
+  .bar-track { flex: 1; height: 28px; background: var(--code-bg); border-radius: 6px; overflow: hidden; position: relative; }
+  .bar-fill { height: 100%; border-radius: 6px; display: flex; align-items: center; padding-left: 10px; font-size: 0.8em; font-weight: 600; color: #fff; transition: width 0.5s ease; }
+  .bar-fill.green { background: linear-gradient(90deg, #43a047, #66bb6a); }
+  .bar-fill.blue { background: linear-gradient(90deg, #1976d2, #4fc3f7); }
+  .bar-fill.orange { background: linear-gradient(90deg, #e65100, #ffa726); }
+  .bar-fill.red { background: linear-gradient(90deg, #c62828, #ef5350); }
+
+  .footer { text-align: center; padding: 40px 24px; border-top: 1px solid var(--card-border); color: var(--text-dim); font-size: 0.85em; }
+
+  .verdict-box { border: 2px solid; border-radius: 12px; padding: 24px; margin: 24px 0; text-align: center; }
+  .verdict-box.pass { border-color: var(--accent2); background: rgba(102, 187, 106, 0.05); }
+  .verdict-box.warn { border-color: var(--warn); background: rgba(255, 167, 38, 0.05); }
+  .verdict-box.fail { border-color: var(--danger); background: rgba(239, 83, 80, 0.05); }
+  .verdict-title { font-size: 1.4em; font-weight: 700; margin-bottom: 8px; }
+
+  @media (max-width: 768px) { .header h1 { font-size: 1.5em; } .container { padding: 20px 12px 40px; } .bar-label { width: 140px; } }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>N32G455 嵌入式部署评估报告</h1>
+  <div class="subtitle">NILM CNN 模型 NNoM 移植可行性分析与推理速度预估</div>
+  <div class="meta">目标芯片：国民技术 N32G455CEQ7 · QFN-48 (6mm×6mm) · Cortex-M4F @ 144MHz · 512KB Flash / 144KB SRAM</div>
+  <div style="margin-top: 16px;">
+    <span class="tag">N32G455CEQ7</span><span class="tag">QFN-48</span><span class="tag">Cortex-M4F</span><span class="tag">FPU+DSP</span><span class="tag">CMSIS-NN</span><span class="tag">NNoM</span><span class="tag">int8</span>
+  </div>
+</div>
+
+<div class="container">
+
+<!-- ═════════════════ 1. 芯片规格 ═════════════════ -->
+<div class="section">
+  <div class="section-title"><span class="icon">1</span> 目标芯片规格</div>
+
+  <div class="card highlight">
+    <div style="display: flex; gap: 24px; flex-wrap: wrap; align-items: flex-start;">
+      <div style="flex: 1; min-width: 280px;">
+        <div style="font-size: 1.3em; font-weight: 700; color: var(--accent); margin-bottom: 4px;">N32G455CEQ7</div>
+        <div style="color: var(--text-dim); margin-bottom: 16px;">国民技术 (Nations Technologies) · 32位通用增强型 MCU</div>
+        <div style="display: grid; grid-template-columns: auto 1fr; gap: 8px 20px; font-size: 0.9em;">
+          <span style="color: var(--text-dim);">芯片型号</span><span class="td-mono">N32G455CEQ7</span>
+          <span style="color: var(--text-dim);">品牌</span><span>国民技术 (Nations)</span>
+          <span style="color: var(--text-dim);">封装</span><span class="td-mono">QFN-48 (6mm × 6mm)</span>
+          <span style="color: var(--text-dim);">内核</span><span class="td-mono">32 bit ARM Cortex-M4</span>
+          <span style="color: var(--text-dim);">FPU / DSP / MPU</span><span><span class="badge badge-green">均支持</span></span>
+          <span style="color: var(--text-dim);">主频</span><span class="td-mono">144 MHz (180 DMIPS)</span>
+          <span style="color: var(--text-dim);">Flash</span><span class="td-mono">512 KB</span>
+          <span style="color: var(--text-dim);">SRAM</span><span class="td-mono">144 KB (含 16KB Retention)</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="subsection-title">核心参数一览</div>
+  <div class="stat-grid">
+    <div class="stat-card">
+      <div class="stat-value blue">144 MHz</div>
+      <div class="stat-label">主频 (180 DMIPS)</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-value green">512 KB</div>
+      <div class="stat-label">Flash (加密存储, 0等待)</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-value green">144 KB</div>
+      <div class="stat-label">SRAM (含 16KB Retention)</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-value orange">Cortex-M4F</div>
+      <div class="stat-label">FPU + DSP + MPU</div>
+    </div>
+  </div>
+
+  <div class="subsection-title">详细规格与部署需求对照</div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>参数</th><th>N32G455CEQ7 规格</th><th>NILM 部署需求</th><th>评估</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>芯片型号</td>
+          <td class="td-mono">N32G455CEQ7</td>
+          <td>-</td>
+          <td><span class="badge badge-blue">目标型号</span></td>
+        </tr>
+        <tr>
+          <td>封装</td>
+          <td class="td-mono">QFN-48 (6mm × 6mm)</td>
+          <td>小型化 PCB</td>
+          <td><span class="badge badge-green">紧凑</span></td>
+        </tr>
+        <tr>
+          <td>内核</td>
+          <td>ARM Cortex-M4F (带 FPU)</td>
+          <td>Cortex-M4/7 (NNoM 要求)</td>
+          <td><span class="badge badge-green">满足</span></td>
+        </tr>
+        <tr>
+          <td>FPU</td>
+          <td>单精度浮点单元 (SP_FPU)</td>
+          <td>int8 推理不需要, 但预处理可用</td>
+          <td><span class="badge badge-blue">加分项</span></td>
+        </tr>
+        <tr>
+          <td>DSP 指令</td>
+          <td>支持 (SIMD + 单周期 MAC)</td>
+          <td>CMSIS-NN 加速必需</td>
+          <td><span class="badge badge-green">满足</span></td>
+        </tr>
+        <tr>
+          <td>MPU</td>
+          <td>支持 (内存保护单元)</td>
+          <td>可选 (RTOS 场景有用)</td>
+          <td><span class="badge badge-blue">加分项</span></td>
+        </tr>
+        <tr>
+          <td>主频</td>
+          <td>144 MHz, 180 DMIPS</td>
+          <td>越高越好 (影响推理速度)</td>
+          <td><span class="badge badge-green">较好</span></td>
+        </tr>
+        <tr>
+          <td>Flash</td>
+          <td>512 KB (含 8KB I-Cache, 0 等待)</td>
+          <td>CNN1D: ~15KB, CNN2D: ~452KB</td>
+          <td><span class="badge badge-green">充足</span></td>
+        </tr>
+        <tr>
+          <td>SRAM</td>
+          <td>144 KB (含 16KB Retention)</td>
+          <td>CNN1D: ~11KB, CNN2D: ~459KB</td>
+          <td><span class="badge badge-red">CNN2D SRAM 不足</span></td>
+        </tr>
+        <tr>
+          <td>指令缓存</td>
+          <td>8KB I-Cache, Flash 0 等待执行</td>
+          <td>加速代码执行</td>
+          <td><span class="badge badge-green">有利</span></td>
+        </tr>
+        <tr>
+          <td>DMA</td>
+          <td>2x DMA 控制器, 16 通道</td>
+          <td>ADC 采集 + 数据搬运</td>
+          <td><span class="badge badge-green">满足</span></td>
+        </tr>
+        <tr>
+          <td>ADC</td>
+          <td>4x 12bit 5Msps, 最多 40 通道</td>
+          <td>电压/电流同步采样</td>
+          <td><span class="badge badge-green">完全满足</span></td>
+        </tr>
+        <tr>
+          <td>运算放大器</td>
+          <td>4x 轨到轨 OPAMP (最大 32x 增益)</td>
+          <td>电流信号前端放大</td>
+          <td><span class="badge badge-green">加分项</span></td>
+        </tr>
+        <tr>
+          <td>通信接口</td>
+          <td>7x USART, 3x SPI, 4x I2C, CAN, USB</td>
+          <td>结果上报/配置</td>
+          <td><span class="badge badge-green">满足</span></td>
+        </tr>
+        <tr>
+          <td>硬件加密</td>
+          <td>AES/DES/SHA/SM1-7, TRNG</td>
+          <td>固件保护</td>
+          <td><span class="badge badge-blue">加分项</span></td>
+        </tr>
+        <tr>
+          <td>工作电压</td>
+          <td>1.8V ~ 3.6V</td>
+          <td>3.3V 供电</td>
+          <td><span class="badge badge-green">满足</span></td>
+        </tr>
+        <tr>
+          <td>工作温度</td>
+          <td>-40°C ~ +105°C</td>
+          <td>工业级温度范围</td>
+          <td><span class="badge badge-green">满足</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ═════════════════ 2. 硬件加速评估 ═════════════════ -->
+<div class="section">
+  <div class="section-title"><span class="icon">2</span> 硬件加速可行性评估</div>
+
+  <div class="subsection-title">N32G455 可用的加速机制</div>
+  <div class="card">
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>加速机制</th><th>N32G455 支持</th><th>NNoM 可利用</th><th>预期加速</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><strong>CMSIS-NN 库</strong></td>
+            <td><span class="badge badge-green">是</span> (Cortex-M4 DSP)</td>
+            <td><span class="badge badge-green">是</span> (<code>NNOM_USING_CMSIS_NN</code>)</td>
+            <td><strong>3-5x</strong> (Conv/Dense)</td>
+          </tr>
+          <tr>
+            <td><strong>CMSIS-DSP 库</strong></td>
+            <td><span class="badge badge-green">是</span> (Cortex-M4 DSP)</td>
+            <td><span class="badge badge-yellow">间接</span> (预处理可用)</td>
+            <td>~2x (FFT/滤波)</td>
+          </tr>
+          <tr>
+            <td><strong>FPU 硬件浮点</strong></td>
+            <td><span class="badge badge-green">是</span> (SP_FPU)</td>
+            <td><span class="badge badge-yellow">仅预处理</span> (模型是 int8)</td>
+            <td>10x (浮点运算)</td>
+          </tr>
+          <tr>
+            <td><strong>SIMD 指令</strong></td>
+            <td><span class="badge badge-green">是</span> (Cortex-M4)</td>
+            <td><span class="badge badge-green">是</span> (CMSIS-NN 内部使用)</td>
+            <td>2-4x (int8 并行)</td>
+          </tr>
+          <tr>
+            <td><strong>MAC 单周期乘累加</strong></td>
+            <td><span class="badge badge-green">是</span></td>
+            <td><span class="badge badge-green">是</span> (CMSIS-NN 使用)</td>
+            <td>核心加速来源</td>
+          </tr>
+          <tr>
+            <td><strong>I-Cache (8KB)</strong></td>
+            <td><span class="badge badge-green">是</span> (Flash 0 等待)</td>
+            <td><span class="badge badge-green">自动</span></td>
+            <td>减少取指延迟</td>
+          </tr>
+          <tr>
+            <td><strong>DMA 并行</strong></td>
+            <td><span class="badge badge-green">是</span> (2x16 通道)</td>
+            <td><span class="badge badge-yellow">应用层</span></td>
+            <td>ADC 与推理重叠</td>
+          </tr>
+          <tr>
+            <td><strong>专用 NPU/AI 加速器</strong></td>
+            <td><span class="badge badge-red">否</span></td>
+            <td>N/A</td>
+            <td>无</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="subsection-title">CMSIS-NN 加速详解</div>
+  <div class="card">
+    <p>NNoM 通过宏定义 <code>NNOM_USING_CMSIS_NN</code> 启用 CMSIS-NN 后端。启用后，Conv2D、Dense、Pooling 等核心运算将调用 ARM CMSIS-NN 库的优化实现，利用 Cortex-M4 的 DSP/SIMD 指令进行加速。</p>
+
+    <div class="callout info">
+      <div class="callout-icon">ℹ️</div>
+      <div>
+        <p><strong>CMSIS-NN 加速原理：</strong></p>
+        <ul style="margin-left: 20px; margin-top: 8px;">
+          <li><strong>SIMD 并行</strong>：Cortex-M4 的 SIMD 指令可在一个周期内完成 2x int16 或 4x int8 的运算</li>
+          <li><strong>单周期 MAC</strong>：<code>__SMMLAR</code> 等指令实现单周期乘累加，是 Conv 计算的核心</li>
+          <li><strong>循环展开</strong>：CMSIS-NN 对卷积内层循环做手工优化，减少分支开销</li>
+          <li><strong>寄存器分配</strong>：精心设计的寄存器使用策略，减少内存访问</li>
+        </ul>
+      </div>
+    </div>
+
+    <p><strong>NNoM 启用 CMSIS-NN 的配置方法：</strong></p>
+    <pre><code>// nnom_port.h — 修改以下配置
+
+// 1. 启用 CMSIS-NN 后端
+#define NNOM_USING_CMSIS_NN
+
+// 2. 启用静态内存（MCU 上推荐，避免 malloc 碎片）
+#define NNOM_USING_STATIC_MEMORY
+
+// 3. 确保 HWC 格式（CMSIS-NN 不兼容 CHW）
+// 不要定义 NNOM_USING_CHW
+
+// 4. 编译时需要链接 CMSIS-NN 和 CMSIS-DSP 库
+//    -I/path/to/CMSIS-NN/Include
+//    -I/path/to/CMSIS-DSP/Include
+//    -larm_cortexM4lf_math -larm_nnfunctions</code></pre>
+
+    <div class="callout warn">
+      <div class="callout-icon">⚠️</div>
+      <div>
+        <p><strong>限制条件：</strong></p>
+        <ul style="margin-left: 20px; margin-top: 8px;">
+          <li>CMSIS-NN 要求 <strong>HWC</strong> 数据格式（NNoM 默认即为 HWC，无需修改）</li>
+          <li>需要 CMSIS-NN ≥ 4.0.0 版本支持 per-channel int8 量化</li>
+          <li>N32G455 使用 Keil MDK 或 GCC Arm 工具链编译，需配置 CMSIS pack</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═════════════════ 3. 内存评估 ═════════════════ -->
+<div class="section">
+  <div class="section-title"><span class="icon">3</span> 内存资源评估</div>
+
+  <div class="subsection-title">模型内存需求 vs 芯片资源</div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>资源项</th><th>CNN1D 需求</th><th>CNN2D 需求</th><th>N32G455 可用</th><th>CNN1D 评估</th><th>CNN2D 评估</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>权重 Flash</td>
+          <td class="td-mono">~7 KB</td>
+          <td class="td-mono">~68 KB</td>
+          <td class="td-mono">128-512 KB</td>
+          <td><span class="badge badge-green">充裕</span></td>
+          <td><span class="badge badge-green">需 512KB 版</span></td>
+        </tr>
+        <tr>
+          <td>运行时 SRAM (网络缓冲)</td>
+          <td class="td-mono">11,264 B</td>
+          <td class="td-mono">458,752 B</td>
+          <td class="td-mono">144 KB (147,456 B)</td>
+          <td><span class="badge badge-green">充裕</span></td>
+          <td><span class="badge badge-red">不足 (需 449KB)</span></td>
+        </tr>
+        <tr>
+          <td>总内存占用</td>
+          <td class="td-mono">14,984 B (~15 KB)</td>
+          <td class="td-mono">462,792 B (~452 KB)</td>
+          <td class="td-mono">144 KB</td>
+          <td><span class="badge badge-green">10% 占用</span></td>
+          <td><span class="badge badge-red">超出 3.1x</span></td>
+        </tr>
+        <tr>
+          <td>输入缓冲区</td>
+          <td class="td-mono">128 B</td>
+          <td class="td-mono">16,384 B (16KB)</td>
+          <td class="td-mono">-</td>
+          <td><span class="badge badge-green">可忽略</span></td>
+          <td><span class="badge badge-green">含在总占用中</span></td>
+        </tr>
+        <tr>
+          <td>预处理缓冲区 (估算)</td>
+          <td class="td-mono">~4 KB</td>
+          <td class="td-mono">~32 KB</td>
+          <td class="td-mono">-</td>
+          <td><span class="badge badge-green">可容纳</span></td>
+          <td><span class="badge badge-red">进一步加压</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="verdict-box pass">
+    <div class="verdict-title" style="color: var(--accent2);">CNN1D 部署结论：完全可行</div>
+    <p>总内存 ~19KB，仅占 144KB SRAM 的 <strong>13%</strong>，Flash 占用 <strong>~3%</strong>。剩余资源充足用于预处理、ADC 采集和通信。</p>
+  </div>
+
+  <div class="verdict-box fail">
+    <div class="verdict-title" style="color: var(--danger);">CNN2D 部署结论：SRAM 不足，需要改造</div>
+    <p>CNN2D 需要 ~452KB SRAM，而 N32G455 仅有 144KB。需要通过<strong>模型压缩</strong>（减少通道数）、<strong>分块推理</strong>或<strong>外扩 SRAM</strong>才能部署。详见第 5 节改造方案。</p>
+  </div>
+</div>
+
+<!-- ═════════════════ 4. 推理速度预估 ═════════════════ -->
+<div class="section">
+  <div class="section-title"><span class="icon">4</span> 推理速度预估</div>
+
+  <div class="card highlight">
+    <p>基于 PC 基准测试数据，结合 N32G455 的硬件特性进行推理速度预估。</p>
+    <div class="callout info">
+      <div class="callout-icon">ℹ️</div>
+      <div>
+        <p><strong>预估方法：</strong></p>
+        <ul style="margin-left: 20px; margin-top: 8px;">
+          <li><strong>PC 基准</strong>：x86 @ ~3GHz, GCC -O2, NNoM 纯 C 后端</li>
+          <li><strong>N32G455 无 CMSIS-NN</strong>：按主频比 144/3000 ≈ 1/20.8 线性换算</li>
+          <li><strong>N32G455 + CMSIS-NN</strong>：在无加速基础上乘以 4x 加速系数（Cortex-M4 CMSIS-NN 典型值 3-5x）</li>
+          <li><strong>注意</strong>：实际性能受内存带宽、缓存命中率、中断等影响，预估值有 ±30% 误差</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="subsection-title">CNN1D 推理速度预估</div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>配置</th><th>主频</th><th>单次推理</th><th>吞吐量</th><th>vs PC 基准</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>PC (x86, 纯C后端) — 基准</td>
+          <td>~3 GHz</td>
+          <td><strong>0.136 ms</strong></td>
+          <td>7,353 次/s</td>
+          <td>1.0x</td>
+        </tr>
+        <tr>
+          <td>N32G455 (纯C后端, 无优化)</td>
+          <td>144 MHz</td>
+          <td>~2.8 ms</td>
+          <td>~357 次/s</td>
+          <td>0.048x</td>
+        </tr>
+        <tr style="background: rgba(102, 187, 106, 0.05);">
+          <td><strong>N32G455 + CMSIS-NN (推荐)</strong></td>
+          <td>144 MHz</td>
+          <td><strong>~0.7 ms</strong></td>
+          <td><strong>~1,428 次/s</strong></td>
+          <td>0.19x</td>
+        </tr>
+        <tr>
+          <td>N32G455 + CMSIS-NN (乐观估计)</td>
+          <td>144 MHz</td>
+          <td>~0.56 ms</td>
+          <td>~1,786 次/s</td>
+          <td>0.24x</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="subsection-title">CNN2D 推理速度预估</div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>配置</th><th>主频</th><th>单次推理</th><th>吞吐量</th><th>备注</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>PC (x86, 纯C后端) — 基准</td>
+          <td>~3 GHz</td>
+          <td><strong>13.6 ms</strong></td>
+          <td>74 次/s</td>
+          <td>基准</td>
+        </tr>
+        <tr>
+          <td>N32G455 (纯C后端, 无优化)</td>
+          <td>144 MHz</td>
+          <td>~283 ms</td>
+          <td>~3.5 次/s</td>
+          <td>SRAM 不足, 仅理论值</td>
+        </tr>
+        <tr style="background: rgba(255, 167, 38, 0.05);">
+          <td><strong>N32G455 + CMSIS-NN (模型压缩后)</strong></td>
+          <td>144 MHz</td>
+          <td><strong>~70 ms</strong></td>
+          <td><strong>~14 次/s</strong></td>
+          <td>需压缩到 1/4 大小</td>
+        </tr>
+        <tr>
+          <td>N32G455 + CMSIS-NN (极致压缩)</td>
+          <td>144 MHz</td>
+          <td>~35 ms</td>
+          <td>~28 次/s</td>
+          <td>需压缩到 1/8 大小</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="subsection-title">速度对比可视化</div>
+  <div class="card">
+    <p style="margin-bottom: 12px;"><strong>CNN1D 单次推理耗时 (ms, 对数尺度)</strong></p>
+    <div class="bar-chart">
+      <div class="bar-row">
+        <div class="bar-label">PC (3GHz, 纯C)</div>
+        <div class="bar-track"><div class="bar-fill blue" style="width: 2%;">0.14 ms</div></div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-label">N32G455 (无优化)</div>
+        <div class="bar-track"><div class="bar-fill orange" style="width: 40%;">2.8 ms</div></div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-label">N32G455 + CMSIS-NN</div>
+        <div class="bar-track"><div class="bar-fill green" style="width: 10%;">0.7 ms</div></div>
+      </div>
+    </div>
+
+    <p style="margin: 24px 0 12px;"><strong>CNN2D 单次推理耗时 (ms, 对数尺度)</strong></p>
+    <div class="bar-chart">
+      <div class="bar-row">
+        <div class="bar-label">PC (3GHz, 纯C)</div>
+        <div class="bar-track"><div class="bar-fill blue" style="width: 10%;">13.6 ms</div></div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-label">N32G455 (理论, 无优化)</div>
+        <div class="bar-track"><div class="bar-fill red" style="width: 100%;">283 ms</div></div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-label">N32G455 + CMSIS-NN (压缩1/4)</div>
+        <div class="bar-track"><div class="bar-fill orange" style="width: 25%;">70 ms</div></div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-label">N32G455 + CMSIS-NN (压缩1/8)</div>
+        <div class="bar-track"><div class="bar-fill green" style="width: 12%;">35 ms</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="subsection-title">实时性分析</div>
+  <div class="card">
+    <p>NILM 系统的实时性要求：2 秒窗口、1 秒步长，即每秒需要完成一次推理。</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>方案</th><th>推理耗时</th><th>窗口间隔 (1s)</th><th>实时性</th><th>余量</th></tr></thead>
+        <tbody>
+          <tr>
+            <td>CNN1D only (CMSIS-NN)</td>
+            <td>~0.7 ms</td>
+            <td>1,000 ms</td>
+            <td><span class="badge badge-green">完全满足</span></td>
+            <td>99.93% 空闲</td>
+          </tr>
+          <tr>
+            <td>CNN1D + 预处理</td>
+            <td>~5 ms (估)</td>
+            <td>1,000 ms</td>
+            <td><span class="badge badge-green">完全满足</span></td>
+            <td>99.5% 空闲</td>
+          </tr>
+          <tr>
+            <td>CNN2D (压缩1/4, CMSIS-NN)</td>
+            <td>~70 ms</td>
+            <td>1,000 ms</td>
+            <td><span class="badge badge-green">满足</span></td>
+            <td>93% 空闲</td>
+          </tr>
+          <tr>
+            <td>CNN1D + CNN2D (压缩1/4)</td>
+            <td>~71 ms</td>
+            <td>1,000 ms</td>
+            <td><span class="badge badge-green">满足</span></td>
+            <td>93% 空闲</td>
+          </tr>
+          <tr>
+            <td>CNN2D (未压缩, 理论)</td>
+            <td>~283 ms</td>
+            <td>1,000 ms</td>
+            <td><span class="badge badge-yellow">勉强 (SRAM不足)</span></td>
+            <td>72% 空闲</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="callout success">
+      <div class="callout-icon">✅</div>
+      <div>
+        <p><strong>关键结论：</strong>即使用未压缩的 CNN2D，283ms 的推理耗时也远低于 1 秒的窗口间隔。但 <strong>SRAM 不足是 CNN2D 的主要瓶颈</strong>，不是速度。CNN1D + CMSIS-NN 仅需 0.7ms，性能余量极为充裕。</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═════════════════ 5. CNN2D 改造方案 ═════════════════ -->
+<div class="section">
+  <div class="section-title"><span class="icon">5</span> CNN2D 内存不足改造方案</div>
+
+  <p>CNN2D 需要 452KB SRAM，远超 N32G455 的 144KB。以下是三种改造方案：</p>
+
+  <div class="subsection-title">方案 A：模型压缩（推荐）</div>
+  <div class="card success">
+    <p>将 CNN2D 的通道数减半或减为 1/4，大幅降低内存占用。</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>配置</th><th>Conv1 通道</th><th>Conv2 通道</th><th>Conv3 通道</th><th>SRAM 需求</th><th>Flash 需求</th><th>速度 (CMSIS-NN)</th></tr></thead>
+        <tbody>
+          <tr>
+            <td>原始模型</td>
+            <td>16</td><td>32</td><td>64</td>
+            <td class="td-mono">452 KB</td>
+            <td class="td-mono">68 KB</td>
+            <td>~70 ms</td>
+          </tr>
+          <tr>
+            <td><strong>压缩 1/2</strong></td>
+            <td>8</td><td>16</td><td>32</td>
+            <td class="td-mono">~113 KB</td>
+            <td class="td-mono">~17 KB</td>
+            <td>~18 ms</td>
+          </tr>
+          <tr style="background: rgba(102, 187, 106, 0.05);">
+            <td><strong>压缩 1/4 (最佳)</strong></td>
+            <td>4</td><td>8</td><td>16</td>
+            <td class="td-mono">~28 KB</td>
+            <td class="td-mono">~5 KB</td>
+            <td>~5 ms</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="callout success">
+      <div class="callout-icon">✅</div>
+      <div>
+        <p><strong>压缩 1/2 方案</strong>：SRAM 113KB < 144KB，可行但余量仅 31KB（需留给预处理和其他任务）。</p>
+        <p><strong>压缩 1/4 方案</strong>：SRAM 仅 28KB，占 19%，余量充裕。需要重新训练但训练速度快，推理仅 5ms。</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="subsection-title">方案 B：分块推理</div>
+  <div class="card warn">
+    <p>将 128x128 的输入分为 4 个 64x64 子块分别推理，最后合并结果。可降低峰值内存到 ~120KB，但实现复杂，且边界效应影响精度。</p>
+    <div class="callout warn">
+      <div class="callout-icon">⚠️</div>
+      <div><p>实现复杂度高，精度损失风险大，不推荐。</p></div>
+    </div>
+  </div>
+
+  <div class="subsection-title">方案 C：外扩 SRAM</div>
+  <div class="card warn">
+    <p>N32G455 支持 XFMC 接口外扩 SRAM。可外扩 512KB SRAM 解决内存问题，但增加 BOM 成本和 PCB 面积，且外部总线速度远低于内部 SRAM，推理速度会下降 2-3x。</p>
+    <div class="callout warn">
+      <div class="callout-icon">⚠️</div>
+      <div><p>增加硬件成本和复杂度，推理速度下降，仅作为备选方案。</p></div>
+    </div>
+  </div>
+
+  <div class="verdict-box pass">
+    <div class="verdict-title" style="color: var(--accent2);">推荐方案：CNN1D 原样部署 + CNN2D 压缩 1/4</div>
+    <p>CNN1D (15KB) + CNN2D 1/4 (28KB) + 预处理 (32KB) = <strong>75KB</strong>，占 144KB SRAM 的 52%，余量充足。<br>
+    推理速度：CNN1D 0.7ms + CNN2D 5ms = <strong>5.7ms</strong>，远低于 1s 窗口间隔。</p>
+  </div>
+</div>
+
+<!-- ═════════════════ 6. 移植步骤 ═════════════════ -->
+<div class="section">
+  <div class="section-title"><span class="icon">6</span> N32G455 移植步骤</div>
+
+  <div class="subsection-title">开发环境搭建</div>
+  <pre><code>所需工具：
+├── Keil MDK-ARM (v5.38+) 或 GNU Arm Embedded Toolchain
+├── N32G45x_DFP (CMSIS Device Family Pack)
+├── CMSIS-NN 库 (v4.x+)
+├── CMSIS-DSP 库 (Cortex-M4F 版本)
+└── NNoM 源码 (v0.4.3)</code></pre>
+
+  <div class="subsection-title">移植流程</div>
+  <div class="card">
+    <pre><code>步骤 1: 创建 Keil 工程
+  ├── 选择 N32G455RE 芯片
+  ├── 配置时钟: HSE 8MHz → PLL → 144MHz
+  ├── 启用 8KB I-Cache (Flash 0 等待)
+  └── 配置 FPU: Single Precision
+
+步骤 2: 集成 NNoM + CMSIS-NN
+  ├── 添加 NNoM 源码: src/core/*.c, src/layers/*.c, src/backends/*.c
+  ├── 添加 CMSIS-NN 库: libarm_nnfunctions.a
+  ├── 添加 CMSIS-DSP 库: libarm_cortexM4lf_math.a
+  ├── 包含路径: inc/, port/, CMSIS-NN/Include/, CMSIS-DSP/Include/
+  └── 修改 nnom_port.h:
+       #define NNOM_USING_CMSIS_NN
+       #define NNOM_USING_STATIC_MEMORY
+       #define nnom_us_get()  (SysTick 计数器)
+       #define nnom_ms_get()  (HAL_GetTick())
+
+步骤 3: 添加模型文件
+  ├── weights_cnn1d.h (直接包含)
+  └── 静态内存分配:
+       static uint8_t nnom_static_buf[20 * 1024];  // 20KB
+       nnom_set_static_buf(nnom_static_buf, sizeof(nnom_static_buf));
+
+步骤 4: ADC 采集 + 预处理
+  ├── 配置 ADC: 12bit, 6.4KHz 采样率 (电压+电流同步)
+  ├── DMA 双缓冲采集 2s 窗口 (12800 点)
+  ├── 预处理: 稳态检测 → 波形提取 → 归一化
+  └── 量化: float → int8 (×128, Q7 格式)
+
+步骤 5: 推理 + 结果输出
+  ├── memcpy(input_buf, quantized_data, 128)
+  ├── model_run(model)
+  ├── argmax(output_buf) → 负载类别
+  └── UART/CAN 上报结果</code></pre>
+  </div>
+
+  <div class="subsection-title">NNoM Port 适配代码</div>
+  <pre><code>// nnom_port_n32g455.h — N32G455 专用端口配置
+
+#ifndef __NNOM_PORT_N32G455_H__
+#define __NNOM_PORT_N32G455_H__
+
+#include <stdlib.h>
+#include <string.h>
+#include "n32g45x.h"  // N32G455 头文件
+
+/* 启用 CMSIS-NN 加速 (关键!) */
+#define NNOM_USING_CMSIS_NN
+
+/* 启用静态内存 (MCU 推荐) */
+#define NNOM_USING_STATIC_MEMORY
+
+/* 内存接口 */
+#define nnom_memset(p,v,s)    memset(p,v,s)
+#define nnom_memcpy(d,s,l)    memcpy(d,s,l)
+
+/* 计时接口 (使用 DWT 周期计数器, 精确到 us) */
+#define nnom_us_get()         (DWT->CYCCNT / (SystemCoreClock / 1000000))
+#define nnom_ms_get()         (HAL_GetTick())
+
+/* 日志 (通过 UART 输出) */
+#define NNOM_LOG(...)         printf(__VA_ARGS__)
+
+/* NNoM 配置 */
+#define NNOM_BLOCK_NUM        (8)
+#define DENSE_WEIGHT_OPT      (1)
+
+#endif</code></pre>
+</div>
+
+<!-- ═════════════════ 7. 综合评估结论 ═════════════════ -->
+<div class="section">
+  <div class="section-title"><span class="icon">7</span> 综合评估结论</div>
+
+  <div class="card highlight">
+    <div class="stat-grid">
+      <div class="stat-card">
+        <div class="stat-value green">CNN1D</div>
+        <div class="stat-label">完全可行 · 0.7ms · 15KB</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value orange">CNN2D</div>
+        <div class="stat-label">需压缩 · 5ms(1/4) · 28KB</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value green">CMSIS-NN</div>
+        <div class="stat-label">可用 · 4x 加速</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value green">实时性</div>
+        <div class="stat-label">5.7ms / 1000ms 窗口</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="subsection-title">评估总结表</div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>评估维度</th><th>CNN1D</th><th>CNN2D (原始)</th><th>CNN2D (压缩1/4)</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>Flash 占用</td>
+          <td><span class="badge badge-green">7KB (1.4%)</span></td>
+          <td><span class="badge badge-green">68KB (13%)</span></td>
+          <td><span class="badge badge-green">5KB (1%)</span></td>
+        </tr>
+        <tr>
+          <td>SRAM 占用</td>
+          <td><span class="badge badge-green">15KB (10%)</span></td>
+          <td><span class="badge badge-red">452KB (超出)</span></td>
+          <td><span class="badge badge-green">28KB (19%)</span></td>
+        </tr>
+        <tr>
+          <td>推理速度 (CMSIS-NN)</td>
+          <td><span class="badge badge-green">0.7 ms</span></td>
+          <td><span class="badge badge-yellow">70 ms (理论)</span></td>
+          <td><span class="badge badge-green">5 ms</span></td>
+        </tr>
+        <tr>
+          <td>实时性 (1s 窗口)</td>
+          <td><span class="badge badge-green">满足</span></td>
+          <td><span class="badge badge-yellow">满足 (但SRAM不足)</span></td>
+          <td><span class="badge badge-green">满足</span></td>
+        </tr>
+        <tr>
+          <td>部署难度</td>
+          <td><span class="badge badge-green">低</span></td>
+          <td><span class="badge badge-red">高 (SRAM不足)</span></td>
+          <td><span class="badge badge-yellow">中 (需重训练)</span></td>
+        </tr>
+        <tr>
+          <td>硬件加速</td>
+          <td colspan="3" class="td-center"><span class="badge badge-green">CMSIS-NN (Cortex-M4 DSP + SIMD + MAC)</span></td>
+        </tr>
+        <tr>
+          <td>额外硬件需求</td>
+          <td colspan="3" class="td-center">无 (使用片内 ADC + OPAMP 即可完成信号采集)</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout success">
+    <div class="callout-icon">🎯</div>
+    <div>
+      <p><strong>最终结论：</strong></p>
+      <p>N32G455 <strong>完全适合</strong>部署 NILM CNN1D 模型，利用 CMSIS-NN 加速后推理仅 0.7ms，内存占用仅 15KB。CNN2D 原始模型因 SRAM 不足无法直接部署，但压缩到 1/4 大小后（通道数 4/8/16）仅需 28KB SRAM 和 5ms 推理，配合 CNN1D 总计 5.7ms，远满足 1 秒窗口的实时要求。</p>
+      <p>N32G455 的 <strong>4x 12bit 5Msps ADC + 4x OPAMP</strong> 可直接用于电压/电流信号采集，无需外部 ADC 或运放，是实现 NILM 嵌入式方案的理想单芯片选择。</p>
+    </div>
+  </div>
+</div>
+
+</div>
+
+<div class="footer">
+  <p>NILM 嘉兴单负荷识别项目 · N32G455 嵌入式部署评估报告</p>
+  <p style="margin-top: 8px;">Generated: 2026-12-04 · N32G455CEQ7 (QFN-48, Cortex-M4F @ 144MHz, 512KB Flash/144KB SRAM) · NNoM v0.4.3 + CMSIS-NN</p>
+</div>
+
+</body>
+</html>

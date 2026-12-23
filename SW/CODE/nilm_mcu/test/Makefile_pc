@@ -1,0 +1,28 @@
+# PC 端自测（MinGW gcc），仅用于与 Python 金标比对，不用于烧录
+CC      ?= gcc
+CFLAGS  := -O2 -std=c99 -Wall -DNNOM_PC_TEST
+INC     := -I../config -I../signal -I../feature -I../model -I../app \
+           -I../nnom/inc -I../nnom/inc/layers -I../nnom/port -I.
+SRC     := test_pipeline.c \
+           ../app/nilm.c \
+           ../signal/signal_proc.c \
+           ../feature/feature_extract.c \
+           ../model/lgbm.c ../model/lgbm_model.c ../model/cnn1d.c \
+           ../nnom/src/nnom.c ../nnom/src/nnom_layers.c ../nnom/src/nnom_tensor.c \
+           ../nnom/src/layers/nnom_activation.c ../nnom/src/layers/nnom_baselayer.c \
+           ../nnom/src/layers/nnom_conv2d.c ../nnom/src/layers/nnom_dense.c \
+           ../nnom/src/layers/nnom_global_pool.c ../nnom/src/layers/nnom_input.c \
+           ../nnom/src/layers/nnom_maxpool.c ../nnom/src/layers/nnom_output.c \
+           ../nnom/src/layers/nnom_softmax.c ../nnom/src/backends/nnom_local.c
+LDLIBS  := -lm
+
+all: nilm_test
+
+nilm_test: $(SRC)
+	$(CC) $(CFLAGS) $(INC) -o $@ $^ $(LDLIBS)
+
+run: nilm_test
+	./nilm_test
+
+clean:
+	rm -f nilm_test
