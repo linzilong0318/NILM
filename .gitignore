@@ -95,3 +95,15 @@ sdkconfig.old
 JLinkLog.txt
 
 # Other Files
+.DS_Store
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Generated lab outputs & build artifacts (reproducible via `make all`)
+nilm_lab/outputs/
+nilm_lab/c_sim/build/
+SW/CODE/nilm_mcu/test/nilm_test
+SW/CODE/nilm_mcu/test/nilm_large
+
