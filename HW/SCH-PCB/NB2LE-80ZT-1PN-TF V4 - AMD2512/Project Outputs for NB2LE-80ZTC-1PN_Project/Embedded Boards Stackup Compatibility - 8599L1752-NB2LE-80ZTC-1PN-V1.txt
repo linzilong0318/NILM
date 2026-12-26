@@ -1,0 +1,15 @@
+Stackup Compatibility
+Filename     : C:\project\NB2LE-ZT\NB2LE-80ZT-1PN-TF V4 - AMD2512\8599L1752-NB2LE-80ZTC-1PN-V1.0_PNL1X2.PcbDoc
+Date         : 2026/1/4
+Time         : 16:08:01
+Time Elapsed : 00:00:00
+
+ERROR : 2 incompatible layer(s) found in the embedded boards placed in the current PCB panel document.
+
+8599L17XX-NB2LE-80ZTC-1PN-TF-V04, 8599L1752-NB2LE-80ZTC-1PN-V1
+    L1_S1 (Signal), Top Layer (Signal)
+    L2_P1 (Signal), --------
+    L3_G1 (Signal), --------
+    L4_S2 (Signal), Bottom Layer (Signal)
+    Open Layer Stack Manager, Open Layer Stack Manager
+count : 5

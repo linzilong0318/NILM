@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NILM 负荷识别云端部署服务</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
+            line-height: 1.7;
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            color: #333;
+            background: #f9f9f9;
+        }
+        h1 {
+            color: #1a1a2e;
+            border-bottom: 3px solid #16213e;
+            padding-bottom: 10px;
+            font-size: 1.8em;
+        }
+        h2 {
+            color: #16213e;
+            border-left: 4px solid #0f3460;
+            padding-left: 12px;
+            margin-top: 40px;
+            font-size: 1.4em;
+        }
+        h3 {
+            color: #0f3460;
+            margin-top: 28px;
+            font-size: 1.15em;
+        }
+        h4 {
+            color: #533483;
+            margin-top: 20px;
+        }
+        code {
+            background: #e8e8e8;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: "Fira Code", "Consolas", "Courier New", monospace;
+            font-size: 0.9em;
+            color: #c0392b;
+        }
+        pre {
+            background: #1e1e2e;
+            color: #cdd6f4;
+            padding: 16px 20px;
+            border-radius: 8px;
+            overflow-x: auto;
+            font-size: 0.88em;
+            line-height: 1.5;
+        }
+        pre code {
+            background: none;
+            color: inherit;
+            padding: 0;
+        }
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            margin: 16px 0;
+            font-size: 0.92em;
+            background: #fff;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 8px 12px;
+            text-align: left;
+        }
+        th {
+            background: #16213e;
+            color: #fff;
+            font-weight: 600;
+        }
+        tr:nth-child(even) {
+            background: #f5f5f5;
+        }
+        .note {
+            background: #e8f5e9;
+            border-left: 4px solid #4caf50;
+            padding: 12px 16px;
+            margin: 16px 0;
+            border-radius: 0 4px 4px 0;
+        }
+        .warn {
+            background: #fff3e0;
+            border-left: 4px solid #ff9800;
+            padding: 12px 16px;
+            margin: 16px 0;
+            border-radius: 0 4px 4px 0;
+        }
+        .tag {
+            display: inline-block;
+            background: #0f3460;
+            color: #fff;
+            padding: 2px 8px;
+            border-radius: 3px;
+            font-size: 0.8em;
+            margin-right: 4px;
+        }
+        .file-tree {
+            background: #fff;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            padding: 16px 20px;
+            font-family: monospace;
+            font-size: 0.9em;
+            line-height: 1.6;
+            white-space: pre;
+        }
+        ul, ol {
+            padding-left: 24px;
+        }
+        li {
+            margin: 4px 0;
+        }
+        a {
+            color: #0f3460;
+            text-decoration: none;
+        }
+        a:hover {
+            text-decoration: underline;
+        }
+        .badge {
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 12px;
+            font-size: 0.8em;
+            font-weight: bold;
+            color: #fff;
+        }
+        .badge-green { background: #4caf50; }
+        .badge-blue { background: #2196f3; }
+        .badge-purple { background: #9c27b0; }
+    </style>
+</head>
+<body>
+
+<h1>NILM 负荷识别云端部署服务</h1>
+
+<p>
+    <span class="badge badge-green">LightGBM</span>
+    <span class="badge badge-blue">FastAPI</span>
+    <span class="badge badge-purple">Docker</span>
+</p>
+
+<p>基于 LightGBM 的非侵入式负荷识别（NILM）推理服务，接收 30 维特征向量，输出负荷识别结果 + 功率信息。</p>
+
+<h2>目录结构</h2>
+
+<div class="file-tree">cloud_deploy/
+├── app.py                  <span style="color:#888"># FastAPI 服务（RESTful 接口）</span>
+├── inference.py            <span style="color:#888"># 推理引擎（可独立调用，不依赖 HTTP）</span>
+├── test_client.py          <span style="color:#888"># 测试客户端（单条/批量/CSV准确率测试）</span>
+├── test_samples.csv        <span style="color:#888"># 100 条测试样本（30维特征 + 真实标签）</span>
+├── requirements.txt        <span style="color:#888"># Python 依赖</span>
+├── Dockerfile              <span style="color:#888"># Docker 部署文件</span>
+├── README.html             <span style="color:#888"># 本文档</span>
+└── models/
+    ├── lgbm.txt            <span style="color:#888"># LGBM 模型权重</span>
+    ├── config.json         <span style="color:#888"># 配置（20 类负载标签）</span>
+    └── selected_features.txt  <span style="color:#888"># 特征顺序定义</span></div>
+
+<h2>输入特征向量（30 维）</h2>
+
+<p>输入为固定 <strong>30 维</strong>的浮点数向量。前 20 维为有效特征，后 10 维为预留位（填 0）。</p>
+
+<table>
+    <thead>
+        <tr><th>索引</th><th>特征名</th><th>单位</th><th>说明</th></tr>
+    </thead>
+    <tbody>
+        <tr><td>0</td><td><code>post_p</code></td><td>W</td><td>事件后稳态有功功率</td></tr>
+        <tr><td>1</td><td><code>post_q</code></td><td>var</td><td>事件后稳态无功功率</td></tr>
+        <tr><td>2</td><td><code>pre_q</code></td><td>var</td><td>事件前稳态无功功率</td></tr>
+        <tr><td>3</td><td><code>pre_p</code></td><td>W</td><td>事件前稳态有功功率</td></tr>
+        <tr><td>4</td><td><code>delta_i5_ratio</code></td><td>-</td><td>5 次谐波含有率变化</td></tr>
+        <tr><td>5</td><td><code>delta_i3</code></td><td>A</td><td>3 次谐波电流变化</td></tr>
+        <tr><td>6</td><td><code>delta_p</code></td><td>W</td><td><strong>有功功率变化量</strong></td></tr>
+        <tr><td>7</td><td><code>delta_q</code></td><td>var</td><td>无功功率变化量</td></tr>
+        <tr><td>8</td><td><code>delta_i3_ratio</code></td><td>-</td><td>3 次谐波含有率变化</td></tr>
+        <tr><td>9</td><td><code>delta_y_imag</code></td><td>S</td><td>基波导纳虚部变化</td></tr>
+        <tr><td>10</td><td><code>delta_s</code></td><td>VA</td><td>视在功率变化量</td></tr>
+        <tr><td>11</td><td><code>p_ratio</code></td><td>-</td><td>功率变化比 (delta_p / post_p)</td></tr>
+        <tr><td>12</td><td><code>delta_i7</code></td><td>A</td><td>7 次谐波电流变化</td></tr>
+        <tr><td>13</td><td><code>delta_i7_ratio</code></td><td>-</td><td>7 次谐波含有率变化</td></tr>
+        <tr><td>14</td><td><code>delta_y_angle</code></td><td>deg</td><td>基波导纳角度变化</td></tr>
+        <tr><td>15</td><td><code>delta_y_mag</code></td><td>S</td><td>基波导纳幅值变化</td></tr>
+        <tr><td>16</td><td><code>delta_rms</code></td><td>A</td><td>电流 RMS 变化</td></tr>
+        <tr><td>17</td><td><code>delta_i5</code></td><td>A</td><td>5 次谐波电流变化</td></tr>
+        <tr><td>18</td><td><code>delta_y_real</code></td><td>S</td><td>基波导纳实部变化</td></tr>
+        <tr><td>19</td><td><code>delta_pf</code></td><td>-</td><td>功率因数变化</td></tr>
+        <tr><td>20~29</td><td><em>(预留)</em></td><td>-</td><td>填 0，未来扩展用</td></tr>
+    </tbody>
+</table>
+
+<h4>特征提取说明</h4>
+<p>以上特征由事件检测器检出事件后，从事件前后稳态段提取的差分特征：</p>
+<ul>
+    <li><strong>pre/post 段</strong>：事件前 5~8s、事件后 3~6s 的稳态窗口</li>
+    <li><strong>差分</strong>：post 段中位数 - pre 段中位数</li>
+    <li><strong>基波/谐波</strong>：基于 0.1s 分箱的 DFT 相量计算（6400Hz 采样率，每箱 640 点）</li>
+</ul>
+
+<h2>输出格式</h2>
+
+<pre><code>{
+  "device": "烧水壶",
+  "label_id": 10,
+  "confidence": 0.987654,
+  "device_power": 2000.0,
+  "pre_power": 200.0,
+  "post_power": 2200.0,
+  "probabilities": {
+    "LED灯": 0.0001,
+    "烧水壶": 0.987654,
+    ...
+  }
+}</code></pre>
+
+<table>
+    <thead>
+        <tr><th>字段</th><th>类型</th><th>说明</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>device</code></td><td>string</td><td>识别出的负载名称</td></tr>
+        <tr><td><code>label_id</code></td><td>int</td><td>类别 ID（0~19）</td></tr>
+        <tr><td><code>confidence</code></td><td>float</td><td>识别置信度 (0~1)</td></tr>
+        <tr><td><code>device_power</code></td><td>float</td><td>负载功率 (W) = |delta_p|</td></tr>
+        <tr><td><code>pre_power</code></td><td>float</td><td>事件前通道总功率 (W)</td></tr>
+        <tr><td><code>post_power</code></td><td>float</td><td>事件后通道总功率 (W)</td></tr>
+        <tr><td><code>probabilities</code></td><td>dict</td><td>20 类负载的完整概率分布</td></tr>
+    </tbody>
+</table>
+
+<h2>支持的负载类别（20 类）</h2>
+
+<table>
+    <thead>
+        <tr><th>ID</th><th>名称</th><th>ID</th><th>名称</th></tr>
+    </thead>
+    <tbody>
+        <tr><td>0</td><td>LED灯</td><td>10</td><td>烧水壶</td></tr>
+        <tr><td>1</td><td>吸尘器</td><td>11</td><td>电压力锅</td></tr>
+        <tr><td>2</td><td>吹风机</td><td>12</td><td>电取暖器</td></tr>
+        <tr><td>3</td><td>微波炉</td><td>13</td><td>电磁炉</td></tr>
+        <tr><td>4</td><td>抽油烟机</td><td>14</td><td>电视</td></tr>
+        <tr><td>5</td><td>水泵</td><td>15</td><td>电风扇</td></tr>
+        <tr><td>6</td><td>洗碗机</td><td>16</td><td>电饭煲</td></tr>
+        <tr><td>7</td><td>洗衣机含泵</td><td>17</td><td>空气炸锅</td></tr>
+        <tr><td>8</td><td>烘干机</td><td>18</td><td>空调</td></tr>
+        <tr><td>9</td><td>烤箱</td><td>19</td><td>跑步机</td></tr>
+    </tbody>
+</table>
+
+<h2>API 接口</h2>
+
+<h3>POST /predict — 单条推理</h3>
+
+<p><strong>请求：</strong></p>
+<pre><code>{
+  "features": [2200, 150, 30, 200, 0.02, 0.01, 2000, 120, 0.01, 0.003,
+               2003, 0.91, 0.005, 0.008, 15, 0.004, 8.7, 0.02, 0.001, 0.998,
+               0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+}</code></pre>
+
+<p><strong>响应：</strong></p>
+<pre><code>{
+  "device": "烧水壶",
+  "label_id": 10,
+  "confidence": 0.987654,
+  "device_power": 2000.0,
+  "pre_power": 200.0,
+  "post_power": 2200.0,
+  "probabilities": {"...": "..."}
+}</code></pre>
+
+<h3>POST /predict/batch — 批量推理</h3>
+
+<p><strong>请求：</strong></p>
+<pre><code>{
+  "features_list": [
+    [2200, 150, 30, 200, ...],
+    [250, 80, 20, 100, ...]
+  ]
+}</code></pre>
+
+<p><strong>响应：</strong></p>
+<pre><code>{
+  "results": [
+    {"device": "烧水壶", "label_id": 10, "confidence": 0.987, ...},
+    {"device": "LED灯", "label_id": 0, "confidence": 0.956, ...}
+  ],
+  "count": 2
+}</code></pre>
+
+<h3>GET /health — 健康检查</h3>
+<pre><code>{"status": "ok", "model_loaded": true}</code></pre>
+
+<h3>GET /labels — 负载类别列表</h3>
+<pre><code>{"labels": ["LED灯", "吸尘器", ...], "num_classes": 20}</code></pre>
+
+<h3>GET /features — 特征向量定义</h3>
+<pre><code>{"input_dim": 30, "effective_dim": 20, "reserved_dim": 10, "feature_names": [...]}</code></pre>
+
+<h2>部署方法</h2>
+
+<h3>方法一：直接运行</h3>
+<pre><code># 1. 安装依赖
+pip install -r requirements.txt
+
+# 2. 启动服务
+uvicorn app:app --host 0.0.0.0 --port 8000
+
+# 3. 查看 API 文档
+# 浏览器访问 http://localhost:8000/docs</code></pre>
+
+<h3>方法二：Docker 部署</h3>
+<pre><code># 1. 构建镜像
+docker build -t nilm-recognizer .
+
+# 2. 运行容器
+docker run -d -p 8000:8000 --name nilm-service nilm-recognizer
+
+# 3. 查看日志
+docker logs nilm-service
+
+# 4. 健康检查
+curl http://localhost:8000/health</code></pre>
+
+<h3>方法三：Python 直接调用（无需 HTTP）</h3>
+<pre><code>from inference import LoadInferenceEngine
+
+engine = LoadInferenceEngine()
+
+features = [2200, 150, 30, 200, 0.02, 0.01, 2000, 120, 0.01, 0.003,
+            2003, 0.91, 0.005, 0.008, 15, 0.004, 8.7, 0.02, 0.001, 0.998,
+            0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+
+result = engine.predict(features)
+print(result['device'], result['confidence'], result['device_power'])</code></pre>
+
+<h2>测试方法</h2>
+
+<h3>1. 使用测试客户端（推荐）</h3>
+
+<p>启动服务后，运行测试客户端：</p>
+<pre><code># 安装 requests 和 pandas（如未安装）
+pip install requests pandas
+
+# 运行全部测试（信息查询 + 单条推理 + 批量推理）
+python test_client.py
+
+</code></pre>
+
+<h3>2. CSV 批量测试</h3>
+
+<p>使用 <code>test_samples.csv</code> 进行端到端准确率验证：</p>
+<ul>
+    <li><strong>数据来源</strong>：从训练数据中筛选的 100 条样本，LGBM 均能正确识别</li>
+    <li><strong>覆盖范围</strong>：19 个负载类别（除"跑步机"外每类至少 1 条）</li>
+    <li><strong>CSV 格式</strong>：<code>f0~f19</code>（20维真实特征）+ <code>r0~r9</code>（10维填0）+ <code>label</code>（真实标签）</li>
+</ul>
+
+<p>测试流程：</p>
+<ol>
+    <li>启动 API 服务：<code>uvicorn app:app --port 8000</code></li>
+    <li>运行测试：<code>python test_client.py --csv-only</code></li>
+</ol>
+
+<p>输出示例：</p>
+<pre><code>── CSV 批量测试结果 ──
+  总样本: 100
+
+  类别统计:
+    LED灯: 7/7 (100%)
+    吸尘器: 3/3 (100%)
+    ...</code></pre>
+
+<h3>3. 使用 curl 手动测试</h3>
+<pre><code># 健康检查
+curl http://localhost:8000/health
+
+# 单条推理
+curl -X POST http://localhost:8000/predict \
+  -H "Content-Type: application/json" \
+  -d '{"features": [2200,150,30,200,0.02,0.01,2000,120,0.01,0.003,2003,0.91,0.005,0.008,15,0.004,8.7,0.02,0.001,0.998,0,0,0,0,0,0,0,0,0,0]}'
+
+# 查看特征定义
+curl http://localhost:8000/features</code></pre>
+
+
+<h3>test_samples.csv 类别分布</h3>
+
+<table>
+    <thead>
+        <tr><th>负载名称</th><th>样本数</th><th>负载名称</th><th>样本数</th></tr>
+    </thead>
+    <tbody>
+        <tr><td>LED灯</td><td>7</td><td>电取暖器</td><td>5</td></tr>
+        <tr><td>吸尘器</td><td>3</td><td>电磁炉</td><td>10</td></tr>
+        <tr><td>吹风机</td><td>6</td><td>电视</td><td>9</td></tr>
+        <tr><td>微波炉</td><td>6</td><td>电风扇</td><td>1</td></tr>
+        <tr><td>抽油烟机</td><td>11</td><td>电饭煲</td><td>10</td></tr>
+        <tr><td>水泵</td><td>2</td><td>空气炸锅</td><td>4</td></tr>
+        <tr><td>洗碗机</td><td>3</td><td>空调</td><td>2</td></tr>
+        <tr><td>洗衣机含泵</td><td>7</td><td colspan="2" style="text-align:center"><strong>合计: 100 条</strong></td></tr>
+        <tr><td>烘干机</td><td>2</td><td colspan="2"></td></tr>
+        <tr><td>烤箱</td><td>2</td><td colspan="2"></td></tr>
+        <tr><td>烧水壶</td><td>4</td><td colspan="2"></td></tr>
+        <tr><td>电压力锅</td><td>6</td><td colspan="2"></td></tr>
+    </tbody>
+</table>
+
+<h3>模型更新</h3>
+<div class="note">替换 <code>models/lgbm.txt</code> 后重启服务即可，无需改代码。</div>
+
+
+</body>
+</html>

@@ -1,0 +1,882 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NILM 单负载辨识算法 — 模型文档</title>
+<style>
+  :root {
+    --bg: #f8f9fa;
+    --card: #ffffff;
+    --border: #dee2e6;
+    --accent: #0d6efd;
+    --accent-light: #e7f1ff;
+    --green: #198754;
+    --orange: #fd7e14;
+    --red: #dc3545;
+    --code-bg: #f1f3f5;
+    --text: #212529;
+    --text-muted: #6c757d;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    padding: 0;
+  }
+  /* 顶部导航 */
+  .nav {
+    position: sticky; top: 0; z-index: 100;
+    background: var(--card);
+    border-bottom: 1px solid var(--border);
+    padding: 12px 40px;
+    display: flex; align-items: center; gap: 24px;
+  }
+  .nav h1 { font-size: 18px; font-weight: 600; white-space: nowrap; }
+  .nav a {
+    text-decoration: none; color: var(--accent);
+    font-size: 14px; padding: 4px 12px; border-radius: 6px;
+    transition: background .2s;
+  }
+  .nav a:hover { background: var(--accent-light); }
+  .nav .spacer { flex: 1; }
+  .nav .badge {
+    font-size: 12px; padding: 3px 10px; border-radius: 12px;
+    background: var(--green); color: #fff;
+  }
+
+  .container { max-width: 1100px; margin: 0 auto; padding: 32px 40px; }
+
+  /* 卡片 */
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 28px;
+    margin-bottom: 24px;
+    box-shadow: 0 1px 3px rgba(0,0,0,.06);
+  }
+  .card h2 {
+    font-size: 22px; margin-bottom: 16px;
+    padding-bottom: 10px; border-bottom: 2px solid var(--accent);
+    display: flex; align-items: center; gap: 8px;
+  }
+  .card h3 { font-size: 17px; margin: 20px 0 10px; color: #343a40; }
+  .card p, .card li { font-size: 14.5px; }
+  .card ul, .card ol { padding-left: 20px; margin: 8px 0; }
+  .card li { margin-bottom: 4px; }
+
+  /* 数据流图 */
+  .flow {
+    display: flex; flex-wrap: wrap; align-items: stretch;
+    gap: 0; margin: 20px 0;
+  }
+  .flow-node {
+    flex: 1; min-width: 140px;
+    border-radius: 10px; padding: 16px 12px;
+    text-align: center; position: relative;
+    display: flex; flex-direction: column; justify-content: center;
+  }
+  .flow-node.input { background: var(--accent-light); border: 1px solid #b3d7ff; }
+  .flow-node.feat { background: #fff3cd; border: 1px solid #ffe69c; }
+  .flow-node.model { background: #d1e7dd; border: 1px solid #a3cfbb; }
+  .flow-node.output { background: #f8d7da; border: 1px solid #f1aeb5; }
+  .flow-arrow {
+    display: flex; align-items: center; justify-content: center;
+    font-size: 28px; color: var(--text-muted);
+    padding: 0 4px; min-width: 30px;
+  }
+  .flow-node .node-title { font-weight: 600; font-size: 14px; margin-bottom: 4px; }
+  .flow-node .node-desc { font-size: 12px; color: var(--text-muted); }
+  .flow-node .node-shape {
+    font-family: "Cascadia Code", "Consolas", monospace;
+    font-size: 11px; background: rgba(0,0,0,.05);
+    padding: 2px 6px; border-radius: 4px; margin-top: 4px;
+    display: inline-block;
+  }
+
+  /* 代码块 */
+  pre {
+    background: var(--code-bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 14px 18px;
+    overflow-x: auto;
+    font-size: 13px;
+    line-height: 1.5;
+    margin: 10px 0;
+  }
+  code {
+    font-family: "Cascadia Code", "Consolas", monospace;
+    font-size: 13px;
+  }
+  pre code { font-size: 13px; }
+  :not(pre) > code {
+    background: var(--code-bg); padding: 2px 6px; border-radius: 4px;
+  }
+
+  /* 表格 */
+  table {
+    width: 100%; border-collapse: collapse; margin: 12px 0;
+    font-size: 14px;
+  }
+  th, td {
+    border: 1px solid var(--border);
+    padding: 8px 12px; text-align: left;
+  }
+  th { background: var(--accent-light); font-weight: 600; }
+  tr:nth-child(even) { background: #f8f9fa; }
+  td.center, th.center { text-align: center; }
+
+  /* 标签 */
+  .tag {
+    display: inline-block; font-size: 12px;
+    padding: 2px 10px; border-radius: 10px; font-weight: 500;
+    margin-right: 4px;
+  }
+  .tag-blue { background: var(--accent-light); color: var(--accent); }
+  .tag-green { background: #d1e7dd; color: var(--green); }
+  .tag-orange { background: #fff3cd; color: var(--orange); }
+
+  /* 性能指标卡片 */
+  .metrics-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 16px; margin: 16px 0;
+  }
+  .metric-box {
+    border-radius: 10px; padding: 20px; text-align: center;
+  }
+  .metric-box .metric-val { font-size: 28px; font-weight: 700; }
+  .metric-box .metric-label { font-size: 13px; color: var(--text-muted); margin-top: 4px; }
+  .metric-box.green { background: #d1e7dd; }
+  .metric-box.green .metric-val { color: var(--green); }
+  .metric-box.blue { background: var(--accent-light); }
+  .metric-box.blue .metric-val { color: var(--accent); }
+  .metric-box.orange { background: #fff3cd; }
+  .metric-box.orange .metric-val { color: var(--orange); }
+
+  /* 架构图 */
+  .arch-diagram {
+    text-align: center; margin: 20px 0;
+  }
+  .arch-diagram svg { max-width: 100%; }
+
+  .note {
+    background: #fff8e1; border-left: 4px solid var(--orange);
+    padding: 12px 18px; border-radius: 0 8px 8px 0;
+    margin: 12px 0; font-size: 14px;
+  }
+  .note-blue {
+    background: var(--accent-light); border-left-color: var(--accent);
+  }
+
+  /* 文件树 */
+  .file-tree {
+    font-family: "Cascadia Code", "Consolas", monospace;
+    font-size: 13px; line-height: 1.8;
+    background: var(--code-bg); border-radius: 8px;
+    padding: 16px 20px; margin: 12px 0;
+  }
+  .file-tree .dir { font-weight: 600; color: var(--accent); }
+  .file-tree .file { color: var(--text); }
+  .file-tree .desc { color: var(--text-muted); font-size: 12px; }
+</style>
+</head>
+<body>
+
+<!-- ── 导航 ── -->
+<nav class="nav">
+  <h1>NILM 单负载辨识算法</h1>
+  <a href="#overview">概述</a>
+  <a href="#dataflow">数据流</a>
+  <a href="#lgbm">LightGBM</a>
+  <a href="#cnn1d">1D CNN</a>
+  <a href="#cnn2d">2D CNN</a>
+  <a href="#fusion">融合</a>
+  <a href="#performance">性能</a>
+  <span class="spacer"></span>
+  <span class="badge">v1.0</span>
+</nav>
+
+<div class="container">
+
+<!-- ════════════════════════════════════════════════════ -->
+<!--  概述 -->
+<!-- ════════════════════════════════════════════════════ -->
+<section class="card" id="overview">
+  <h2>概述</h2>
+  <p>NILM（非侵入式负荷监测）单负载辨识算法，基于预切分的单负载电压/电流信号，
+    通过提取稳态特征进行 <strong>20 类负载</strong>分类（25 个采集样本，LED1~LED6 合并为"LED灯"）。</p>
+
+  <h3>核心思路</h3>
+  <ol>
+    <li><strong>滑窗切分</strong>：将每个负载的稳态运行段按 2s 窗口、0.5s 步长切分为多个独立样本</li>
+    <li><strong>轻量增强</strong>：每个窗口做加噪 + 相位扰动，扩充 4 倍</li>
+    <li><strong>三路特征</strong>：传统统计特征（LGBM）、稳态周期波形（1D CNN）、V-I 轨迹图（2D CNN）</li>
+    <li><strong>加权融合</strong>：三个模型的概率输出加权平均，得到最终预测</li>
+  </ol>
+
+  <h3>20 类负载列表</h3>
+  <table>
+    <tr><th class="center">ID</th><th>类别</th><th class="center">ID</th><th>类别</th><th class="center">ID</th><th>类别</th><th class="center">ID</th><th>类别</th></tr>
+    <tr><td class="center">0</td><td>LED灯</td><td class="center">1</td><td>吸尘器</td><td class="center">2</td><td>空气炸锅</td><td class="center">3</td><td>微波炉</td></tr>
+    <tr><td class="center">4</td><td>烧水壶</td><td class="center">5</td><td>洗碗机</td><td class="center">6</td><td>电饭煲</td><td class="center">7</td><td>洗衣机含泵</td></tr>
+    <tr><td class="center">8</td><td>烘干机</td><td class="center">9</td><td>烤箱</td><td class="center">10</td><td>电压力锅</td><td class="center">11</td><td>电磁炉</td></tr>
+    <tr><td class="center">12</td><td>电取暖器</td><td class="center">13</td><td>电视</td><td class="center">14</td><td>电风扇</td><td class="center">15</td><td>电风扇</td></tr>
+    <tr><td class="center">16</td><td>电饭煲</td><td class="center">17</td><td>烘干机</td><td class="center">18</td><td>空调</td><td class="center">19</td><td>跑步机</td></tr>
+  </table>
+  <div class="note">注：上表 ID 映射由 <code>LABEL2ID</code> 字典自动生成（按类别名排序），实际 ID 以代码为准。</div>
+
+  <h3>数据集规模</h3>
+  <table>
+    <tr><th>项目</th><th class="center">数量</th><th>说明</th></tr>
+    <tr><td>原始采集负载</td><td class="center">25</td><td>25 个 npz 文件，LED1~LED6 归为一类</td></tr>
+    <tr><td>滑窗样本总数</td><td class="center">11,166</td><td>2s 窗口，0.5s 步长</td></tr>
+    <tr><td>增强后样本总数</td><td class="center">44,664</td><td>每个窗口 ×4（原始 + 加噪 + 2次相位扰动）</td></tr>
+    <tr><td>训练集</td><td class="center">31,264</td><td>70%，按负载分层抽样</td></tr>
+    <tr><td>验证集</td><td class="center">6,700</td><td>15%，用于 EarlyStopping</td></tr>
+    <tr><td>测试集</td><td class="center">6,700</td><td>15%，最终评估</td></tr>
+  </table>
+</section>
+
+<!-- ════════════════════════════════════════════════════ -->
+<!--  整体数据流 -->
+<!-- ════════════════════════════════════════════════════ -->
+<section class="card" id="dataflow">
+  <h2>整体数据流</h2>
+  <p>从原始 npz 信号到最终分类结果的完整数据流如下：</p>
+
+  <!-- 第一行：信号 → 稳态段 → 滑窗 -->
+  <div class="flow">
+    <div class="flow-node input">
+      <div class="node-title">原始 npz 信号</div>
+      <div class="node-desc">电压 V + 电流 I<br>6400 Hz 采样</div>
+      <div class="node-shape">(N,)</div>
+    </div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-node feat">
+      <div class="node-title">稳态段检测</div>
+      <div class="node-desc">RMS分箱 + Otsu阈值<br>最长active段</div>
+      <div class="node-shape">(start, end)</div>
+    </div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-node feat">
+      <div class="node-title">滑窗切分</div>
+      <div class="node-desc">2s窗口 / 0.5s步长<br>+ 4倍增强</div>
+      <div class="node-shape">(N_win, 12800)</div>
+    </div>
+  </div>
+
+  <!-- 第二行：三路特征提取 -->
+  <div class="flow">
+    <div class="flow-node feat" style="flex:1;">
+      <div class="node-title">传统统计特征</div>
+      <div class="node-desc">功率9维 + 谐波28维 + V-I统计15维</div>
+      <div class="node-shape">(N, 52) → 筛选 → (N, 15)</div>
+    </div>
+    <div class="flow-arrow" style="visibility:hidden;">→</div>
+    <div class="flow-node feat" style="flex:1;">
+      <div class="node-title">稳态周期波形</div>
+      <div class="node-desc">1个工频周期 128点<br>归一化到 [-1,1]</div>
+      <div class="node-shape">(N, 128)</div>
+    </div>
+    <div class="flow-arrow" style="visibility:hidden;">→</div>
+    <div class="flow-node feat" style="flex:1;">
+      <div class="node-title">V-I 轨迹图</div>
+      <div class="node-desc">128×128 灰度图<br>2D直方图归一化</div>
+      <div class="node-shape">(N, 128, 128)</div>
+    </div>
+  </div>
+
+  <!-- 第三行：三路模型 -->
+  <div class="flow">
+    <div class="flow-arrow">↓</div>
+    <div class="flow-arrow">↓</div>
+    <div class="flow-arrow">↓</div>
+  </div>
+
+  <div class="flow">
+    <div class="flow-node model" style="flex:1;">
+      <div class="node-title">LightGBM</div>
+      <div class="node-desc">15维筛选特征<br>多分类 + balanced权重</div>
+    </div>
+    <div class="flow-arrow" style="visibility:hidden;">→</div>
+    <div class="flow-node model" style="flex:1;">
+      <div class="node-title">1D CNN</div>
+      <div class="node-desc">128点波形<br>3层Conv + GAP</div>
+    </div>
+    <div class="flow-arrow" style="visibility:hidden;">→</div>
+    <div class="flow-node model" style="flex:1;">
+      <div class="node-title">2D CNN</div>
+      <div class="node-desc">128×128图像<br>3层Conv + GAP</div>
+    </div>
+  </div>
+
+  <!-- 第四行：融合输出 -->
+  <div class="flow">
+    <div class="flow-arrow">↓</div>
+    <div class="flow-arrow">↓</div>
+    <div class="flow-arrow">↓</div>
+  </div>
+
+  <div class="flow">
+    <div class="flow-node output" style="flex:1;">
+      <div class="node-title">加权融合</div>
+      <div class="node-desc">0.4 × LGBM + 0.3 × CNN1D + 0.3 × CNN2D</div>
+    </div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-node output" style="flex:1;">
+      <div class="node-title">最终预测</div>
+      <div class="node-desc">argmax(融合概率)</div>
+      <div class="node-shape">(N,) 标签ID</div>
+    </div>
+  </div>
+
+  <h3>特征提取详情</h3>
+  <table>
+    <tr><th>特征类别</th><th class="center">维度</th><th>特征名</th><th>说明</th></tr>
+    <tr>
+      <td>功率/导纳</td><td class="center">9</td>
+      <td><code>i_rms, v_rms, p_active, q_reactive, s_apparent, pf, y1_real, y1_imag, y1_mag</code></td>
+      <td>稳态段绝对值（非差分），反映功率等级</td>
+    </tr>
+    <tr>
+      <td>谐波绝对幅值</td><td class="center">10</td>
+      <td><code>h1_abs ~ h10_abs</code></td>
+      <td>FFT 前10次谐波绝对幅值</td>
+    </tr>
+    <tr>
+      <td>谐波含有率</td><td class="center">9</td>
+      <td><code>hr2 ~ hr10</code></td>
+      <td>h_h / h1 归一化比值，区分非线性特性</td>
+    </tr>
+    <tr>
+      <td>谐波相位</td><td class="center">9</td>
+      <td><code>phase2 ~ phase10</code></td>
+      <td>谐波相位角（弧度）</td>
+    </tr>
+    <tr>
+      <td>V-I 轨迹统计</td><td class="center">15</td>
+      <td><code>vi_area, vi_perimeter, vi_cx, vi_cy, vi_width, vi_height, vi_aspect_ratio, vi_symmetry_x, vi_symmetry_y, vi_fill_rate, vi_major_axis_angle, vi_eccentricity, vi_density_mean, vi_density_std, vi_density_max</code></td>
+      <td>V-I Lissajous 轨迹的几何特征</td>
+    </tr>
+    <tr style="font-weight:600;">
+      <td>合计</td><td class="center">52</td>
+      <td colspan="2">筛选后保留 15 维（方差过滤 → 相关性过滤 → LGBM 重要性）</td>
+    </tr>
+  </table>
+
+  <h3>筛选保留的 15 个特征</h3>
+  <div class="note note-blue">
+    <code>y1_mag, q_reactive, h3_abs, v_rms, vi_eccentricity, h2_abs, hr9, h5_abs, hr3, h9_abs, vi_major_axis_angle, vi_symmetry_y, vi_aspect_ratio, h7_abs, hr5</code>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════ -->
+<!--  LightGBM -->
+<!-- ════════════════════════════════════════════════════ -->
+<section class="card" id="lgbm">
+  <h2>模型一：LightGBM 分类器</h2>
+  <p>
+    <span class="tag tag-blue">传统ML</span>
+    <span class="tag tag-green">15维特征</span>
+    <span class="tag tag-orange">多分类</span>
+  </p>
+
+  <h3>数据流</h3>
+  <div class="flow">
+    <div class="flow-node input">
+      <div class="node-title">输入：筛选特征矩阵</div>
+      <div class="node-desc">15维传统统计特征</div>
+      <div class="node-shape">(N, 15) float64</div>
+    </div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-node model">
+      <div class="node-title">LightGBM</div>
+      <div class="node-desc">num_leaves=15<br>n_estimators=300<br>class_weight=balanced</div>
+    </div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-node output">
+      <div class="node-title">输出：类别概率</div>
+      <div class="node-desc">20类 softmax 概率</div>
+      <div class="node-shape">(N, 20) float64</div>
+    </div>
+  </div>
+
+  <h3>输入格式</h3>
+  <pre><code># 训练时
+X_train: np.ndarray, shape = (n_samples, 15), dtype = float64
+y_train: np.ndarray, shape = (n_samples,),    dtype = int32   # 标签ID 0~19
+
+# 可选验证集（用于 EarlyStopping）
+X_val:   np.ndarray, shape = (n_val, 15)
+y_val:   np.ndarray, shape = (n_val,)
+
+# 推理时
+X:       np.ndarray, shape = (n_infer, 15)
+
+# 特征顺序（必须一致）:
+# ['y1_mag', 'q_reactive', 'h3_abs', 'v_rms', 'vi_eccentricity',
+#  'h2_abs', 'hr9', 'h5_abs', 'hr3', 'h9_abs',
+#  'vi_major_axis_angle', 'vi_symmetry_y', 'vi_aspect_ratio',
+#  'h7_abs', 'hr5']</code></pre>
+
+  <h3>输出格式</h3>
+  <pre><code># predict_proba 返回
+proba: np.ndarray, shape = (n_infer, 20), dtype = float64
+# 每行求和为 1.0，proba[i][j] 表示第 i 个样本属于类别 j 的概率
+
+# predict 返回
+pred:  np.ndarray, shape = (n_infer,), dtype = int64
+# pred[i] = argmax(proba[i])，即概率最大的类别 ID</code></pre>
+
+  <h3>超参数</h3>
+  <table>
+    <tr><th>参数</th><th class="center">值</th><th>说明</th></tr>
+    <tr><td>objective</td><td class="center">multiclass</td><td>多分类目标</td></tr>
+    <tr><td>num_class</td><td class="center">20</td><td>类别数</td></tr>
+    <tr><td>num_leaves</td><td class="center">15</td><td>叶子节点数（降低复杂度）</td></tr>
+    <tr><td>learning_rate</td><td class="center">0.03</td><td>学习率</td></tr>
+    <tr><td>n_estimators</td><td class="center">300</td><td>最大迭代次数</td></tr>
+    <tr><td>min_child_samples</td><td class="center">2</td><td>叶子最小样本数</td></tr>
+    <tr><td>subsample</td><td class="center">0.7</td><td>行采样比例</td></tr>
+    <tr><td>colsample_bytree</td><td class="center">0.7</td><td>列采样比例</td></tr>
+    <tr><td>reg_alpha</td><td class="center">0.1</td><td>L1 正则化</td></tr>
+    <tr><td>reg_lambda</td><td class="center">1.0</td><td>L2 正则化</td></tr>
+    <tr><td>class_weight</td><td class="center">balanced</td><td>类别权重平衡（通过 sample_weight 实现）</td></tr>
+    <tr><td>early_stopping_rounds</td><td class="center">20</td><td>验证集早停（提供验证集时）</td></tr>
+  </table>
+
+  <h3>模型文件</h3>
+  <p><code>models/saved/final/lgbm.txt</code> — LightGBM 模型文件（文本格式）</p>
+</section>
+
+<!-- ════════════════════════════════════════════════════ -->
+<!--  CNN1D -->
+<!-- ════════════════════════════════════════════════════ -->
+<section class="card" id="cnn1d">
+  <h2>模型二：1D CNN 分类器（稳态周期波形）</h2>
+  <p>
+    <span class="tag tag-blue">深度学习</span>
+    <span class="tag tag-green">128点波形</span>
+    <span class="tag tag-orange">TensorFlow/Keras</span>
+  </p>
+
+  <h3>数据流</h3>
+  <div class="flow">
+    <div class="flow-node input">
+      <div class="node-title">输入：稳态周期波形</div>
+      <div class="node-desc">1个工频周期(128点)<br>归一化到[-1,1]</div>
+      <div class="node-shape">(N, 128) float32</div>
+    </div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-node model">
+      <div class="node-title">1D CNN</div>
+      <div class="node-desc">Conv1D×3 + BN + GAP<br>Dense(64) + Dropout(0.5)</div>
+    </div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-node output">
+      <div class="node-title">输出：类别概率</div>
+      <div class="node-desc">20类 softmax 概率</div>
+      <div class="node-shape">(N, 20) float32</div>
+    </div>
+  </div>
+
+  <h3>网络结构</h3>
+  <pre><code>Input(shape=(128, 1))
+  ├─ Conv1D(16, kernel=8, relu, same)  →  BatchNorm  →  MaxPool1D(2)    # (64, 16)
+  ├─ Conv1D(32, kernel=4, relu, same)  →  BatchNorm  →  MaxPool1D(2)    # (32, 32)
+  ├─ Conv1D(64, kernel=3, relu, same)  →  BatchNorm  →  GlobalAvgPool1D # (64,)
+  ├─ Dense(64, relu)                   →  Dropout(0.5)
+  └─ Dense(20, softmax)                                                   # (20,)
+
+Total params: ~15K（轻量模型）</code></pre>
+
+  <h3>输入格式</h3>
+  <pre><code># 训练时
+X_train: np.ndarray, shape = (n_samples, 128), dtype = float32
+#   每行是1个工频周期的电流波形，已归一化到[-1,1]
+#   自动扩展维度为 (n_samples, 128, 1)
+y_train: np.ndarray, shape = (n_samples,), dtype = int32
+
+# 可选验证集
+X_val: np.ndarray, shape = (n_val, 128)
+y_val: np.ndarray, shape = (n_val,)
+
+# 推理时
+X: np.ndarray, shape = (n_infer, 128) 或 (128,)</code></pre>
+
+  <h3>输出格式</h3>
+  <pre><code># predict_proba 返回
+proba: np.ndarray, shape = (n_infer, 20), dtype = float32
+# softmax 概率，每行求和 = 1.0
+
+# predict 返回
+pred:  np.ndarray, shape = (n_infer,), dtype = int64</code></pre>
+
+  <h3>超参数</h3>
+  <table>
+    <tr><th>参数</th><th class="center">值</th><th>说明</th></tr>
+    <tr><td>optimizer</td><td class="center">Adam</td><td>优化器</td></tr>
+    <tr><td>learning_rate</td><td class="center">5e-4</td><td>初始学习率</td></tr>
+    <tr><td>loss</td><td class="center">sparse_categorical_crossentropy</td><td>损失函数</td></tr>
+    <tr><td>batch_size</td><td class="center">32</td><td>批大小</td></tr>
+    <tr><td>epochs</td><td class="center">30</td><td>最大训练轮数</td></tr>
+    <tr><td>ReduceLROnPlateau</td><td class="center">patience=3, factor=0.5</td><td>监控 val_loss，3轮无改善则学习率减半</td></tr>
+    <tr><td>EarlyStopping</td><td class="center">patience=5, restore_best</td><td>监控 val_loss，5轮无改善则停止，恢复最佳权重</td></tr>
+    <tr><td>sample_weight</td><td class="center">balanced</td><td>类别权重平衡</td></tr>
+  </table>
+
+  <h3>模型文件</h3>
+  <p><code>models/saved/final/cnn1d.keras</code> — Keras 模型文件</p>
+</section>
+
+<!-- ════════════════════════════════════════════════════ -->
+<!--  CNN2D -->
+<!-- ════════════════════════════════════════════════════ -->
+<section class="card" id="cnn2d">
+  <h2>模型三：2D CNN 分类器（V-I 轨迹图）</h2>
+  <p>
+    <span class="tag tag-blue">深度学习</span>
+    <span class="tag tag-green">128×128图像</span>
+    <span class="tag tag-orange">TensorFlow/Keras</span>
+  </p>
+
+  <h3>数据流</h3>
+  <div class="flow">
+    <div class="flow-node input">
+      <div class="node-title">输入：V-I 轨迹灰度图</div>
+      <div class="node-desc">5个工频周期<br>2D直方图归一化</div>
+      <div class="node-shape">(N, 128, 128) float32</div>
+    </div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-node model">
+      <div class="node-title">2D CNN</div>
+      <div class="node-desc">Conv2D×3 + BN + GAP<br>Dense(64) + Dropout(0.5)</div>
+    </div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-node output">
+      <div class="node-title">输出：类别概率</div>
+      <div class="node-desc">20类 softmax 概率</div>
+      <div class="node-shape">(N, 20) float32</div>
+    </div>
+  </div>
+
+  <h3>网络结构</h3>
+  <pre><code>Input(shape=(128, 128, 1))
+  ├─ Conv2D(16, kernel=3, relu, same)  →  BatchNorm  →  MaxPool2D(2)    # (64, 64, 16)
+  ├─ Conv2D(32, kernel=3, relu, same)  →  BatchNorm  →  MaxPool2D(2)    # (32, 32, 32)
+  ├─ Conv2D(64, kernel=3, relu, same)  →  BatchNorm  →  MaxPool2D(2)    # (16, 16, 64)
+  ├─ GlobalAveragePooling2D()                                                 # (64,)
+  ├─ Dense(64, relu)                   →  Dropout(0.5)
+  └─ Dense(20, softmax)                                                       # (20,)
+
+Total params: ~30K（轻量模型）</code></pre>
+
+  <h3>输入格式</h3>
+  <pre><code># 训练时
+X_train: np.ndarray, shape = (n_samples, 128, 128), dtype = float32
+#   每个样本是 V-I 轨迹灰度图，值域 [0, 1]
+#   自动扩展维度为 (n_samples, 128, 128, 1)
+y_train: np.ndarray, shape = (n_samples,), dtype = int32
+
+# 可选验证集
+X_val: np.ndarray, shape = (n_val, 128, 128)
+y_val: np.ndarray, shape = (n_val,)
+
+# 推理时
+X: np.ndarray, shape = (n_infer, 128, 128) 或 (128, 128)</code></pre>
+
+  <h3>输出格式</h3>
+  <pre><code># predict_proba 返回
+proba: np.ndarray, shape = (n_infer, 20), dtype = float32
+
+# predict 返回
+pred:  np.ndarray, shape = (n_infer,), dtype = int64</code></pre>
+
+  <h3>超参数</h3>
+  <table>
+    <tr><th>参数</th><th class="center">值</th><th>说明</th></tr>
+    <tr><td>optimizer</td><td class="center">Adam</td><td>优化器</td></tr>
+    <tr><td>learning_rate</td><td class="center">1e-3</td><td>初始学习率</td></tr>
+    <tr><td>loss</td><td class="center">sparse_categorical_crossentropy</td><td>损失函数</td></tr>
+    <tr><td>batch_size</td><td class="center">32</td><td>批大小</td></tr>
+    <tr><td>epochs</td><td class="center">15</td><td>最大训练轮数</td></tr>
+    <tr><td>ReduceLROnPlateau</td><td class="center">patience=3, factor=0.5</td><td>监控 val_loss</td></tr>
+    <tr><td>EarlyStopping</td><td class="center">patience=5, restore_best</td><td>监控 val_loss，恢复最佳权重</td></tr>
+    <tr><td>sample_weight</td><td class="center">balanced</td><td>类别权重平衡</td></tr>
+  </table>
+
+  <h3>模型文件</h3>
+  <p><code>models/saved/final/cnn2d.keras</code> — Keras 模型文件</p>
+</section>
+
+<!-- ════════════════════════════════════════════════════ -->
+<!--  融合 -->
+<!-- ════════════════════════════════════════════════════ -->
+<section class="card" id="fusion">
+  <h2>模型融合策略</h2>
+  <p>三个模型的概率输出通过<strong>加权平均</strong>进行融合，再取 argmax 得到最终预测标签。</p>
+
+  <h3>融合公式</h3>
+  <pre><code># 三个模型的概率输出
+proba_lgbm  : (N, 20)  # LightGBM 输出
+proba_cnn1d : (N, 20)  # 1D CNN 输出
+proba_cnn2d : (N, 20)  # 2D CNN 输出
+
+# 加权融合
+w_lgbm  = 0.4
+w_cnn1d = 0.3
+w_cnn2d = 0.3
+
+fused_proba = (w_lgbm * proba_lgbm + w_cnn1d * proba_cnn1d + w_cnn2d * proba_cnn2d) / (w_lgbm + w_cnn1d + w_cnn2d)
+
+# 最终预测
+y_pred = argmax(fused_proba, axis=1)  # (N,)</code></pre>
+
+  <h3>融合权重设计依据</h3>
+  <table>
+    <tr><th>模型</th><th class="center">权重</th><th>依据</th></tr>
+    <tr><td>LightGBM</td><td class="center">0.4</td><td>传统特征最稳定，准确率最高，给予最大权重</td></tr>
+    <tr><td>1D CNN</td><td class="center">0.3</td><td>稳态波形有补充信息，但准确率略低</td></tr>
+    <tr><td>2D CNN</td><td class="center">0.3</td><td>V-I 轨迹图提供非线性特征视角</td></tr>
+  </table>
+
+  <h3>融合数据流</h3>
+  <div class="flow">
+    <div class="flow-node model">
+      <div class="node-title">LGBM 概率</div>
+      <div class="node-shape">(N, 20) × 0.4</div>
+    </div>
+    <div class="flow-arrow">+</div>
+    <div class="flow-node model">
+      <div class="node-title">CNN1D 概率</div>
+      <div class="node-shape">(N, 20) × 0.3</div>
+    </div>
+    <div class="flow-arrow">+</div>
+    <div class="flow-node model">
+      <div class="node-title">CNN2D 概率</div>
+      <div class="node-shape">(N, 20) × 0.3</div>
+    </div>
+    <div class="flow-arrow">=</div>
+    <div class="flow-node output">
+      <div class="node-title">融合概率</div>
+      <div class="node-desc">argmax → 最终标签</div>
+      <div class="node-shape">(N,)</div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════ -->
+<!--  性能 -->
+<!-- ════════════════════════════════════════════════════ -->
+<section class="card" id="performance">
+  <h2>模型性能</h2>
+  <p>在 6,700 个测试样本上的评估结果：</p>
+
+  <div class="metrics-grid">
+    <div class="metric-box green">
+      <div class="metric-val">99.99%</div>
+      <div class="metric-label">LGBM 准确率</div>
+    </div>
+    <div class="metric-box blue">
+      <div class="metric-val">95.78%</div>
+      <div class="metric-label">CNN1D 准确率</div>
+    </div>
+    <div class="metric-box orange">
+      <div class="metric-val">99.25%</div>
+      <div class="metric-label">CNN2D 准确率</div>
+    </div>
+    <div class="metric-box green">
+      <div class="metric-val">99.99%</div>
+      <div class="metric-label">融合准确率</div>
+    </div>
+  </div>
+
+  <h3>各模型详细指标对比</h3>
+  <table>
+    <tr>
+      <th>模型</th>
+      <th class="center">准确率</th>
+      <th class="center">F1 (macro)</th>
+      <th class="center">F1 (weighted)</th>
+      <th>说明</th>
+    </tr>
+    <tr>
+      <td>LightGBM</td>
+      <td class="center">0.9999</td>
+      <td class="center">0.9996</td>
+      <td class="center">0.9999</td>
+      <td>15维筛选特征，仅1个样本误分类</td>
+    </tr>
+    <tr>
+      <td>1D CNN</td>
+      <td class="center">0.9578</td>
+      <td class="center">0.9154</td>
+      <td class="center">0.9579</td>
+      <td>128点波形，部分相似负载混淆</td>
+    </tr>
+    <tr>
+      <td>2D CNN</td>
+      <td class="center">0.9925</td>
+      <td class="center">0.9908</td>
+      <td class="center">0.9926</td>
+      <td>V-I 轨迹图，收敛快但波动</td>
+    </tr>
+    <tr style="font-weight:600; background: #d1e7dd;">
+      <td>融合</td>
+      <td class="center">0.9999</td>
+      <td class="center">0.9996</td>
+      <td class="center">0.9999</td>
+      <td>加权融合，6700个测试样本仅1个误分类</td>
+    </tr>
+  </table>
+
+  <h3>逐类别 F1 分数（融合模型）</h3>
+  <table>
+    <tr><th>类别</th><th class="center">Precision</th><th class="center">Recall</th><th class="center">F1</th><th class="center">测试样本数</th></tr>
+    <tr><td>LED灯</td><td class="center">1.0000</td><td class="center">1.0000</td><td class="center">1.0000</td><td class="center">43</td></tr>
+    <tr><td>吸尘器</td><td class="center">1.0000</td><td class="center">1.0000</td><td class="center">1.0000</td><td class="center">110</td></tr>
+    <tr><td>吹风机</td><td class="center">1.0000</td><td class="center">1.0000</td><td class="center">1.0000</td><td class="center">113</td></tr>
+    <tr><td>微波炉</td><td class="center">1.0000</td><td class="center">1.0000</td><td class="center">1.0000</td><td class="center">113</td></tr>
+    <tr><td>抽油烟机</td><td class="center">1.0000</td><td class="center">1.0000</td><td class="center">1.0000</td><td class="center">122</td></tr>
+    <tr><td>水泵</td><td class="center">1.0000</td><td class="center">1.0000</td><td class="center">1.0000</td><td class="center">1548</td></tr>
+    <tr><td>洗碗机</td><td class="center">1.0000</td><td class="center">1.0000</td><td class="center">1.0000</td><td class="center">805</td></tr>
+    <tr><td>洗衣机含泵</td><td class="center">1.0000</td><td class="center">1.0000</td><td class="center">1.0000</td><td class="center">1922</td></tr>
+    <tr><td>烘干机</td><td class="center">1.0000</td><td class="center">1.0000</td><td class="center">1.0000</td><td class="center">106</td></tr>
+    <tr><td>烤箱</td><td class="center">1.0000</td><td class="center">1.0000</td><td class="center">1.0000</td><td class="center">100</td></tr>
+    <tr><td>烧水壶</td><td class="center">1.0000</td><td class="center">0.9949</td><td class="center">0.9974</td><td class="center">195</td></tr>
+    <tr><td>电压力锅</td><td class="center">1.0000</td><td class="center">1.0000</td><td class="center">1.0000</td><td class="center">22</td></tr>
+    <tr><td>电取暖器</td><td class="center">1.0000</td><td class="center">1.0000</td><td class="center">1.0000</td><td class="center">127</td></tr>
+    <tr><td>电磁炉</td><td class="center">0.9903</td><td class="center">1.0000</td><td class="center">0.9951</td><td class="center">102</td></tr>
+    <tr><td>电视</td><td class="center">1.0000</td><td class="center">1.0000</td><td class="center">1.0000</td><td class="center">130</td></tr>
+    <tr><td>电风扇</td><td class="center">1.0000</td><td class="center">1.0000</td><td class="center">1.0000</td><td class="center">100</td></tr>
+    <tr><td>电饭煲</td><td class="center">1.0000</td><td class="center">1.0000</td><td class="center">1.0000</td><td class="center">583</td></tr>
+    <tr><td>空气炸锅</td><td class="center">1.0000</td><td class="center">1.0000</td><td class="center">1.0000</td><td class="center">112</td></tr>
+    <tr><td>空调</td><td class="center">1.0000</td><td class="center">1.0000</td><td class="center">1.0000</td><td class="center">163</td></tr>
+    <tr><td>跑步机</td><td class="center">1.0000</td><td class="center">1.0000</td><td class="center">1.0000</td><td class="center">184</td></tr>
+  </table>
+
+  <div class="note">
+    <strong>最佳类别：</strong>LED灯 (F1=1.0000)　
+    <strong>最差类别：</strong>电磁炉 (F1=0.9951)　
+    <strong>唯一误分类：</strong>1个烧水壶样本被误判为电磁炉
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════ -->
+<!--  文件结构 -->
+<!-- ════════════════════════════════════════════════════ -->
+<section class="card" id="files">
+  <h2>项目文件结构</h2>
+  <div class="file-tree">
+<span class="dir">nilm_algorithm/</span>
+├── <span class="file">config.py</span>                     <span class="desc"># 全局配置：路径、负载定义、采样参数、超参数</span>
+├── <span class="file">train.py</span>                      <span class="desc"># 训练主流程：滑窗切分→增强→划分→训练→评估</span>
+├── <span class="file">evaluate.py</span>                   <span class="desc"># 评估与可视化：混淆矩阵、分类报告、模型对比</span>
+├── <span class="file">pipeline.py</span>                   <span class="desc"># 端到端推理：信号→特征提取→模型分类</span>
+│
+├── <span class="dir">feature_extraction/</span>
+│   ├── <span class="file">steady_state.py</span>           <span class="desc"># 稳态段检测 + 功率/导纳特征 + 周期波形提取</span>
+│   ├── <span class="file">steady_delta.py</span>           <span class="desc"># 稳态差分特征（Hart方法，备用）</span>
+│   ├── <span class="file">fft_features.py</span>           <span class="desc"># 频域谐波特征：绝对幅值 + 含有率 + 相位</span>
+│   ├── <span class="file">vi_trajectory.py</span>          <span class="desc"># V-I 轨迹图与统计特征（15维几何特征）</span>
+│   └── <span class="file">transient_stats.py</span>       <span class="desc"># 暂态统计特征（备用）</span>
+│
+├── <span class="dir">feature_selection/</span>
+│   └── <span class="file">select_features.py</span>       <span class="desc"># 3步筛选：方差过滤→相关性过滤→LGBM重要性</span>
+│
+├── <span class="dir">data_augmentation/</span>
+│   └── <span class="file">augment.py</span>               <span class="desc"># 数据增强：滑窗+加噪+相位扰动+幅值缩放</span>
+│
+├── <span class="dir">models/</span>
+│   ├── <span class="file">lgbm_classifier.py</span>       <span class="desc"># LightGBM 分类器封装</span>
+│   ├── <span class="file">cnn_1d.py</span>                <span class="desc"># 1D CNN 分类器（128点波形）</span>
+│   ├── <span class="file">cnn_2d.py</span>                <span class="desc"># 2D CNN 分类器（128×128 V-I图）</span>
+│   └── <span class="dir">saved/final/</span>
+│       ├── <span class="file">lgbm.txt</span>             <span class="desc"># LightGBM 模型文件</span>
+│       ├── <span class="file">cnn1d.keras</span>          <span class="desc"># 1D CNN 模型文件</span>
+│       ├── <span class="file">cnn2d.keras</span>          <span class="desc"># 2D CNN 模型文件</span>
+│       └── <span class="file">selected_features.txt</span> <span class="desc"># 筛选特征列表</span>
+│
+└── <span class="dir">outputs/</span>
+    ├── <span class="file">train_results.csv</span>        <span class="desc"># 测试集逐样本预测结果</span>
+    └── <span class="dir">figures/</span>
+        ├── <span class="file">confusion_matrix.png</span>       <span class="desc"># 融合模型混淆矩阵</span>
+        ├── <span class="file">confusion_matrix_LGBM.png</span>  <span class="desc"># LGBM 混淆矩阵</span>
+        ├── <span class="file">confusion_matrix_CNN1D.png</span> <span class="desc"># CNN1D 混淆矩阵</span>
+        ├── <span class="file">confusion_matrix_CNN2D.png</span> <span class="desc"># CNN2D 混淆矩阵</span>
+        ├── <span class="file">classification_report.png</span> <span class="desc"># 分类报告图</span>
+        ├── <span class="file">classification_report.csv</span> <span class="desc"># 分类报告表</span>
+        ├── <span class="file">model_comparison.png</span>      <span class="desc"># 模型对比图</span>
+        └── <span class="file">summary.txt</span>               <span class="desc"># 评估摘要</span>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════ -->
+<!--  推理示例 -->
+<!-- ════════════════════════════════════════════════════ -->
+<section class="card" id="inference">
+  <h2>推理示例代码</h2>
+  <p>加载训练好的模型，对新信号进行推理：</p>
+  <pre><code>import numpy as np
+from config import FS, F0, LABELS, LABEL2ID, FUSION_WEIGHTS
+from feature_extraction import steady_state, fft_features, vi_trajectory
+from models import LGBMClassifier, CNN1DClassifier, CNN2DClassifier
+
+# 1. 加载信号
+data = np.load("某负载.npz")
+v = data["MCB3_V"].astype(np.float64)
+i = data["MCB3_I"].astype(np.float64)
+
+# 2. 提取稳态段
+start, end = steady_state.find_steady_segment(i, FS)
+v_seg = v[start:end]
+i_seg = i[start:end]
+
+# 3. 提取三路特征
+#   3a. 传统特征 (52维 → 筛选15维)
+power = steady_state.extract_power_features(v, i, fs=FS, f0=F0)
+fft_feat = fft_features.extract_fft_features(i_seg, fs=FS, f0=F0)
+vi_stats = vi_trajectory.vi_trajectory_stats(v_seg, i_seg)
+trad_feat = {**power, **fft_feat, **vi_stats}
+
+#   3b. 稳态周期波形 (128,)
+waveform = steady_state.extract_steady_waveform(v, i, fs=FS, f0=F0)
+
+#   3c. V-I 轨迹图 (128, 128)
+vi_img = vi_trajectory.vi_trajectory_image(v_seg, i_seg)
+
+# 4. 加载模型
+lgbm = LGBMClassifier().load("models/saved/final/lgbm.txt")
+cnn1d = CNN1DClassifier().load("models/saved/final/cnn1d.keras")
+cnn2d = CNN2DClassifier().load("models/saved/final/cnn2d.keras")
+
+# 5. 读取筛选特征列表
+with open("models/saved/final/selected_features.txt") as f:
+    selected = [line.strip() for line in f]
+
+# 6. 构造输入
+X_trad = np.array([[trad_feat[k] for k in selected]])  # (1, 15)
+X_wave = waveform.reshape(1, -1)                        # (1, 128)
+X_img  = vi_img[np.newaxis, ...]                        # (1, 128, 128)
+
+# 7. 三路预测
+proba_lgbm  = lgbm.predict_proba(X_trad)    # (1, 20)
+proba_cnn1d = cnn1d.predict_proba(X_wave)   # (1, 20)
+proba_cnn2d = cnn2d.predict_proba(X_img)    # (1, 20)
+
+# 8. 加权融合
+w = FUSION_WEIGHTS
+fused = (w["lgbm"] * proba_lgbm + w["cnn1d"] * proba_cnn1d + w["cnn2d"] * proba_cnn2d) / sum(w.values())
+pred_id = np.argmax(fused, axis=1)[0]  # 预测标签ID
+pred_label = LABELS[pred_id]           # 预测类别名
+
+print(f"预测类别: {pred_label} (ID={pred_id}, 置信度={fused[0][pred_id]:.4f})")</code></pre>
+</section>
+
+</div><!-- /container -->
+</body>
+</html>

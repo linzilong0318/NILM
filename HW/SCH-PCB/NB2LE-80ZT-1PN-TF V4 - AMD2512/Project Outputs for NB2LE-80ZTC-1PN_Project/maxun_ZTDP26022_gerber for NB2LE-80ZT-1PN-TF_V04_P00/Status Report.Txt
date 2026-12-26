@@ -1,0 +1,15 @@
+Source PCB Design 8599L1752-NB2LE-80ZTC-1PN-V1.0_PNLx2.PcbDoc contains embedded board array. It is recomended to generate individual BOM for each embedded board PCB design.
+
+Output: NC Drill Files
+Type  : NC Drill
+From  : Project [NB2LE-80ZTC-1PN_Project.PrjPcb]
+   Generated File[8599L1752-NB2LE-80ZTC-1PN-V1.0_PNLx2-RoundHoles.TXT]
+   Generated File[8599L1752-NB2LE-80ZTC-1PN-V1.0_PNLx2-SlotHoles.TXT]
+   Generated File[8599L1752-NB2LE-80ZTC-1PN-V1.0_PNLx2.LDP]
+   Generated File[8599L1752-NB2LE-80ZTC-1PN-V1.0_PNLx2.DRR]
+
+
+Files Generated   : 4
+Documents Printed : 0
+
+Finished Output Generation At 17:01:07 On 2026/1/4

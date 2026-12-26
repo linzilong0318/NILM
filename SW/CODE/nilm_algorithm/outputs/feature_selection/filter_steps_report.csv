@@ -1,0 +1,4 @@
+﻿step,n_before,n_after,dropped
+1_variance,52,51,vi_density_max
+2_correlation,51,37,"i_rms, p_active, s_apparent, pf, y1_real, y1_imag, h1_abs, h4_abs, hr6, hr7, hr10, vi_area, vi_width, vi_symmetry_x"
+3_lgbm,37,15,

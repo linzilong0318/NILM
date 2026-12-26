@@ -1,0 +1,98 @@
+# ============================================================
+# N32G455 NNoM CNN1D 部署 Makefile (GCC Arm 工具链)
+# 用法: make all
+# ============================================================
+
+# 工具链
+CC      = arm-none-eabi-gcc
+AR      = arm-none-eabi-ar
+OBJCOPY = arm-none-eabi-objcopy
+SIZE    = arm-none-eabi-size
+
+# MCU 参数 — N32G455 = Cortex-M4F @ 144MHz
+MCU_FLAGS = -mcpu=cortex-m4 -mthumb -mfpu=fp4-sp-d16 -mfloat-abi=hard
+
+# 预定义宏
+DEFS = \
+    -DARM_MATH_CM4            \
+    -D__FPU_PRESENT=1         \
+    -DNNOM_USING_CMSIS_NN     \
+    -DNNOM_USING_STATIC_MEMORY \
+    -DUSE_N32G455
+
+# 头文件搜索路径
+INCLUDES = \
+    -Innom_core/inc           \
+    -Innom_core/inc/layers    \
+    -Innom_core/port          \
+    -Imodel                   \
+    -I$(CMSIS_PATH)/CMSIS/DSP/Include       \
+    -I$(CMSIS_PATH)/CMSIS/NN/Include        \
+    -I$(N32G455_SDK)/Include                \
+    -I$(N32G455_SDK)/Startup
+
+# CMSIS 库路径 (按实际安装位置修改)
+CMSIS_PATH  ?= /path/to/CMSIS
+N32G455_SDK ?= /path/to/N32G455_SDK
+
+# 编译选项
+CFLAGS = $(MCU_FLAGS) $(DEFS) $(INCLUDES) \
+    -O2 -Wall -Wextra -std=c11 \
+    -ffunction-sections -fdata-sections
+
+# 链接选项
+LDFLAGS = $(MCU_FLAGS) \
+    -T$(N32G455_SDK)/Startup/n32g45x.ld \
+    -Wl,--gc-sections -Wl,-Map=main.map \
+    -L$(CMSIS_PATH)/CMSIS/DSP/Lib/GCC \
+    -L$(CMSIS_PATH)/CMSIS/NN/Lib/GCC \
+    -larm_cortexM4lf_math    \
+    -larm_nnfunctions        \
+    -lc -lm -lnosys
+
+# ============================================================
+# 源文件
+# ============================================================
+
+# NNoM 核心
+NNOM_CORE_SRC = \
+    nnom_core/src/nnom.c          \
+    nnom_core/src/nnom_layers.c   \
+    nnom_core/src/nnom_tensor.c   \
+    nnom_core/src/nnom_utils.c
+
+# NNoM 层
+NNOM_LAYER_SRC = $(wildcard nnom_core/src/layers/*.c)
+
+# NNoM 后端
+NNOM_BACKEND_SRC = $(wildcard nnom_core/src/backends/*.c)
+
+# 应用层
+APP_SRC = \
+    app/main.c
+
+# 所有源文件
+ALL_SRC = $(NNOM_CORE_SRC) $(NNOM_LAYER_SRC) $(NNOM_BACKEND_SRC) $(APP_SRC)
+
+# 目标
+OBJ = $(ALL_SRC:.c=.o)
+TARGET = main.elf
+
+# ============================================================
+# 构建规则
+# ============================================================
+
+all: $(TARGET)
+
+$(TARGET): $(OBJ)
+	$(CC) $(OBJ) $(LDFLAGS) -o $@
+	$(OBJCOPY) -O ihex $@ main.hex
+	$(SIZE) $@
+
+%.o: %.c
+	$(CC) $(CFLAGS) -c $< -o $@
+
+clean:
+	rm -f $(OBJ) $(TARGET) main.hex main.map
+
+.PHONY: all clean
