@@ -1,65 +1,84 @@
 # =============================================================================
-#  NILM 可学习、可复现实验套件 — 一键运行入口
-#  用法：make all / make step1 .. step6 / make c-trace / make c-orig / make clean
+#  NILM (PyTorch + LightGBM + FastAPI) — Standard ML Development Makefile
 # =============================================================================
 
-PYTHON ?= python3
-ENV    := MPLCONFIGDIR=/tmp/nilm_mpl
+VENV   := .venv
+PYTHON := OMP_NUM_THREADS=1 $(VENV)/bin/python
+PYTEST := OMP_NUM_THREADS=1 $(VENV)/bin/pytest
+UV     ?= uv
 
-.PHONY: help all step1 step2 step3 step4 step5 step6 c-test c-orig c-trace c-size clean
+.PHONY: help setup test eda select train-lgbm train-cnn1d eval multiload cloud-all serve mcu-export mcu-trace mcu-orig mcu-size all clean
 
 help:
-	@echo "NILM 算法与 MCU 工程化学习套件 (基于 dataset_5cycle.npz 端到端可复现)"
+	@echo "NILM — PyTorch & LightGBM Cloud ML Pipeline (+ Cortex-M4 MCU Export Bridge)"
 	@echo ""
-	@echo "常用命令:"
-	@echo "  make all      按顺序运行 Step 1 ~ Step 6 + C 单帧追踪解剖 (~35 秒)"
-	@echo "  make step1    Step 1: 探索 dataset_5cycle.npz、特征一致性检验、诊断 int16 截断坑"
-	@echo "  make step2    Step 2: 52 维全特征提取 -> 三步特征筛选复现 (方差/相关性/Gain)"
-	@echo "  make step3    Step 3: 训练 MCU 版 LGBM + 随机/时序划分泄漏对比 + 导出纯 C 树表"
-	@echo "  make step4    Step 4: 纯 NumPy 训练 CNN1D + BN 融合 + INT8 Q7 量化 + 导出 NNoM 头文件"
-	@echo "  make step5    Step 5: 生成金标向量 + 编译运行真实 MCU C 引擎做 bit 级端到端验证"
-	@echo "  make step6    Step 6: 组合负载差分特征与云端 LightGBM 推理引擎复现"
-	@echo "  make c-trace  单帧 MCU 全链路逐层解剖 (默认演示 4 个代表帧)"
-	@echo "  make c-orig   编译并运行原作者原始 C 权重与金标 (对照基线)"
-	@echo "  make c-size   统计各 MCU C 模块代码/只读数据/静态内存占用"
-	@echo "  make clean    清理所有生成产物与编译缓存"
-
-all: step1 step2 step3 step4 step5 step6 c-trace
+	@echo "Setup & Tests:"
+	@echo "  make setup       Create .venv with uv and install package in editable mode"
+	@echo "  make test        Run pytest unit test suite (features, PyTorch models, FastAPI, MCU export)"
 	@echo ""
-	@echo "========================================================================"
-	@echo "  全部 6 个实验步骤与 MCU C 引擎仿真验证完成！详见 nilm_lab/outputs/reports/"
-	@echo "========================================================================"
+	@echo "Cloud ML Mainline (Python + PyTorch + LightGBM + FastAPI):"
+	@echo "  make eda         1. Dataset EDA & int16 truncation / formula parity audit"
+	@echo "  make select      2. 52 -> 15 three-stage feature selection experiment"
+	@echo "  make train-lgbm  3. Train LightGBM (temporal block split vs random split)"
+	@echo "  make train-cnn1d 4. Train PyTorch NILMCNN1D (temporal + random splits)"
+	@echo "  make eval        5. Evaluate LightGBM vs PyTorch CNN1D vs Fusion Ensemble"
+	@echo "  make multiload   6. Multi-load differential LGBM + PyTorch CNN2D CV & cloud benchmark"
+	@echo "  make cloud-all   Run steps 1-6 end-to-end (pure Python/PyTorch cloud workflow)"
+	@echo "  make serve       Start FastAPI inference server at http://127.0.0.1:8000"
+	@echo ""
+	@echo "Edge / MCU Deployment Bridge (Optional Learning Track):"
+	@echo "  make mcu-export  Export PyTorch CNN1D & LightGBM -> C headers & verify in edge_mcu/"
+	@echo "  make mcu-trace   Run single-frame step-by-step MCU C trace demo"
+	@echo "  make mcu-orig    Run original author's baseline C weights for comparison"
+	@echo "  make mcu-size    Inspect compiled C object Flash/RAM footprint"
+	@echo ""
+	@echo "  make all         Run pytest + cloud-all + mcu-export + mcu-trace"
+	@echo "  make clean       Remove artifacts/ and edge_mcu/build/"
 
-step1:
-	$(ENV) $(PYTHON) nilm_lab/steps/step01_explore_data.py
+setup:
+	$(UV) venv --python 3.12 $(VENV)
+	$(UV) pip install --python $(PYTHON) -e ".[dev]"
 
-step2:
-	$(ENV) $(PYTHON) nilm_lab/steps/step02_feature_pipeline.py
+test:
+	$(PYTEST)
 
-step3:
-	$(ENV) $(PYTHON) nilm_lab/steps/step03_train_export_lgbm.py
+eda:
+	$(PYTHON) scripts/eda.py
 
-step4:
-	$(ENV) $(PYTHON) nilm_lab/steps/step04_train_quantize_cnn1d.py
+select:
+	$(PYTHON) scripts/select_features.py
 
-step5:
-	$(ENV) $(PYTHON) nilm_lab/steps/step05_gen_golden_and_verify.py
+train-lgbm:
+	$(PYTHON) scripts/train_lgbm.py
 
-step6:
-	$(ENV) $(PYTHON) nilm_lab/steps/step06_multiload_cloud_demo.py
+train-cnn1d:
+	$(PYTHON) scripts/train_cnn1d.py
 
-c-test:
-	$(MAKE) -C nilm_lab/c_sim MODEL=reproduced test
+eval:
+	$(PYTHON) scripts/evaluate_ensemble.py
 
-c-orig:
-	$(MAKE) -C nilm_lab/c_sim MODEL=original test
+multiload:
+	$(PYTHON) scripts/train_multiload.py
 
-c-trace:
-	$(MAKE) -C nilm_lab/c_sim MODEL=reproduced trace
+cloud-all: eda select train-lgbm train-cnn1d eval multiload
 
-c-size:
-	$(MAKE) -C nilm_lab/c_sim MODEL=reproduced size
+serve:
+	$(VENV)/bin/uvicorn nilm.serving.api:app --host 0.0.0.0 --port 8000 --reload
+
+mcu-export:
+	$(PYTHON) scripts/export_mcu.py
+
+mcu-trace:
+	$(MAKE) -C edge_mcu MODEL=reproduced trace
+
+mcu-orig:
+	$(MAKE) -C edge_mcu MODEL=original test
+
+mcu-size:
+	$(MAKE) -C edge_mcu MODEL=reproduced size
+
+all: test cloud-all mcu-export mcu-trace
 
 clean:
-	rm -rf nilm_lab/outputs
-	$(MAKE) -C nilm_lab/c_sim clean
+	rm -rf artifacts
+	$(MAKE) -C edge_mcu clean

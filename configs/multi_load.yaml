@@ -1,0 +1,51 @@
+# Multi-Load Differential NILM & Cloud Serving Configuration
+seed: 42
+diff_data_dir: data/processed/multi_load_diff
+reference_pipeline_dir: data/reference_results/multi_load_pipeline
+artifacts_dir: artifacts/multi_load
+
+event_detector:
+  fs: 6400
+  bin_size: 640            # 0.1 s per bin
+  min_power_w: 20.0
+  window_bins: 5           # 0.5 s pre/post median window
+  refractory_bins: 5       # 0.5 s cooldown
+  min_hold_bins: 5         # 0.5 s persistence filter
+  merge_window_bins: 20    # 2.0 s WBF merge window
+
+serving:
+  input_dim: 30            # 20 active differential features + 10 reserved zero slots
+  effective_dim: 20
+  feature_names:
+    - post_p
+    - post_q
+    - pre_q
+    - pre_p
+    - delta_i5_ratio
+    - delta_i3
+    - delta_p
+    - delta_q
+    - delta_i3_ratio
+    - delta_y_imag
+    - delta_s
+    - p_ratio
+    - delta_i7
+    - delta_i7_ratio
+    - delta_y_angle
+    - delta_y_mag
+    - delta_rms
+    - delta_i5
+    - delta_y_real
+    - delta_pf
+
+cv:
+  n_splits: 3
+  min_class_samples: 3
+
+cnn2d:
+  img_size: 128
+  epochs: 20
+  batch_size: 16
+  lr: 0.001
+  weight_decay: 0.0005
+  device: auto

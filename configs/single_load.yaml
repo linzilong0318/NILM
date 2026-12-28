@@ -1,0 +1,87 @@
+# Single-Load NILM Experiment Configuration
+seed: 42
+data_path: data/processed/dataset_5cycle.npz
+artifacts_dir: artifacts
+
+signal:
+  fs: 6400                 # Sampling frequency (Hz)
+  f0: 50.0                 # Grid fundamental frequency (Hz)
+  period: 128              # Samples per cycle (6400 / 50)
+  cycles: 5                # Cycles per frame (100 ms = 640 samples)
+  vi_bins: 128             # V-I trajectory bitmap grid resolution
+  thresholds:
+    v_rms_min: 1.0         # V, below -> invalid (no voltage)
+    i_rms_min: 0.1         # A, below -> no load
+    p_active_min: 5.0      # W, active load criterion
+    waveform_min: 1.2      # std(i) / mean(|i|), nonlinear load criterion
+    cycle_dev_max: 0.25    # Max relative RMS variation across 5 cycles (transient guard)
+
+split:
+  train_ratio: 0.70
+  val_ratio: 0.15
+  test_ratio: 0.15
+  temporal_gap_windows: 5  # Guard gap between train/val/test blocks to avoid 80% window overlap leakage
+
+lgbm:
+  num_leaves: 15
+  learning_rate: 0.1
+  n_estimators: 50         # 50 rounds x 20 classes = 1000 trees (~58 KB Flash if exported to MCU)
+  min_child_samples: 10
+  feature_fraction: 0.9
+  bagging_fraction: 0.8
+  bagging_freq: 1
+  reg_lambda: 1.0
+  early_stopping_rounds: 20
+
+cnn1d:
+  input_len: 128
+  epochs: 50
+  batch_size: 128
+  lr: 0.003
+  weight_decay: 0.0002
+  dropout: 0.2
+  use_class_weight: true
+  device: auto             # auto | cpu | mps | cuda
+
+ensemble:
+  w_lgbm: 0.5714286        # Renormalized from original (0.4 / (0.4 + 0.3))
+  w_cnn1d: 0.4285714       # Renormalized from original (0.3 / (0.4 + 0.3))
+
+labels:
+  - LED灯
+  - 吸尘器
+  - 吹风机
+  - 微波炉
+  - 抽油烟机
+  - 水泵
+  - 洗碗机
+  - 洗衣机含泵
+  - 烘干机
+  - 烤箱
+  - 烧水壶
+  - 电压力锅
+  - 电取暖器
+  - 电磁炉
+  - 电视
+  - 电风扇
+  - 电饭煲
+  - 空气炸锅
+  - 空调
+  - 跑步机
+
+mcu_features:
+  - y1_mag
+  - q_reactive
+  - h3_abs
+  - v_rms
+  - vi_eccentricity
+  - h2_abs
+  - hr9
+  - h5_abs
+  - hr3
+  - h9_abs
+  - vi_major_axis_angle
+  - vi_symmetry_y
+  - vi_aspect_ratio
+  - h7_abs
+  - hr5

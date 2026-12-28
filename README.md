@@ -1,79 +1,98 @@
-# 如无必要，勿增实体 -- William of Occam
-    PCM仓库的目的是以最小资源实现任意时刻，任意环境，任意水平无状态的工作完整切换和无缝衔接。
+# NILM — Non-Intrusive Load Monitoring (PyTorch + LightGBM + FastAPI)
 
-
----  
-## PCM使用要求和目录说明：
-### 要求：
-1. 项目相关文件需要上传到PCM里面，不相关文件无需上传。直接，简洁，拒绝浪费（时间空间和精力）：重复的，对接手和搭建开发环境不必要的文件，无需上传。需要保持PCM项目目录和内容清晰明了。
-2. 项目说明或文件说明使用Markdown工具编辑README.md文件，统一在README.md文件中说明。 
-3. 每次提交，都需要写Commit message（提交说明），规范的Commit message可以方便快速浏览查找回溯之前的工作内容，后面可以从Change log查看。 
-
-### SW（software）目录：
-| 一级子目录                            | 描述                                                  | 重要等级 | 说明                        | 备注                               |
-|----------------------------------|-----------------------------------------------------|------|---------------------------|----------------------------------|
-| CODE                             | 源代码文件（主干）                                           | 高    | 主要包括源代码，项目工程文件以及项目必需的文件等； | 　                                |
-| DOC                              | 启动时间测试、驱动测试、互感器测试等数据,通讯协议、各种工具、配置辅助说明文档；编制的帮助文档等；   | 　    | 主要是项目软件相关的附属文件，说明帮助文件     | 可自行整理归类（若分类，要给出分类说明）             |
-| SDK                              | SDK包、特殊芯片编译工具                                       | 　    | 保证这个芯片能够编译的所有包文件          | 　                                |
-| TOOLS                            | 调试工具、模拟工具及上位机                                       | 　    | 特殊工具及上位机（非常常见的不上传）        | readme给出工具使用说明                   |
-| PT                    | Program Table, 检验工具，操作手册,修改日志，烧录程序，烧录软件、配置及说明                      | 高    | 给实验室或生产测试、量产使用。           | 　                                |
-| Reference                        | datasheet、芯片参考手册、软件标准、厂商提供的环境搭建说明、lib手册，API手册，SDK手册 | 　    | 查找得到的说明指导资料及标准。           | 原则：参考或者依照，无需我们自己更改、不是我们的产出的相关文件  |
-| SDD |Software Design Description， 软件详细设计说明书及相关辅助说明文档                                  | 高    | 软件设计说明书及图形原件              | 各种viso设计图、设计说明书、评审表、checklist    |
-
-
-### HW (Hardware)目录：
-| 一级子目录        | 描述                      | 重要等级 | 说明                 | 备注  |
-|--------------|-------------------------|------|--------------------|-----|
-| SCH-PCB      | SCH、PCB                 | 高    | 主要是设计原理图、PCB等设计文件  |  |
-| Layout_guide | Layout_guide等Layout相关文件 |      |                    |     |
-| BOM          | BOM表                    | 高    |                    |     |
-| Gerber       | gerber文件                |      |   拼版Gerber       |  |
-| Tags         | 版本备份                    | 高    | 里程碑意义的版本备份或阶段设计产出备份     |后续可靠性组、运营组、软件组同事只看Tags文件夹里面的内容 |
-| Reference    | 硬件参考设计，datasheet        |      |                    |     |
-| DOC          | 硬件设计说明书，项目评审记录表，SCH、PCB、EMC checklist清单，白盒测试报告，可靠性测试清单，测试用例  |      |                    |     |
-| EMC         | EMC评审报告、EMC问题分析报告等文件 |      |                    |     |
-
-#### HW备注：
-1. 原理图采用标准模板，SCH与PCB文件不以文件名称做版本区分，文件名称不需要加版本号，实际版本管控用系统来实现，commit和push提交一次，系统上面就会增加一个版本，只要提交时日志写清楚就可以区分各个版本，另外使用Switch菜单可以切换到前面的任意版本。
-2. 原理图文件大家按照《电路原理图设计规范》进行命名：页码_产品名称_原理图图号_类型_第几张，例如：P01_NM3N_0352M0001_POWER_01.SchDoc。  
-PCB文件命名：产品名称+图号+类型，例如：Ex9M456_8599M1652_POWER.PcbDoc
-3. PCB外发制版打样事件定义为一次里程碑事件，需要将相关SCH、PCB、Gerber、BOM、硬件设计说明书等文件复制到Tags文件夹里面并加上版本，里程碑的版本都要单独保存在这里，方便其他小组同事查看这个版本内容,文件复制完成记得使用小乌龟Create Tag菜单进行打tag。  
-里程碑版本命名示例：Ex9M2-HW-V2.1-221222，为方便软件组同事查看，应预留 PDF 格式的原理图。
-4. Tags文件夹里面的内容不可修改，只能查看。文件版本更新，需要保留原来版本文档。
-5. 嘉立创打样PCB或Gerber文件命名规则：邮箱前缀+产品名称+图号+类型+版本+时间（这个是必填内容，如有需要可以增加其它内容）。  
-例如：dyxxx_Ex9M456_8599M1652_POWER_V1.2_221125.zip
-
-### PM（Project Manage）目录：
-| 一级子目录   | 描述                 | 重要等级 | 说明 | 备注  |
-|---------|--------------------|------|----|-----|
-| Plan    | 计划表，人员权重等          |      |    |     |
-| Process | 试制单，试验记录，会议纪要，认证报告 |      |    |     |
-| Factory | 项目开发计划表、小批试制中转文件   |      |    |     |
-
-### FS(File Storage)目录：
-| 一级子目录            | 描述                    | 重要等级 | 说明                 | 备注  |
-|------------------|-----------------------|------|--------------------|-----|
-| Information      | 开发需求书,可行性分析报告,项目信息登记表，立项书，研发过程记录表，认证报告（型式试验），项目输入输出确认表，产品可生产评估表，标准，输入表格，招标文件，输入通讯协议，使用场景说明，系统设计方案，产品设计方案 | 高    |                    |     |
-| SOP              | 作业指导书，PCBA维修作业指导书 |      |                    |     |
-| TD | Technical Drawing，全套图纸文件,出厂检验细则，产品质量特性重要度分级表，关键元器件和材料的定期确认检验细则，产品测试方案，技改单等图纸相关文件 | 高    |                    |     |
-| CheckCard        | 检卡                    |      |                    |     |
-| Instructions     | 说明书                   |      |                    |     |
-| Gerber           | 入库版本gerber文件          | 高    |                    |     |
-| BOM              | 最终入库BOM               | 高    |                    |     |
-| other            | 公司规定需要入库的其他文件资料       |      |                    |     |
-
-### DOC目录：
-| 一级子目录      | 描述                | 重要等级 | 说明 | 备注  |
-|------------|-------------------|------|----|-----|
-| Reference  | 区别与软硬件参考设计之外的参考文件 |      |    |     |
-| Competitor | 竞品信息,竞品测试报告，竞品分析相关资料       |      |    |     |
-| Patent     | 专利检索与分析报告，专利总结报告等专利相关文件  |      |    |     |
-
-### RE目录（可靠性相关文件）：
-| 一级子目录 | 描述      | 重要等级 | 说明 | 备注  |
-|-------|---------|------|----|-----|
-| DFMEA | DFMEA相关 |      |    |     |
-| HW    | 硬件测试相关文件  |      | 白盒测试、可靠性测试相关   |     |
-| SW    | 软件测试相关文件  |    |  白盒测试、可靠性测试相关   |
+基于原嵌入式 NILM 工程（完整保留在 `main` 分支）重构的**标准机器学习 / PyTorch 算法工程**（分支 `learn/reproducible-mcu`）：
+- **主线定位**：现代 Python + **PyTorch** + **LightGBM** + **FastAPI** 云端算法研发架构（`src/nilm/`、`configs/`、`scripts/`、`tests/`），基于仓库唯一可用的原始波形数据 `data/processed/dataset_5cycle.npz` 与多负载差分数据 `data/processed/multi_load_diff/` 全链路可复现。
+- **副线延伸（MCU 学习桥接）**：将原工程极有价值的 Cortex-M4 嵌入式工程化抽离为独立解耦的 `src/nilm/deployment/`（导出桥接层）与 `edge_mcu/`（C99 固件仿真目标），让你直接把 **PyTorch `nn.Module`** 和 **LightGBM** 模型一键量化导出到 MCU C 引擎中完成 bit 级验证。
 
 ---
+
+## 项目结构
+
+```text
+.
+├── pyproject.toml                   # 标准 Python / uv 包配置 (src layout, pytest, ruff)
+├── Makefile                         # 云端训练/评估/服务/测试/MCU 导出统一命令
+├── configs/
+│   ├── single_load.yaml             # 单负载信号参数、切分策略、LightGBM / PyTorch CNN1D / 融合超参
+│   └── multi_load.yaml              # 多负载事件检测、差分特征、CNN2D 与云端 30 维 API 配置
+├── data/
+│   ├── README.md                    # 数据字段说明、原工程缺失数据及 int16 截断坑说明
+│   ├── processed/
+│   │   ├── dataset_5cycle.npz       # 12,000 帧 × 640 点 5 周期原始电压/电流波形 (20 类家电)
+│   │   └── multi_load_diff/         # 152 条多负载差分事件特征/波形/V-I 图 + 100 条云端测试样本
+│   └── reference_results/           # 原作者 5 场景多负载电量分解 CSV 参考产出
+├── src/nilm/                        # ★ 核心 Python 算法包
+│   ├── config.py                    # YAML -> 强类型 Dataclass 配置加载
+│   ├── utils.py                     # 确定性随机种子、设备无关选择 (cuda/mps/cpu)、日志
+│   ├── data/                        # PyTorch Dataset、严格时序块无泄漏划分、波形增强
+│   ├── features/                    # 6400Hz/50Hz 查表 DFT、相量功率、V-I 轨迹、52->15 特征筛选
+│   ├── models/                      # PyTorch NILMCNN1D / NILMCNN2D、LightGBM、WeightedEnsemble
+│   ├── training/                    # 通用 PyTorch TorchTrainer (AdamW/CosineLR/AMP/checkpoint)
+│   ├── multi_load/                  # 多负载 StepEventDetector、Hart 差分特征、LoadStateManager
+│   ├── serving/                     # 云端推理引擎 (SingleLoadEngine/MultiLoadCloudEngine) + FastAPI
+│   └── deployment/                  # [端侧桥接] PyTorch -> BN融合/INT8 Q7量化 -> NNoM、LGBM -> C 表
+├── scripts/                         # 单一职责 CLI 脚本 (eda / select_features / train_* / evaluate / export_mcu)
+├── tests/                           # pytest 单元测试 (特征、PyTorch 模型、FastAPI 接口、量化导出)
+├── edge_mcu/                        # [隔离的端侧运行目标] 原 C99 MCU 固件 + 本机 PC 仿真 Makefile
+└── docs/
+    ├── 01_algorithm_architecture.md # 单负载/多负载算法架构与原仓库梳理
+    ├── 02_signal_and_features.md    # 电力信号处理、特征工程与数据质量避坑
+    ├── 03_pytorch_to_mcu_bridge.md  # ★ 写给 PyTorch/云端工程师的 MCU 工程化精讲
+    └── legacy_reports/              # 原作者 N32G455 芯片评估与 NNoM 踩坑 HTML 报告备份
+```
+
+---
+
+## 快速开始
+
+### 1. 环境准备（使用 `uv`）
+
+```bash
+make setup     # 创建 Python 3.12 .venv 并以 editable 模式安装 nilm 及 dev 依赖
+make test      # 运行 pytest 单元测试套件
+```
+
+### 2. 云端算法主线（PyTorch + LightGBM + FastAPI）
+
+```bash
+make cloud-all # 依次运行：EDA -> 特征筛选 -> LightGBM -> PyTorch CNN1D -> 融合评估 -> 多负载 CNN2D/LGBM
+make serve     # 启动 FastAPI 云端推理服务 (http://127.0.0.1:8000/docs)
+```
+
+也可以按需单步运行，例如指定设备或轮数训练 PyTorch 模型：
+
+```bash
+.venv/bin/python scripts/train_cnn1d.py --device cpu --epochs 35
+.venv/bin/python scripts/evaluate_ensemble.py
+```
+
+### 3. 端侧 MCU 工程化学习桥接（可选）
+
+```bash
+make mcu-export  # 直接导出刚训练好的 PyTorch NILMCNN1D + LightGBM -> C 头文件，并编译运行 edge_mcu 验证
+make mcu-trace   # 单帧解剖：逐环节查看 ADC -> DFT -> 2KB位图 -> LGBM -> INT8 CNN -> 融合输出
+make mcu-size    # 查看各 C 模块代码段与静态内存占用
+make mcu-orig    # 运行原作者原始 C 权重作为对照基线
+```
+
+---
+
+## 实测复现基准（`make all` 全链路验证）
+
+| 场景 / 模型 | 划分策略 | 准确率 | Macro-F1 | 备注 |
+|---|---|---:|---:|---|
+| LightGBM (15 维特征) | 严格时序块（零泄漏） | 99.06% | 98.93% | 1000 棵树，留 5 窗隔离带 |
+| **PyTorch `NILMCNN1D`** (128 点波形) | 严格时序块（零泄漏） | 94.67% | 93.61% | 14,340 参数，AdamW + CosineLR |
+| **云端融合（LGBM + PyTorch CNN1D）** | **严格时序块（零泄漏）** | **99.56%** | **99.44%** | 有效帧 99.54%，较单模型 +0.50% |
+| 云端融合（LGBM + PyTorch CNN1D） | 分层随机划分（原工程基线） | 99.94% | 99.93% | LGBM 99.94% / PyTorch CNN1D 97.89% |
+| 多负载差分 LightGBM | 严格 3 折分层 CV (151 事件) | 62.91% | 52.52% | 云端 30 维 API 延迟 0.044 ms/条 |
+| 多负载 PyTorch `NILMCNN2D` (V-I 图) | 严格 3 折分层 CV (151 事件) | 28.48% | 14.16% | 小样本下 2D CNN 过拟合明显 |
+| **MCU C 固件 INT8 端到端 (`edge_mcu`)** | 1000 帧大金标 (886 有效帧) | **100.00%** | — | PyTorch→INT8 CNN1D **96.73%**（原工程基线 82.62%），43 帧边界测试 `PASS` |
+
+---
+
+## 核心文档导航
+
+1. [01. 算法全景与原仓库梳理](docs/01_algorithm_architecture.md)：单负载与多负载技术演进、模型选型与云端服务设计。
+2. [02. 电力信号处理与特征工程](docs/02_signal_and_features.md)：6400 Hz / 50 Hz 整周期 DFT、复功率相量、V-I 轨迹与特征筛选，以及原数据的 3 个关键坑（电风扇 `int16 k=1` 归零、80% 滑窗泄漏、未对齐 FFT 相位）。
+3. [03. 从 PyTorch / LightGBM 走向 Cortex-M4 MCU](docs/03_pytorch_to_mcu_bridge.md)：专为云端算法工程师撰写的端侧桥接指南（BN 代数融合、NCL→HWC 轴转换、INT8 Q7 移位量化、CMSIS-NN 4×4 权重交织、0 堆内存与金标回归验证）。
