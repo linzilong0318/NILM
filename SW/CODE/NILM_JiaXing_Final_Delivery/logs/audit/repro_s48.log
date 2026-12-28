@@ -1,0 +1,41 @@
+============================================================================================
+[steady_all21_compact] n=2133 d=21 classes=21 train/val/test=1493/320/320
+  train classes=21, val=21, test=21
+  Fisher-16 on train only:
+    ['logQ', 'q_over_s', 'form_i', 'h3_ratio', 'h5_ratio', 'h7_ratio', 'h9_ratio', 'h11_ratio', 'h13_ratio', 'h15_ratio', 'thd_i', 'zero_frac', 'conduction_angle', 'vi_q1', 'vi_q2', 'vi_q3']
+  [knn_deploy] train/val/test acc = 1.0000 / 0.9844 / 0.9969  open_thr=-1.7317 native_agree=1.0000
+  [gnb      ] train/val/test acc = 0.8480 / 0.8562 / 0.8719
+  [rf       ] train/val/test acc = 0.9993 / 0.9906 / 0.9969
+  [group-CV-5] kNN acc = 0.6118 ± 0.1543 (min 0.3818, max 0.8194)
+============================================================================================
+[steady_multiload_compact] n=1143 d=21 classes=11 train/val/test=765/190/188
+  train classes=11, val=7, test=8
+  Fisher-16 on train only:
+    ['pf', 'abs_pf', 'h3_ratio', 'h5_ratio', 'h7_ratio', 'h9_ratio', 'h11_ratio', 'h13_ratio', 'thd_i', 'zero_frac', 'conduction_angle', 'vi_major', 'vi_q1', 'vi_q2', 'vi_q3', 'vi_q4']
+  [knn_deploy] train/val/test acc = 1.0000 / 1.0000 / 1.0000  open_thr=-0.2913 native_agree=1.0000
+  [gnb      ] train/val/test acc = 0.9242 / 0.8947 / 0.9521
+  [rf       ] train/val/test acc = 1.0000 / 1.0000 / 1.0000
+  [group-CV-5] kNN acc = 0.9606 ± 0.0390 (min 0.9103, max 0.9955)
+============================================================================================
+[steady_all21_phase27] n=2133 d=27 classes=21 train/val/test=1493/320/320
+  train classes=21, val=21, test=21
+  Fisher-20 on train only:
+    ['logQ', 'q_over_s', 'form_i', 'h3_ratio', 'h5_ratio', 'h7_ratio', 'h9_ratio', 'h11_ratio', 'h13_ratio', 'h15_ratio', 'thd_i', 'zero_frac', 'conduction_angle', 'vi_q1', 'vi_q2', 'h2_cos', 'h3_cos', 'h3_sin', 'vi_minor', 'vi_aspect']
+  [knn_deploy] train/val/test acc = 1.0000 / 0.9688 / 0.9781  open_thr=-2.6161 native_agree=1.0000
+  [gnb      ] train/val/test acc = 0.8506 / 0.8594 / 0.8750
+  [group-CV-5] kNN acc = 0.6219 ± 0.1655 (min 0.3750, max 0.8665)
+============================================================================================
+[steady_multiload_phase27] n=1143 d=27 classes=11 train/val/test=765/190/188
+  train classes=11, val=7, test=8
+  Fisher-20 on train only:
+    ['pf', 'abs_pf', 'form_i', 'h3_ratio', 'h5_ratio', 'h7_ratio', 'h9_ratio', 'h11_ratio', 'h13_ratio', 'thd_i', 'zero_frac', 'conduction_angle', 'vi_major', 'vi_q1', 'vi_q2', 'vi_q3', 'vi_q4', 'h2_cos', 'h5_sin', 'vi_aspect']
+  [knn_deploy] train/val/test acc = 1.0000 / 0.9947 / 1.0000  open_thr=-0.4185 native_agree=1.0000
+  [gnb      ] train/val/test acc = 0.9320 / 0.8947 / 0.9521
+  [group-CV-5] kNN acc = 0.9523 ± 0.0372 (min 0.9103, max 0.9955)
+[C export] -> F:\Project\NILM\Code\NILM_JiaXing_Final_Delivery\firmware\include\nilm_model.h
+           -> F:\Project\NILM\Code\NILM_JiaXing_Final_Delivery\firmware\src\nilm_model_data.c  (3 models)
+[done] -> F:\Project\NILM\Code\NILM_JiaXing_Final_Delivery\outputs\metrics\train_test.json  elapsed=10.2 s
+  steady_all21_compact: knn test=0.9969, groupCV=0.6118, open_thr=-1.7317
+  steady_multiload_compact: knn test=1.0000, groupCV=0.9606, open_thr=-0.2913
+  steady_all21_phase27: knn test=0.9781, groupCV=0.6219, open_thr=-2.6161
+  steady_multiload_phase27: knn test=1.0000, groupCV=0.9523, open_thr=-0.4185

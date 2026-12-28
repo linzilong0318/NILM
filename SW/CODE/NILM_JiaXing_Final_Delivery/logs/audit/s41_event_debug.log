@@ -1,0 +1,55 @@
+﻿2026-12-28 13:14:42,978 | INFO    | nilm.events | MS done: n_cand=248 n_keep=104 n_events=104 n_nms_drop=144
+2026-12-28 13:14:43,258 | INFO    | nilm.events | CUSUM done: n_trigger=304 n_keep=127
+2026-12-28 13:14:43,684 | INFO    | nilm.events | TR done: n_over_thr=2517 n_peaks=1472 n_keep=333 n_events=216
+2026-12-28 13:14:43,686 | INFO    | nilm.events | ==== PM_1127_A | ms_transient | n_ms=104 n_cu=127 n_tr=216
+2026-12-28 13:14:43,717 | INFO    | nilm.events | FUSION_R done: npath=2 n_candidates=110 n_out=86 reject(time=124 sign=58 ratio=14 span=0)
+2026-12-28 13:14:43,729 | INFO    | nilm.events | POST_NMS done: n_in=49 n_keep=48 n_drop=1 gap=5.0
+2026-12-28 13:14:43,729 | INFO    | nilm.events | POST done: n_in=86 n_out=48 drop(dp=35 step=2 sign=0 nowindow=0 nms=1)
+2026-12-28 13:14:43,730 | INFO    | nilm.events | ==== PM_1127_A | ms_transient | truth_standard=47 final=48 TP=46 FP=2 FN=1
+2026-12-28 13:14:43,749 | INFO    | nilm.events | DEBUG_FP PM_1127_A | ms_transient | t_rel=191.10 dp=+36.4 reason=mirror_or_sign_conflict near_truth=5.10s expanded_truth=5.10s step=44.98055570950669 paths=mean_shift:+27.6@0.00;cusum:+24.5@0.00;transient:+45.1@0.10
+2026-12-28 13:14:43,750 | INFO    | nilm.events | DEBUG_FP PM_1127_A | ms_transient | t_rel=1327.70 dp=-22.9 reason=small_unmatched_20_25w near_truth=-25.30s expanded_truth=-25.30s step=-35.234842064221084 paths=mean_shift:-17.1@0.00;cusum:-12.8@0.00;transient:-28.7@0.10
+2026-12-28 13:14:43,751 | INFO    | nilm.events | DEBUG_FN PM_1127_A | ms_transient | t_rel=1815.00 dp=-64.8 reason=postprocess_filtered_raw_t=-5.3000_dp=-993.7 step=-145.07889681302117 paths=mean_shift:-969.2@-5.30;cusum:-52.0@1.30;transient:-88.8@1.20
+2026-12-28 13:14:43,751 | INFO    | nilm.events | ==== PM_1127_A | ms_transient | FP reasons={'mirror_or_sign_conflict': 1, 'small_unmatched_20_25w': 1} | FN reasons={'postprocess_filtered_raw_t=-5.3000_dp=-993.7': 1}
+2026-12-28 13:14:43,751 | INFO    | nilm.events | ==== PM_1127_A | vote3 | n_ms=104 n_cu=127 n_tr=216
+2026-12-28 13:14:43,786 | INFO    | nilm.events | FUSION_R done: npath=3 n_candidates=122 n_out=71 reject(time=185 sign=289 ratio=67 span=0)
+2026-12-28 13:14:43,801 | INFO    | nilm.events | POST_NMS done: n_in=47 n_keep=46 n_drop=1 gap=5.0
+2026-12-28 13:14:43,801 | INFO    | nilm.events | POST done: n_in=71 n_out=46 drop(dp=22 step=2 sign=0 nowindow=0 nms=1)
+2026-12-28 13:14:43,801 | INFO    | nilm.events | ==== PM_1127_A | vote3 | truth_standard=47 final=46 TP=45 FP=1 FN=2
+2026-12-28 13:14:43,822 | INFO    | nilm.events | DEBUG_FP PM_1127_A | vote3 | t_rel=191.10 dp=+27.6 reason=mirror_or_sign_conflict near_truth=5.10s expanded_truth=5.10s step=44.98055570950669 paths=mean_shift:+27.6@0.00;cusum:+24.5@0.00;transient:+45.1@0.10
+2026-12-28 13:14:43,828 | INFO    | nilm.events | DEBUG_FN PM_1127_A | vote3 | t_rel=641.00 dp=-26.4 reason=missing_path_cusum step=-32.93274899758691 paths=mean_shift:-33.2@0.50;transient:-33.2@0.60
+2026-12-28 13:14:43,829 | INFO    | nilm.events | DEBUG_FN PM_1127_A | vote3 | t_rel=1815.00 dp=-64.8 reason=postprocess_filtered_raw_t=-5.3000_dp=-969.2 step=-145.07889681302117 paths=mean_shift:-969.2@-5.30;cusum:-52.0@1.30;transient:-88.8@1.20
+2026-12-28 13:14:43,830 | INFO    | nilm.events | ==== PM_1127_A | vote3 | FP reasons={'mirror_or_sign_conflict': 1} | FN reasons={'missing_path_cusum': 1, 'postprocess_filtered_raw_t=-5.3000_dp=-969.2': 1}
+2026-12-28 13:14:43,934 | INFO    | nilm.events | MS done: n_cand=340 n_keep=145 n_events=145 n_nms_drop=195
+2026-12-28 13:14:44,366 | INFO    | nilm.events | CUSUM done: n_trigger=440 n_keep=190
+2026-12-28 13:14:44,891 | INFO    | nilm.events | TR done: n_over_thr=3308 n_peaks=1677 n_keep=335 n_events=270
+2026-12-28 13:14:44,896 | INFO    | nilm.events | ==== PM_1127_B | ms_transient | n_ms=145 n_cu=190 n_tr=270
+2026-12-28 13:14:44,965 | INFO    | nilm.events | FUSION_R done: npath=2 n_candidates=143 n_out=124 reject(time=148 sign=88 ratio=70 span=0)
+2026-12-28 13:14:44,983 | INFO    | nilm.events | POST_NMS done: n_in=87 n_keep=83 n_drop=4 gap=5.0
+2026-12-28 13:14:44,984 | INFO    | nilm.events | POST done: n_in=124 n_out=83 drop(dp=30 step=5 sign=2 nowindow=0 nms=4)
+2026-12-28 13:14:44,985 | INFO    | nilm.events | ==== PM_1127_B | ms_transient | truth_standard=82 final=83 TP=79 FP=4 FN=3
+2026-12-28 13:14:45,043 | INFO    | nilm.events | DEBUG_FP PM_1127_B | ms_transient | t_rel=778.30 dp=-996.9 reason=truth_gap_expanded_truth_has_event near_truth=-6.40s expanded_truth=1.10s step=-1010.6733976942205 paths=mean_shift:-987.9@0.00;cusum:-933.7@0.00;transient:-1005.9@0.10
+2026-12-28 13:14:45,044 | INFO    | nilm.events | DEBUG_FP PM_1127_B | ms_transient | t_rel=794.30 dp=+898.7 reason=truth_gap_expanded_truth_has_event near_truth=9.60s expanded_truth=1.10s step=1023.1149097390262 paths=mean_shift:+771.0@0.00;cusum:+695.0@0.00;transient:+1026.4@0.10
+2026-12-28 13:14:45,045 | INFO    | nilm.events | DEBUG_FP PM_1127_B | ms_transient | t_rel=1276.70 dp=-946.5 reason=truth_gap_expanded_truth_has_event near_truth=7.30s expanded_truth=1.30s step=-861.5713490245685 paths=mean_shift:-1029.3@0.00;cusum:-758.3@0.00;transient:-863.7@0.10
+2026-12-28 13:14:45,045 | INFO    | nilm.events | DEBUG_FP PM_1127_B | ms_transient | t_rel=1577.19 dp=-28.0 reason=no_truth_near_device_event near_truth=20.70s expanded_truth=20.70s step=-31.39102604644313 paths=mean_shift:-23.1@0.00;cusum:-145.0@-3.40;transient:-33.0@0.10
+2026-12-28 13:14:45,047 | INFO    | nilm.events | DEBUG_FN PM_1127_B | ms_transient | t_rel=658.20 dp=+27.8 reason=all_paths_present_merge_or_post step=4.690168407233614 paths=mean_shift:-26.1@-0.50;cusum:-240.1@-0.50;transient:+6.7@-3.40
+2026-12-28 13:14:45,048 | INFO    | nilm.events | DEBUG_FN PM_1127_B | ms_transient | t_rel=1052.30 dp=+29.2 reason=postprocess_filtered_raw_t=-2.9000_dp=-8.2 step=36.62691533239513 paths=mean_shift:+23.0@1.50;cusum:+20.0@3.90;transient:+3.5@-1.20
+2026-12-28 13:14:45,049 | INFO    | nilm.events | DEBUG_FN PM_1127_B | ms_transient | t_rel=1264.40 dp=-51.0 reason=missing_path_mean_shift step=-58.219347147004555 paths=mean_shift:-774.8@6.10;cusum:-47.8@0.90;transient:-64.4@1.00
+2026-12-28 13:14:45,049 | INFO    | nilm.events | ==== PM_1127_B | ms_transient | FP reasons={'truth_gap_expanded_truth_has_event': 3, 'no_truth_near_device_event': 1} | FN reasons={'all_paths_present_merge_or_post': 1, 'postprocess_filtered_raw_t=-2.9000_dp=-8.2': 1, 'missing_path_mean_shift': 1}
+2026-12-28 13:14:45,049 | INFO    | nilm.events | ==== PM_1127_B | vote3 | n_ms=145 n_cu=190 n_tr=270
+2026-12-28 13:14:45,095 | INFO    | nilm.events | FUSION_R done: npath=3 n_candidates=166 n_out=106 reject(time=230 sign=478 ratio=257 span=2)
+2026-12-28 13:14:45,115 | INFO    | nilm.events | POST_NMS done: n_in=85 n_keep=81 n_drop=4 gap=5.0
+2026-12-28 13:14:45,115 | INFO    | nilm.events | POST done: n_in=106 n_out=81 drop(dp=13 step=5 sign=3 nowindow=0 nms=4)
+2026-12-28 13:14:45,116 | INFO    | nilm.events | ==== PM_1127_B | vote3 | truth_standard=82 final=81 TP=78 FP=3 FN=4
+2026-12-28 13:14:45,166 | INFO    | nilm.events | DEBUG_FP PM_1127_B | vote3 | t_rel=778.30 dp=-987.9 reason=truth_gap_expanded_truth_has_event near_truth=-6.40s expanded_truth=1.10s step=-1010.6733976942205 paths=mean_shift:-987.9@0.00;cusum:-933.7@0.00;transient:-1005.9@0.10
+2026-12-28 13:14:45,167 | INFO    | nilm.events | DEBUG_FP PM_1127_B | vote3 | t_rel=794.30 dp=+771.0 reason=truth_gap_expanded_truth_has_event near_truth=9.60s expanded_truth=1.10s step=1023.1149097390262 paths=mean_shift:+771.0@0.00;cusum:+695.0@0.00;transient:+1026.4@0.10
+2026-12-28 13:14:45,168 | INFO    | nilm.events | DEBUG_FP PM_1127_B | vote3 | t_rel=1276.70 dp=-863.7 reason=truth_gap_expanded_truth_has_event near_truth=7.30s expanded_truth=1.30s step=-861.5713490245685 paths=mean_shift:-1029.3@0.00;cusum:-758.3@0.00;transient:-863.7@0.10
+2026-12-28 13:14:45,168 | INFO    | nilm.events | DEBUG_FN PM_1127_B | vote3 | t_rel=658.20 dp=+27.8 reason=all_paths_present_merge_or_post step=4.690168407233614 paths=mean_shift:-26.1@-0.50;cusum:-240.1@-0.50;transient:+6.7@-3.40
+2026-12-28 13:14:45,168 | INFO    | nilm.events | DEBUG_FN PM_1127_B | vote3 | t_rel=1052.30 dp=+29.2 reason=postprocess_filtered_raw_t=-2.9000_dp=-11.7 step=36.62691533239513 paths=mean_shift:+23.0@1.50;cusum:+20.0@3.90;transient:+3.5@-1.20
+2026-12-28 13:14:45,169 | INFO    | nilm.events | DEBUG_FN PM_1127_B | vote3 | t_rel=1264.40 dp=-51.0 reason=missing_path_mean_shift step=-58.219347147004555 paths=mean_shift:-774.8@6.10;cusum:-47.8@0.90;transient:-64.4@1.00
+2026-12-28 13:14:45,170 | INFO    | nilm.events | DEBUG_FN PM_1127_B | vote3 | t_rel=1351.40 dp=-21.3 reason=missing_path_cusum step=-24.79744256218919 paths=mean_shift:-20.4@1.10;transient:-23.6@1.20
+2026-12-28 13:14:45,170 | INFO    | nilm.events | ==== PM_1127_B | vote3 | FP reasons={'truth_gap_expanded_truth_has_event': 3} | FN reasons={'all_paths_present_merge_or_post': 1, 'postprocess_filtered_raw_t=-2.9000_dp=-11.7': 1, 'missing_path_mean_shift': 1, 'missing_path_cusum': 1}
+2026-12-28 13:14:45,186 | INFO    | nilm.events | [event-debug] log -> F:\Project\NILM\Code\NILM_JiaXing_Final_Delivery\logs\event_detection_debug.log
+2026-12-28 13:14:45,186 | INFO    | nilm.events | [event-debug] csv -> F:\Project\NILM\Code\NILM_JiaXing_Final_Delivery\outputs\events\event_debug_events.csv (268 rows)
+2026-12-28 13:14:45,186 | INFO    | nilm.events | [event-debug] summary -> F:\Project\NILM\Code\NILM_JiaXing_Final_Delivery\outputs\metrics\event_debug.json
+event debug done: 268 rows -> F:\Project\NILM\Code\NILM_JiaXing_Final_Delivery\outputs\events\event_debug_events.csv
+summary -> F:\Project\NILM\Code\NILM_JiaXing_Final_Delivery\outputs\metrics\event_debug.json

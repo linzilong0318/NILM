@@ -1,0 +1,8 @@
+﻿name,n,note,v_bin,i_bin
+edge_zero,6400,全零输入，验证无 NaN/Inf,edge_zero_v.bin,edge_zero_i.bin
+edge_dc,6400,恒定直流，电压为 0,edge_dc_v.bin,edge_dc_i.bin
+edge_sine_inphase,6400,同相纯阻性，pf≈1,edge_sine_inphase_v.bin,edge_sine_inphase_i.bin
+edge_sine_quad,6400,正交电流，pf≈0,edge_sine_quad_v.bin,edge_sine_quad_i.bin
+edge_harm3,6400,30% 三次谐波，h3_ratio≈0.30,edge_harm3_v.bin,edge_harm3_i.bin
+edge_short,100,短窗 100 点，不足 1s,edge_short_v.bin,edge_short_i.bin
+edge_noise,6400,随机噪声，仅验证有限值,edge_noise_v.bin,edge_noise_i.bin

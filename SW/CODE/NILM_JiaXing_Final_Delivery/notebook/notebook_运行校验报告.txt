@@ -1,0 +1,14 @@
+notebook: F:\Project\NILM\Code\NILM_JiaXing_Final_Delivery\notebook\NILM_JiaXing_完整建模与验证.ipynb
+generated_at: 2026-12-28 14:16:27（全新隔离 venv / Python 3.12.14 / requirements-lock.txt）
+code_cells_executed: 14
+status: PASS
+elapsed_s: 12.56（s53_run_notebook.py 顺序执行总耗时 15.86 s，含文件加载）
+
+执行方式：python -X utf8 scripts\s53_run_notebook.py（无需 Jupyter）
+详细日志：logs/audit/notebook_exec.log、logs/audit/repro_s53_notebook.log
+关键当前结果：
+  - events_standard: vote2 P=0.9542 R=0.9690 FDR=0.0458；vote3 P=0.9685 R=0.9535 FDR=0.0315
+  - events_expanded_gap5: vote2 R=0.8951；vote3 R=0.8811
+  - open_set_enroll_weighted_n0=0.4547 -> n2=0.9508（passed=true） -> n5=0.9764
+  - generalization_nested_cv: multi fixed=0.9384 / nested=0.9367；all21 fixed=0.6330 / nested=0.6290
+  - notebook_outputs: 6 张 PNG、sample_decisions.csv、notebook_summary.json

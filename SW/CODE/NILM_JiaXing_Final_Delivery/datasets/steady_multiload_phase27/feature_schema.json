@@ -1,0 +1,323 @@
+{
+ "n_features": 27,
+ "feature_names": [
+  "logQ",
+  "pf",
+  "abs_pf",
+  "q_over_s",
+  "form_i",
+  "h3_ratio",
+  "h5_ratio",
+  "h7_ratio",
+  "h9_ratio",
+  "h11_ratio",
+  "h13_ratio",
+  "h15_ratio",
+  "thd_i",
+  "zero_frac",
+  "halfwave",
+  "conduction_angle",
+  "vi_major",
+  "vi_q1",
+  "vi_q2",
+  "vi_q3",
+  "vi_q4",
+  "h2_cos",
+  "h3_cos",
+  "h3_sin",
+  "h5_sin",
+  "vi_minor",
+  "vi_aspect"
+ ],
+ "feature_groups": {
+  "logQ": "power",
+  "pf": "power",
+  "abs_pf": "power",
+  "q_over_s": "power",
+  "form_i": "current",
+  "h3_ratio": "harm",
+  "h5_ratio": "harm",
+  "h7_ratio": "harm",
+  "h9_ratio": "harm",
+  "h11_ratio": "harm",
+  "h13_ratio": "harm",
+  "h15_ratio": "harm",
+  "thd_i": "harm",
+  "zero_frac": "wave",
+  "halfwave": "wave",
+  "conduction_angle": "wave",
+  "vi_major": "vi",
+  "vi_q1": "vi",
+  "vi_q2": "vi",
+  "vi_q3": "vi",
+  "vi_q4": "vi",
+  "h2_cos": "harm",
+  "h3_cos": "harm",
+  "h3_sin": "harm",
+  "h5_sin": "harm",
+  "vi_minor": "vi",
+  "vi_aspect": "vi"
+ },
+ "docs": {
+  "logQ": {
+   "desc": "无功 Q=sqrt(S^2-P^2) 的 log10(|Q|+0.1)",
+   "unit": "log10(var)"
+  },
+  "pf": {
+   "desc": "功率因数 P/S（带符号，反送为负）",
+   "unit": "[-1,1]"
+  },
+  "abs_pf": {
+   "desc": "|功率因数|",
+   "unit": "[0,1]"
+  },
+  "q_over_s": {
+   "desc": "|Q|/S，无功占比",
+   "unit": "[0,1]"
+  },
+  "form_i": {
+   "desc": "电流波形因子 Irms/mean|I|",
+   "unit": "无量纲"
+  },
+  "h3_ratio": {
+   "desc": "3 次电流谐波幅值 / 基波幅值",
+   "unit": "无量纲"
+  },
+  "h5_ratio": {
+   "desc": "5 次电流谐波幅值 / 基波幅值",
+   "unit": "无量纲"
+  },
+  "h7_ratio": {
+   "desc": "7 次电流谐波幅值 / 基波幅值",
+   "unit": "无量纲"
+  },
+  "h9_ratio": {
+   "desc": "9 次电流谐波幅值 / 基波幅值",
+   "unit": "无量纲"
+  },
+  "h11_ratio": {
+   "desc": "11 次电流谐波幅值 / 基波幅值",
+   "unit": "无量纲"
+  },
+  "h13_ratio": {
+   "desc": "13 次电流谐波幅值 / 基波幅值",
+   "unit": "无量纲"
+  },
+  "h15_ratio": {
+   "desc": "15 次电流谐波幅值 / 基波幅值",
+   "unit": "无量纲"
+  },
+  "thd_i": {
+   "desc": "电流总谐波畸变率（相对基波 RMS）",
+   "unit": "无量纲"
+  },
+  "zero_frac": {
+   "desc": "|I| < 2% 峰值的采样点占比（导通死区）",
+   "unit": "[0,1]"
+  },
+  "halfwave": {
+   "desc": "半波不对称度 mean|i(t)+i(t+T/2)|/Irms",
+   "unit": "无量纲"
+  },
+  "conduction_angle": {
+   "desc": "平均周期波形中 |I|>10% 峰值的占比（导通角/2pi）",
+   "unit": "[0,1]"
+  },
+  "vi_major": {
+   "desc": "V-I 轨迹点云协方差主轴长（I/V 双归一后）",
+   "unit": "无量纲"
+  },
+  "vi_q1": {
+   "desc": "V-I 平面第一象限点占比",
+   "unit": "[0,1]"
+  },
+  "vi_q2": {
+   "desc": "V-I 平面第二象限点占比",
+   "unit": "[0,1]"
+  },
+  "vi_q3": {
+   "desc": "V-I 平面第三象限点占比",
+   "unit": "[0,1]"
+  },
+  "vi_q4": {
+   "desc": "V-I 平面第四象限点占比",
+   "unit": "[0,1]"
+  },
+  "h2_cos": {
+   "desc": "2 次谐波相对基波的时移不变相位差 cos",
+   "unit": "[-1,1]"
+  },
+  "h3_cos": {
+   "desc": "3 次谐波相对基波的时移不变相位差 cos",
+   "unit": "[-1,1]"
+  },
+  "h3_sin": {
+   "desc": "3 次谐波相对基波的时移不变相位差 sin",
+   "unit": "[-1,1]"
+  },
+  "h5_sin": {
+   "desc": "5 次谐波相对基波的时移不变相位差 sin",
+   "unit": "[-1,1]"
+  },
+  "vi_minor": {
+   "desc": "V-I 轨迹点云次轴长",
+   "unit": "无量纲"
+  },
+  "vi_aspect": {
+   "desc": "短轴/长轴（轨迹细长程度）",
+   "unit": "[0,1]"
+  }
+ },
+ "meta_columns": [
+  "sample_id",
+  "split",
+  "source",
+  "session",
+  "group",
+  "class_label",
+  "fold",
+  "p_w",
+  "v_rms",
+  "i_rms",
+  "dominant",
+  "t_center",
+  "raw_file"
+ ],
+ "fisher_top30_train_only": [
+  {
+   "index": 15,
+   "name": "conduction_angle",
+   "score": 126.518491
+  },
+  {
+   "index": 5,
+   "name": "h3_ratio",
+   "score": 108.406355
+  },
+  {
+   "index": 12,
+   "name": "thd_i",
+   "score": 90.442203
+  },
+  {
+   "index": 9,
+   "name": "h11_ratio",
+   "score": 83.54873
+  },
+  {
+   "index": 10,
+   "name": "h13_ratio",
+   "score": 83.070044
+  },
+  {
+   "index": 8,
+   "name": "h9_ratio",
+   "score": 74.984189
+  },
+  {
+   "index": 6,
+   "name": "h5_ratio",
+   "score": 71.887778
+  },
+  {
+   "index": 16,
+   "name": "vi_major",
+   "score": 70.743612
+  },
+  {
+   "index": 19,
+   "name": "vi_q3",
+   "score": 65.299151
+  },
+  {
+   "index": 1,
+   "name": "pf",
+   "score": 65.2555
+  },
+  {
+   "index": 2,
+   "name": "abs_pf",
+   "score": 65.2555
+  },
+  {
+   "index": 20,
+   "name": "vi_q4",
+   "score": 65.254835
+  },
+  {
+   "index": 7,
+   "name": "h7_ratio",
+   "score": 58.915005
+  },
+  {
+   "index": 17,
+   "name": "vi_q1",
+   "score": 51.750651
+  },
+  {
+   "index": 18,
+   "name": "vi_q2",
+   "score": 51.548232
+  },
+  {
+   "index": 13,
+   "name": "zero_frac",
+   "score": 47.469707
+  },
+  {
+   "index": 24,
+   "name": "h5_sin",
+   "score": 45.626964
+  },
+  {
+   "index": 26,
+   "name": "vi_aspect",
+   "score": 45.092727
+  },
+  {
+   "index": 4,
+   "name": "form_i",
+   "score": 44.704332
+  },
+  {
+   "index": 21,
+   "name": "h2_cos",
+   "score": 41.901688
+  },
+  {
+   "index": 25,
+   "name": "vi_minor",
+   "score": 36.795126
+  },
+  {
+   "index": 23,
+   "name": "h3_sin",
+   "score": 31.617128
+  },
+  {
+   "index": 3,
+   "name": "q_over_s",
+   "score": 30.540405
+  },
+  {
+   "index": 22,
+   "name": "h3_cos",
+   "score": 29.315349
+  },
+  {
+   "index": 11,
+   "name": "h15_ratio",
+   "score": 26.218516
+  },
+  {
+   "index": 14,
+   "name": "halfwave",
+   "score": 25.542574
+  },
+  {
+   "index": 0,
+   "name": "logQ",
+   "score": 5.053225
+  }
+ ]
+}

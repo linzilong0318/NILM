@@ -1,0 +1,32 @@
+test_model_predict_invariants_and_nonfinite_rejection (test_audit_edge.DeployEdgeTests.test_model_predict_invariants_and_nonfinite_rejection) ... ok
+test_bus_step_hold_coverage_and_no_extrapolation (test_audit_edge.EnergyPolicyEdgeTests.test_bus_step_hold_coverage_and_no_extrapolation) ... ok
+test_direction_and_min_power_boundaries (test_audit_edge.EnergyPolicyEdgeTests.test_direction_and_min_power_boundaries) ... ok
+test_empty_events_with_window (test_audit_edge.EnergyPolicyEdgeTests.test_empty_events_with_window) ... ok
+test_invalid_policies_raise (test_audit_edge.EnergyPolicyEdgeTests.test_invalid_policies_raise) ... ok
+test_compact_is_prefix_of_phase27 (test_audit_edge.FeatureEdgeTests.test_compact_is_prefix_of_phase27) ... ok
+test_empty_and_short_inputs_return_finite_vectors (test_audit_edge.FeatureEdgeTests.test_empty_and_short_inputs_return_finite_vectors) ... ok
+test_zero_and_nan_inputs_are_sanitized (test_audit_edge.FeatureEdgeTests.test_zero_and_nan_inputs_are_sanitized) ... ok
+test_delivered_sessions (test_disagg_fusion.TestDisaggFusion.test_delivered_sessions) ... ok
+test_dimensions (test_disagg_fusion.TestDisaggFusion.test_dimensions) ... ok
+test_missing_bus_is_distinct_from_zero (test_disagg_fusion.TestDisaggFusion.test_missing_bus_is_distinct_from_zero) ... ok
+test_missing_methods_and_branches (test_disagg_fusion.TestDisaggFusion.test_missing_methods_and_branches) ... ok
+test_no_estimate_no_fabricated_loads (test_disagg_fusion.TestDisaggFusion.test_no_estimate_no_fabricated_loads) ... ok
+test_coincident_replacement_closes_old_instance_first (test_event_energy.EnergyTests.test_coincident_replacement_closes_old_instance_first) ... ok
+test_custom_unknown_and_off_mismatch (test_event_energy.EnergyTests.test_custom_unknown_and_off_mismatch) ... [ON ignored-unknown] session=s idx=1 t=1970-01-01T08:03:20+08:00 dp=20.00 (policy=ignore, active unchanged=1)
+ok
+test_mode_decrease_requires_sufficient_instance_power (test_event_energy.EnergyTests.test_mode_decrease_requires_sufficient_instance_power) ... ok
+test_mode_does_not_move_energy_between_classes (test_event_energy.EnergyTests.test_mode_does_not_move_energy_between_classes) ... [MODE unmatched] session=s idx=1 t=1970-01-01T08:05:00+08:00 dp=-80.00 label=B active=[A:100.0W@0]
+[session end] session=s open_unknown_instances=1 open_unknown_power_w=50.0
+ok
+test_query_inside_one_sample_excludes_uncovered_sessions (test_event_energy.EnergyTests.test_query_inside_one_sample_excludes_uncovered_sessions) ... ok
+test_synthetic_year (test_event_energy.EnergyTests.test_synthetic_year) ... ok
+test_global_id_only_if_unique_and_guards_respected (test_event_energy.RecognitionTests.test_global_id_only_if_unique_and_guards_respected) ... ok
+test_ids_are_scoped_nonempty_and_exact_first (test_event_energy.RecognitionTests.test_ids_are_scoped_nonempty_and_exact_first) ... ok
+test_local_nearest_must_not_steal_only_match (test_event_energy.RecognitionTests.test_local_nearest_must_not_steal_only_match) ... ok
+test_no_truth_fallback_for_empty_predictions_or_missing_matches (test_event_energy.RecognitionTests.test_no_truth_fallback_for_empty_predictions_or_missing_matches) ... ok
+test_time_pairs_are_one_to_one_and_prefer_nearest (test_event_energy.RecognitionTests.test_time_pairs_are_one_to_one_and_prefer_nearest) ... ok
+
+----------------------------------------------------------------------
+Ran 24 tests in 1.412s
+
+OK

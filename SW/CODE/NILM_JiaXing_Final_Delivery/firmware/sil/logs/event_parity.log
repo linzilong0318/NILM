@@ -1,0 +1,13 @@
+static embedded event detection SIL @ 2026-12-28 14:17:31
+[PM_1127_A][ms] n_ref=103 n_c=103 max_dt=7.343e-05 max_ddp_nearest=9.490 mean_ddp=0.187 rc=0 wall=0.358s
+[PM_1127_A][cusum] n_ref=125 n_c=125 max_dt=7.343e-05 max_ddp_nearest=1515.000 mean_ddp=85.811 rc=0 wall=0.116s
+[PM_1127_A][transient] n_ref=219 n_c=219 max_dt=7.319e-05 max_ddp_nearest=0.000 mean_ddp=0.000 rc=0 wall=0.388s
+[PM_1127_A][vote2] n_ref=48 n_c=48 max_dt=7.343e-05 max_ddp_nearest=0.000 mean_ddp=0.000 rc=0 wall=0.361s
+[PM_1127_A][vote3] n_ref=46 n_c=46 max_dt=7.343e-05 max_ddp_nearest=0.000 mean_ddp=0.000 rc=0 wall=0.145s
+[PM_1127_B][ms] n_ref=144 n_c=143 max_dt=inf max_ddp_nearest=inf mean_ddp=inf rc=0 wall=0.231s
+[PM_1127_B][cusum] n_ref=190 n_c=190 max_dt=7.343e-05 max_ddp_nearest=2074.250 mean_ddp=140.018 rc=0 wall=0.226s
+[PM_1127_B][transient] n_ref=271 n_c=271 max_dt=7.319e-05 max_ddp_nearest=0.000 mean_ddp=0.000 rc=0 wall=0.145s
+[PM_1127_B][vote2] n_ref=83 n_c=83 max_dt=7.343e-05 max_ddp_nearest=93.542 mean_ddp=1.730 rc=0 wall=0.133s
+[PM_1127_B][vote3] n_ref=81 n_c=81 max_dt=7.343e-05 max_ddp_nearest=21.417 mean_ddp=0.417 rc=0 wall=0.169s
+SUMMARY cases=10 parity_fail=0 metric_mismatch=0 std vote2 P=0.9542 R=0.969 FDR=0.0458 | vote3 P=0.9685 R=0.9535 FDR=0.0315 targets_met=True event_opt_match=True
+MERGED {"standard": {"ms": {"n_truth": 129, "tp": 127, "fp": 119, "fn": 2, "P": 0.5163, "R": 0.9845, "F1": 0.6773, "FDR": 0.4837, "R_within_3s": 0.9535}, "cusum": {"n_truth": 129, "tp": 127, "fp": 188, "fn": 2, "P": 0.4032, "R": 0.9845, "F1": 0.5721, "FDR": 0.5968, "R_within_3s": 0.9302}, "transient": {"n_truth": 129, "tp": 129, "fp": 361, "fn": 0, "P": 0.2633, "R": 1.0, "F1": 0.4168, "FDR": 0.7367, "R_within_3s": 0.9922}, "vote2": {"n_truth": 129, "tp": 125, "fp": 6, "fn": 4, "P": 0.9542, "R": 0.969, "F1": 0.9615, "FDR": 0.0458, "R_within_3s": 0.907}, "vote3": {"n_truth": 129, "tp": 123, "fp": 4, "fn": 6, "P": 0.9685, "R": 0.9535, "F1": 0.9609, "FDR": 0.0315, "R_within_3s": 0.8992}}, "expanded": {"ms": {"n_truth": 143, "tp": 136, "fp": 110, "fn": 7, "P": 0.5528, "R": 0.951, "F1": 0.6992, "FDR": 0.4472, "R_within_3s": 0.9231}, "cusum": {"n_truth": 143, "tp": 140, "fp": 175, "fn": 3, "P": 0.4444, "R": 0.979, "F1": 0.6114, "FDR": 0.5556, "R_within_3s": 0.9301}, "transient": {"n_truth": 143, "tp": 143, "fp": 347, "fn": 0, "P": 0.2918, "R": 1.0, "F1": 0.4518, "FDR": 0.7082, "R_within_3s": 0.993}, "vote2": {"n_truth": 143, "tp": 128, "fp": 3, "fn": 15, "P": 0.9771, "R": 0.8951, "F1": 0.9343, "FDR": 0.0229, "R_within_3s": 0.8601}, "vote3": {"n_truth": 143, "tp": 126, "fp": 1, "fn": 17, "P": 0.9921, "R": 0.8811, "F1": 0.9333, "FDR": 0.0079, "R_within_3s": 0.8531}}}

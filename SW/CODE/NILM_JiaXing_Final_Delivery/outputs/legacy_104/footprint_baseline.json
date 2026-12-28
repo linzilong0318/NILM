@@ -1,0 +1,43 @@
+{
+  "source": "legacy dynamic 104-feature double-precision C firmware (before resource-constrained engineering)",
+  "features": {
+    "computed_dim": 104,
+    "model_input_dim": 30,
+    "selected_topk": 30,
+    "selected_features_example": [
+      "pf", "abs_pf", "form_i", "h2_cos", "h3_ratio", "h4_ratio", "h5_ratio", "h5_sin",
+      "h7_ratio", "h9_ratio", "h11_ratio", "h13_ratio", "thd_i", "band2", "band3", "band4",
+      "stft_b1", "stft_b2", "stft_b3", "stft_b4", "zero_frac", "halfwave", "conduction_angle",
+      "env_p95_rel", "vi_major", "vi_aspect", "vi_q1", "vi_q2", "vi_q3", "vi_q4"
+    ]
+  },
+  "model_data": {
+    "prototype_dtype": "double",
+    "n_prototypes_multiload": 765,
+    "n_prototypes_all21": 1493,
+    "prototype_bytes": 541440,
+    "model_data_object_text_bytes": 546304
+  },
+  "objects": {
+    "nilm_features.o": {"text": 20080, "data": 0, "bss": 0},
+    "nilm_events.o": {"text": 21424, "data": 0, "bss": 0},
+    "nilm_knn.o": {"text": 2596, "data": 0, "bss": 0},
+    "nilm_model_data.o": {"text": 546304, "data": 0, "bss": 0}
+  },
+  "library_text_bytes_sum": 590404,
+  "cli_exe": {"text": 629252, "data": 2804, "bss": 5248},
+  "dynamic_memory": {
+    "uses_malloc": true,
+    "steady_analyze_heap_peak_bytes": 1265153,
+    "events_vote3_heap_peak_bytes": 1920232,
+    "measurement": "old CLI compiled with -Wl,--wrap=malloc/calloc/realloc/free and _msize tracking; peak RSS-like heap bytes during analyze (clip_001_ch3) / events vote3 (PM_1127_A)"
+  },
+  "performance": {
+    "old_c_steady_cpu_median_ms_per_sample": 14.0,
+    "old_c_steady_wall_median_ms_per_process": 36.0,
+    "old_c_event_stage_wall_s_for_10_cases_incl_startup": 0.795,
+    "old_sil_feature_points": 6032,
+    "old_sil_feature_max_abs_err": 2.9675054765976316e-06
+  },
+  "notes": "Archived baseline metrics/models/SIL in outputs/legacy_104/ for before/after comparison."
+}

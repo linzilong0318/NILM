@@ -1,0 +1,15 @@
+﻿python.exe : ..............[ON ignored-unknown] session=s idx=1 t=1970-01-01T08:03:20+08:00 dp=20.00 (policy=ignore, ac
+tive unchanged=1)
+At line:15 char:2425
++ ... _Delivery"; & $vpy -X utf8 -m unittest discover -s tests *> logs\audi ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (..............[...ve unchanged=1):String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+..[MODE unmatched] session=s idx=1 t=1970-01-01T08:05:00+08:00 dp=-80.00 label=B active=[A:100.0W@0]
+[session end] session=s open_unknown_instances=1 open_unknown_power_w=50.0
+........
+----------------------------------------------------------------------
+Ran 24 tests in 0.743s
+
+OK

@@ -1,0 +1,111 @@
+{
+ "dataset": "steady_multiload_phase27",
+ "generated_by": "scripts/s47_prepare_datasets.py",
+ "n_samples": 1143,
+ "n_features": 27,
+ "n_classes": 11,
+ "classes": [
+  "LED照明",
+  "冰箱",
+  "吸尘器",
+  "吹风机",
+  "抽油烟机",
+  "洗衣机",
+  "电取暖器",
+  "电视",
+  "电风扇",
+  "电饭煲",
+  "空调"
+ ],
+ "split_counts": {
+  "train": 765,
+  "val": 190,
+  "test": 188
+ },
+ "split_classes": {
+  "train": [
+   "LED照明",
+   "冰箱",
+   "吸尘器",
+   "吹风机",
+   "抽油烟机",
+   "洗衣机",
+   "电取暖器",
+   "电视",
+   "电风扇",
+   "电饭煲",
+   "空调"
+  ],
+  "val": [
+   "LED照明",
+   "冰箱",
+   "抽油烟机",
+   "洗衣机",
+   "电视",
+   "电饭煲",
+   "空调"
+  ],
+  "test": [
+   "LED照明",
+   "冰箱",
+   "抽油烟机",
+   "洗衣机",
+   "电取暖器",
+   "电视",
+   "电饭煲",
+   "空调"
+  ]
+ },
+ "session_counts": {
+  "AM": 482,
+  "PM_batch1": 655,
+  "PM_batch2": 6
+ },
+ "source_counts": {
+  "split": 1143
+ },
+ "feature_dim": 27,
+ "feature_names": [
+  "logQ",
+  "pf",
+  "abs_pf",
+  "q_over_s",
+  "form_i",
+  "h3_ratio",
+  "h5_ratio",
+  "h7_ratio",
+  "h9_ratio",
+  "h11_ratio",
+  "h13_ratio",
+  "h15_ratio",
+  "thd_i",
+  "zero_frac",
+  "halfwave",
+  "conduction_angle",
+  "vi_major",
+  "vi_q1",
+  "vi_q2",
+  "vi_q3",
+  "vi_q4",
+  "h2_cos",
+  "h3_cos",
+  "h3_sin",
+  "h5_sin",
+  "vi_minor",
+  "vi_aspect"
+ ],
+ "files": {
+  "train_csv": "train.csv",
+  "val_csv": "val.csv",
+  "test_csv": "test.csv",
+  "dataset_npz": "dataset.npz",
+  "feature_schema": "feature_schema.json",
+  "class_map": "class_map.json"
+ },
+ "npz_sha256": "06e786ba1f6fcdbffc29084be82f2ad3470f27e0ce417aa6afbd5ce93ccc5540",
+ "notes": "特征为稳态 1 s 窗 104 维特征；CSV 中每列对应 feature_names 顺序；X 已做 nan/inf 清理与 [-1e6,1e6] 裁剪。",
+ "task": "多负载 11 类含谐波相位备选：27 维紧凑扩展（20 维模型对比 / 开放集相位守门）",
+ "feature_reduction": "104 维完整特征 → 27 维低资源含相位候选 → 备选 Top-20",
+ "split_protocol": "与 steady_multiload 相同按片段组划分",
+ "group_cv_folds": 5
+}

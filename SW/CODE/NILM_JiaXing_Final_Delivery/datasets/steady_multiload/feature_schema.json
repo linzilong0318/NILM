@@ -1,0 +1,800 @@
+{
+ "n_features": 104,
+ "feature_names": [
+  "logP",
+  "logS",
+  "logQ",
+  "pf",
+  "abs_pf",
+  "q_over_s",
+  "p_rel_std",
+  "p_skew",
+  "dp_ratio",
+  "p_peak_rel",
+  "logI",
+  "logIpeak",
+  "v_rms_pu",
+  "crest_i",
+  "form_i",
+  "dc_ratio",
+  "crest_v",
+  "h2_ratio",
+  "h2_cos",
+  "h2_sin",
+  "h3_ratio",
+  "h3_cos",
+  "h3_sin",
+  "h4_ratio",
+  "h4_cos",
+  "h4_sin",
+  "h5_ratio",
+  "h5_cos",
+  "h5_sin",
+  "h6_ratio",
+  "h6_cos",
+  "h6_sin",
+  "h7_ratio",
+  "h7_cos",
+  "h7_sin",
+  "h8_ratio",
+  "h8_cos",
+  "h8_sin",
+  "h9_ratio",
+  "h9_cos",
+  "h9_sin",
+  "h10_ratio",
+  "h10_cos",
+  "h10_sin",
+  "h11_ratio",
+  "h11_cos",
+  "h11_sin",
+  "h12_ratio",
+  "h12_cos",
+  "h12_sin",
+  "h13_ratio",
+  "h13_cos",
+  "h13_sin",
+  "h14_ratio",
+  "h14_cos",
+  "h14_sin",
+  "h15_ratio",
+  "h15_cos",
+  "h15_sin",
+  "thd_i",
+  "odd_even",
+  "band1",
+  "band2",
+  "band3",
+  "band4",
+  "band5",
+  "band6",
+  "spec_entropy",
+  "w_d1",
+  "w_d2",
+  "w_d3",
+  "w_d4",
+  "w_d5",
+  "w_a5",
+  "stft_b1",
+  "stft_b2",
+  "stft_b3",
+  "stft_b4",
+  "stft_b5",
+  "stft_mod",
+  "sc_centroid",
+  "sc_bandwidth",
+  "sc_skew",
+  "sc_flat",
+  "sc_rolloff",
+  "zero_frac",
+  "halfwave",
+  "conduction_angle",
+  "peak_phase",
+  "cycle_rms_cv",
+  "cycle_p_cv",
+  "cyc_ok",
+  "env_mean_rel",
+  "env_cv",
+  "env_p95_rel",
+  "vi_major",
+  "vi_minor",
+  "vi_aspect",
+  "vi_angle",
+  "vi_symmetry",
+  "vi_q1",
+  "vi_q2",
+  "vi_q3",
+  "vi_q4"
+ ],
+ "feature_groups": {
+  "logP": "power",
+  "logS": "power",
+  "logQ": "power",
+  "pf": "power",
+  "abs_pf": "power",
+  "q_over_s": "power",
+  "p_rel_std": "power",
+  "p_skew": "power",
+  "dp_ratio": "power",
+  "p_peak_rel": "power",
+  "logI": "current",
+  "logIpeak": "current",
+  "v_rms_pu": "current",
+  "crest_i": "current",
+  "form_i": "current",
+  "dc_ratio": "current",
+  "crest_v": "current",
+  "h2_ratio": "harm",
+  "h2_cos": "harm",
+  "h2_sin": "harm",
+  "h3_ratio": "harm",
+  "h3_cos": "harm",
+  "h3_sin": "harm",
+  "h4_ratio": "harm",
+  "h4_cos": "harm",
+  "h4_sin": "harm",
+  "h5_ratio": "harm",
+  "h5_cos": "harm",
+  "h5_sin": "harm",
+  "h6_ratio": "harm",
+  "h6_cos": "harm",
+  "h6_sin": "harm",
+  "h7_ratio": "harm",
+  "h7_cos": "harm",
+  "h7_sin": "harm",
+  "h8_ratio": "harm",
+  "h8_cos": "harm",
+  "h8_sin": "harm",
+  "h9_ratio": "harm",
+  "h9_cos": "harm",
+  "h9_sin": "harm",
+  "h10_ratio": "harm",
+  "h10_cos": "harm",
+  "h10_sin": "harm",
+  "h11_ratio": "harm",
+  "h11_cos": "harm",
+  "h11_sin": "harm",
+  "h12_ratio": "harm",
+  "h12_cos": "harm",
+  "h12_sin": "harm",
+  "h13_ratio": "harm",
+  "h13_cos": "harm",
+  "h13_sin": "harm",
+  "h14_ratio": "harm",
+  "h14_cos": "harm",
+  "h14_sin": "harm",
+  "h15_ratio": "harm",
+  "h15_cos": "harm",
+  "h15_sin": "harm",
+  "thd_i": "harm",
+  "odd_even": "harm",
+  "band1": "tf",
+  "band2": "tf",
+  "band3": "tf",
+  "band4": "tf",
+  "band5": "tf",
+  "band6": "tf",
+  "spec_entropy": "tf",
+  "w_d1": "tf",
+  "w_d2": "tf",
+  "w_d3": "tf",
+  "w_d4": "tf",
+  "w_d5": "tf",
+  "w_a5": "tf",
+  "stft_b1": "tf",
+  "stft_b2": "tf",
+  "stft_b3": "tf",
+  "stft_b4": "tf",
+  "stft_b5": "tf",
+  "stft_mod": "tf",
+  "sc_centroid": "shape",
+  "sc_bandwidth": "shape",
+  "sc_skew": "shape",
+  "sc_flat": "shape",
+  "sc_rolloff": "shape",
+  "zero_frac": "wave",
+  "halfwave": "wave",
+  "conduction_angle": "wave",
+  "peak_phase": "wave",
+  "cycle_rms_cv": "wave",
+  "cycle_p_cv": "wave",
+  "cyc_ok": "wave",
+  "env_mean_rel": "env",
+  "env_cv": "env",
+  "env_p95_rel": "env",
+  "vi_major": "vi",
+  "vi_minor": "vi",
+  "vi_aspect": "vi",
+  "vi_angle": "vi",
+  "vi_symmetry": "vi",
+  "vi_q1": "vi",
+  "vi_q2": "vi",
+  "vi_q3": "vi",
+  "vi_q4": "vi"
+ },
+ "docs": {
+  "logP": {
+   "desc": "窗有功 P 的 log10，压缩量纲",
+   "unit": "log10(W)"
+  },
+  "logS": {
+   "desc": "视在功率 S=Vrms*Irms 的 log10",
+   "unit": "log10(VA)"
+  },
+  "logQ": {
+   "desc": "无功 Q=sqrt(S^2-P^2) 的 log10(|Q|+0.1)",
+   "unit": "log10(var)"
+  },
+  "pf": {
+   "desc": "功率因数 P/S（带符号，反送为负）",
+   "unit": "[-1,1]"
+  },
+  "abs_pf": {
+   "desc": "|功率因数|",
+   "unit": "[0,1]"
+  },
+  "q_over_s": {
+   "desc": "|Q|/S，无功占比",
+   "unit": "[0,1]"
+  },
+  "p_rel_std": {
+   "desc": "窗内 5 个 0.2 s 子块功率的变异系数",
+   "unit": "无量纲"
+  },
+  "p_skew": {
+   "desc": "窗内 0.2 s 子块功率偏度",
+   "unit": "无量纲"
+  },
+  "dp_ratio": {
+   "desc": "(P - 片段稳态基值)/基值，(功率相对基线增量)",
+   "unit": "无量纲"
+  },
+  "p_peak_rel": {
+   "desc": "子块最大功率/平均功率",
+   "unit": "无量纲"
+  },
+  "logI": {
+   "desc": "窗电流 RMS 的 log10",
+   "unit": "log10(A)"
+  },
+  "logIpeak": {
+   "desc": "窗电流峰值 |I|max 的 log10",
+   "unit": "log10(A)"
+  },
+  "v_rms_pu": {
+   "desc": "电压 RMS 标幺值（/230V）",
+   "unit": "无量纲"
+  },
+  "crest_i": {
+   "desc": "电流峰值因子 Ipk/Irms",
+   "unit": "无量纲"
+  },
+  "form_i": {
+   "desc": "电流波形因子 Irms/mean|I|",
+   "unit": "无量纲"
+  },
+  "dc_ratio": {
+   "desc": "电流直流分量/ Irms（含传感器零漂）",
+   "unit": "无量纲"
+  },
+  "crest_v": {
+   "desc": "电压峰值因子 Vpk/Vrms",
+   "unit": "无量纲"
+  },
+  "h2_ratio": {
+   "desc": "2 次电流谐波幅值 / 基波幅值",
+   "unit": "无量纲"
+  },
+  "h2_cos": {
+   "desc": "2 次谐波相对基波的时移不变相位差 cos",
+   "unit": "[-1,1]"
+  },
+  "h2_sin": {
+   "desc": "2 次谐波相对基波的时移不变相位差 sin",
+   "unit": "[-1,1]"
+  },
+  "h3_ratio": {
+   "desc": "3 次电流谐波幅值 / 基波幅值",
+   "unit": "无量纲"
+  },
+  "h3_cos": {
+   "desc": "3 次谐波相对基波的时移不变相位差 cos",
+   "unit": "[-1,1]"
+  },
+  "h3_sin": {
+   "desc": "3 次谐波相对基波的时移不变相位差 sin",
+   "unit": "[-1,1]"
+  },
+  "h4_ratio": {
+   "desc": "4 次电流谐波幅值 / 基波幅值",
+   "unit": "无量纲"
+  },
+  "h4_cos": {
+   "desc": "4 次谐波相对基波的时移不变相位差 cos",
+   "unit": "[-1,1]"
+  },
+  "h4_sin": {
+   "desc": "4 次谐波相对基波的时移不变相位差 sin",
+   "unit": "[-1,1]"
+  },
+  "h5_ratio": {
+   "desc": "5 次电流谐波幅值 / 基波幅值",
+   "unit": "无量纲"
+  },
+  "h5_cos": {
+   "desc": "5 次谐波相对基波的时移不变相位差 cos",
+   "unit": "[-1,1]"
+  },
+  "h5_sin": {
+   "desc": "5 次谐波相对基波的时移不变相位差 sin",
+   "unit": "[-1,1]"
+  },
+  "h6_ratio": {
+   "desc": "6 次电流谐波幅值 / 基波幅值",
+   "unit": "无量纲"
+  },
+  "h6_cos": {
+   "desc": "6 次谐波相对基波的时移不变相位差 cos",
+   "unit": "[-1,1]"
+  },
+  "h6_sin": {
+   "desc": "6 次谐波相对基波的时移不变相位差 sin",
+   "unit": "[-1,1]"
+  },
+  "h7_ratio": {
+   "desc": "7 次电流谐波幅值 / 基波幅值",
+   "unit": "无量纲"
+  },
+  "h7_cos": {
+   "desc": "7 次谐波相对基波的时移不变相位差 cos",
+   "unit": "[-1,1]"
+  },
+  "h7_sin": {
+   "desc": "7 次谐波相对基波的时移不变相位差 sin",
+   "unit": "[-1,1]"
+  },
+  "h8_ratio": {
+   "desc": "8 次电流谐波幅值 / 基波幅值",
+   "unit": "无量纲"
+  },
+  "h8_cos": {
+   "desc": "8 次谐波相对基波的时移不变相位差 cos",
+   "unit": "[-1,1]"
+  },
+  "h8_sin": {
+   "desc": "8 次谐波相对基波的时移不变相位差 sin",
+   "unit": "[-1,1]"
+  },
+  "h9_ratio": {
+   "desc": "9 次电流谐波幅值 / 基波幅值",
+   "unit": "无量纲"
+  },
+  "h9_cos": {
+   "desc": "9 次谐波相对基波的时移不变相位差 cos",
+   "unit": "[-1,1]"
+  },
+  "h9_sin": {
+   "desc": "9 次谐波相对基波的时移不变相位差 sin",
+   "unit": "[-1,1]"
+  },
+  "h10_ratio": {
+   "desc": "10 次电流谐波幅值 / 基波幅值",
+   "unit": "无量纲"
+  },
+  "h10_cos": {
+   "desc": "10 次谐波相对基波的时移不变相位差 cos",
+   "unit": "[-1,1]"
+  },
+  "h10_sin": {
+   "desc": "10 次谐波相对基波的时移不变相位差 sin",
+   "unit": "[-1,1]"
+  },
+  "h11_ratio": {
+   "desc": "11 次电流谐波幅值 / 基波幅值",
+   "unit": "无量纲"
+  },
+  "h11_cos": {
+   "desc": "11 次谐波相对基波的时移不变相位差 cos",
+   "unit": "[-1,1]"
+  },
+  "h11_sin": {
+   "desc": "11 次谐波相对基波的时移不变相位差 sin",
+   "unit": "[-1,1]"
+  },
+  "h12_ratio": {
+   "desc": "12 次电流谐波幅值 / 基波幅值",
+   "unit": "无量纲"
+  },
+  "h12_cos": {
+   "desc": "12 次谐波相对基波的时移不变相位差 cos",
+   "unit": "[-1,1]"
+  },
+  "h12_sin": {
+   "desc": "12 次谐波相对基波的时移不变相位差 sin",
+   "unit": "[-1,1]"
+  },
+  "h13_ratio": {
+   "desc": "13 次电流谐波幅值 / 基波幅值",
+   "unit": "无量纲"
+  },
+  "h13_cos": {
+   "desc": "13 次谐波相对基波的时移不变相位差 cos",
+   "unit": "[-1,1]"
+  },
+  "h13_sin": {
+   "desc": "13 次谐波相对基波的时移不变相位差 sin",
+   "unit": "[-1,1]"
+  },
+  "h14_ratio": {
+   "desc": "14 次电流谐波幅值 / 基波幅值",
+   "unit": "无量纲"
+  },
+  "h14_cos": {
+   "desc": "14 次谐波相对基波的时移不变相位差 cos",
+   "unit": "[-1,1]"
+  },
+  "h14_sin": {
+   "desc": "14 次谐波相对基波的时移不变相位差 sin",
+   "unit": "[-1,1]"
+  },
+  "h15_ratio": {
+   "desc": "15 次电流谐波幅值 / 基波幅值",
+   "unit": "无量纲"
+  },
+  "h15_cos": {
+   "desc": "15 次谐波相对基波的时移不变相位差 cos",
+   "unit": "[-1,1]"
+  },
+  "h15_sin": {
+   "desc": "15 次谐波相对基波的时移不变相位差 sin",
+   "unit": "[-1,1]"
+  },
+  "thd_i": {
+   "desc": "电流总谐波畸变率（相对基波 RMS）",
+   "unit": "无量纲"
+  },
+  "odd_even": {
+   "desc": "奇次谐波能量 / 偶次谐波能量",
+   "unit": "无量纲"
+  },
+  "band1": {
+   "desc": "FFT 0-50 Hz 频带能量占比",
+   "unit": "[0,1]"
+  },
+  "band2": {
+   "desc": "FFT 50-150 Hz 频带能量占比",
+   "unit": "[0,1]"
+  },
+  "band3": {
+   "desc": "FFT 150-350 Hz 频带能量占比",
+   "unit": "[0,1]"
+  },
+  "band4": {
+   "desc": "FFT 350-750 Hz 频带能量占比",
+   "unit": "[0,1]"
+  },
+  "band5": {
+   "desc": "FFT 750-1500 Hz 频带能量占比",
+   "unit": "[0,1]"
+  },
+  "band6": {
+   "desc": "FFT 1500-3200 Hz 频带能量占比",
+   "unit": "[0,1]"
+  },
+  "spec_entropy": {
+   "desc": "归一化谱熵（能量分布的平坦程度）",
+   "unit": "[0,1]"
+  },
+  "w_d1": {
+   "desc": "db4 小波第 1 层细节（1600-3200 Hz）能量占比",
+   "unit": "[0,1]"
+  },
+  "w_d2": {
+   "desc": "db4 小波第 2 层细节（800-1600 Hz）能量占比",
+   "unit": "[0,1]"
+  },
+  "w_d3": {
+   "desc": "db4 小波第 3 层细节（400-800 Hz）能量占比",
+   "unit": "[0,1]"
+  },
+  "w_d4": {
+   "desc": "db4 小波第 4 层细节（200-400 Hz）能量占比",
+   "unit": "[0,1]"
+  },
+  "w_d5": {
+   "desc": "db4 小波第 5 层细节（100-200 Hz）能量占比",
+   "unit": "[0,1]"
+  },
+  "w_a5": {
+   "desc": "db4 小波第 5 层近似（0-100 Hz）能量占比",
+   "unit": "[0,1]"
+  },
+  "stft_b1": {
+   "desc": "STFT 0-50 Hz 平均能量占比",
+   "unit": "[0,1]"
+  },
+  "stft_b2": {
+   "desc": "STFT 50-150 Hz 平均能量占比",
+   "unit": "[0,1]"
+  },
+  "stft_b3": {
+   "desc": "STFT 150-350 Hz 平均能量占比",
+   "unit": "[0,1]"
+  },
+  "stft_b4": {
+   "desc": "STFT 350-750 Hz 平均能量占比",
+   "unit": "[0,1]"
+  },
+  "stft_b5": {
+   "desc": "STFT 750-3200 Hz 平均能量占比",
+   "unit": "[0,1]"
+  },
+  "stft_mod": {
+   "desc": "帧能量调制指数 std/mean（幅值起伏）",
+   "unit": "无量纲"
+  },
+  "sc_centroid": {
+   "desc": "谱质心 f/fnyq",
+   "unit": "[0,1]"
+  },
+  "sc_bandwidth": {
+   "desc": "谱带宽（以质心为二阶矩）",
+   "unit": "无量纲"
+  },
+  "sc_skew": {
+   "desc": "谱偏度",
+   "unit": "无量纲"
+  },
+  "sc_flat": {
+   "desc": "谱平坦度（几何均值/算术均值）",
+   "unit": "[0,1]"
+  },
+  "sc_rolloff": {
+   "desc": "谱滚降点（累计能量 85% 对应频率）",
+   "unit": "[0,1]"
+  },
+  "zero_frac": {
+   "desc": "|I| < 2% 峰值的采样点占比（导通死区）",
+   "unit": "[0,1]"
+  },
+  "halfwave": {
+   "desc": "半波不对称度 mean|i(t)+i(t+T/2)|/Irms",
+   "unit": "无量纲"
+  },
+  "conduction_angle": {
+   "desc": "平均周期波形中 |I|>10% 峰值的占比（导通角/2pi）",
+   "unit": "[0,1]"
+  },
+  "peak_phase": {
+   "desc": "平均周期波形峰值相位（/2pi，电压过零点为 0）",
+   "unit": "[0,1]"
+  },
+  "cycle_rms_cv": {
+   "desc": "逐周期 RMS 的变异系数",
+   "unit": "无量纲"
+  },
+  "cycle_p_cv": {
+   "desc": "逐周期有功的变异系数",
+   "unit": "无量纲"
+  },
+  "cyc_ok": {
+   "desc": "是否成功切出整周期（质量标志）",
+   "unit": "{0,1}"
+  },
+  "env_mean_rel": {
+   "desc": "Hilbert 包络均值/Irms",
+   "unit": "无量纲"
+  },
+  "env_cv": {
+   "desc": "Hilbert 包络变异系数",
+   "unit": "无量纲"
+  },
+  "env_p95_rel": {
+   "desc": "Hilbert 包络 95 分位/Irms",
+   "unit": "无量纲"
+  },
+  "vi_major": {
+   "desc": "V-I 轨迹点云协方差主轴长（I/V 双归一后）",
+   "unit": "无量纲"
+  },
+  "vi_minor": {
+   "desc": "V-I 轨迹点云次轴长",
+   "unit": "无量纲"
+  },
+  "vi_aspect": {
+   "desc": "短轴/长轴（轨迹细长程度）",
+   "unit": "[0,1]"
+  },
+  "vi_angle": {
+   "desc": "主轴旋转角（/180deg）",
+   "unit": "[-1,1]"
+  },
+  "vi_symmetry": {
+   "desc": "i>0 与 i<0 面积比（正负半波对称性）",
+   "unit": "[0,1]"
+  },
+  "vi_q1": {
+   "desc": "V-I 平面第一象限点占比",
+   "unit": "[0,1]"
+  },
+  "vi_q2": {
+   "desc": "V-I 平面第二象限点占比",
+   "unit": "[0,1]"
+  },
+  "vi_q3": {
+   "desc": "V-I 平面第三象限点占比",
+   "unit": "[0,1]"
+  },
+  "vi_q4": {
+   "desc": "V-I 平面第四象限点占比",
+   "unit": "[0,1]"
+  }
+ },
+ "meta_columns": [
+  "sample_id",
+  "split",
+  "source",
+  "session",
+  "group",
+  "class_label",
+  "fold",
+  "p_w",
+  "v_rms",
+  "i_rms",
+  "dominant",
+  "t_center",
+  "raw_file"
+ ],
+ "fisher_top30_train_only": [
+  {
+   "index": 87,
+   "name": "conduction_angle",
+   "score": 126.518491
+  },
+  {
+   "index": 20,
+   "name": "h3_ratio",
+   "score": 108.406355
+  },
+  {
+   "index": 59,
+   "name": "thd_i",
+   "score": 90.442203
+  },
+  {
+   "index": 63,
+   "name": "band3",
+   "score": 88.85216
+  },
+  {
+   "index": 76,
+   "name": "stft_b3",
+   "score": 86.617447
+  },
+  {
+   "index": 44,
+   "name": "h11_ratio",
+   "score": 83.54873
+  },
+  {
+   "index": 50,
+   "name": "h13_ratio",
+   "score": 83.070044
+  },
+  {
+   "index": 94,
+   "name": "env_p95_rel",
+   "score": 76.558814
+  },
+  {
+   "index": 38,
+   "name": "h9_ratio",
+   "score": 74.984189
+  },
+  {
+   "index": 26,
+   "name": "h5_ratio",
+   "score": 71.887778
+  },
+  {
+   "index": 95,
+   "name": "vi_major",
+   "score": 70.743612
+  },
+  {
+   "index": 102,
+   "name": "vi_q3",
+   "score": 65.299151
+  },
+  {
+   "index": 4,
+   "name": "abs_pf",
+   "score": 65.2555
+  },
+  {
+   "index": 3,
+   "name": "pf",
+   "score": 65.2555
+  },
+  {
+   "index": 103,
+   "name": "vi_q4",
+   "score": 65.254835
+  },
+  {
+   "index": 32,
+   "name": "h7_ratio",
+   "score": 58.915005
+  },
+  {
+   "index": 100,
+   "name": "vi_q1",
+   "score": 51.750651
+  },
+  {
+   "index": 101,
+   "name": "vi_q2",
+   "score": 51.548232
+  },
+  {
+   "index": 74,
+   "name": "stft_b1",
+   "score": 47.510639
+  },
+  {
+   "index": 85,
+   "name": "zero_frac",
+   "score": 47.469707
+  },
+  {
+   "index": 77,
+   "name": "stft_b4",
+   "score": 47.397543
+  },
+  {
+   "index": 64,
+   "name": "band4",
+   "score": 46.24498
+  },
+  {
+   "index": 28,
+   "name": "h5_sin",
+   "score": 45.626964
+  },
+  {
+   "index": 62,
+   "name": "band2",
+   "score": 45.578861
+  },
+  {
+   "index": 97,
+   "name": "vi_aspect",
+   "score": 45.092727
+  },
+  {
+   "index": 14,
+   "name": "form_i",
+   "score": 44.704332
+  },
+  {
+   "index": 18,
+   "name": "h2_cos",
+   "score": 41.901688
+  },
+  {
+   "index": 23,
+   "name": "h4_ratio",
+   "score": 41.757056
+  },
+  {
+   "index": 75,
+   "name": "stft_b2",
+   "score": 40.750095
+  },
+  {
+   "index": 96,
+   "name": "vi_minor",
+   "score": 36.795126
+  }
+ ]
+}

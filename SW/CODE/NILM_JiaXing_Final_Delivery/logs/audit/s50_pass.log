@@ -1,0 +1,102 @@
+﻿python.exe : 2026-12-28 13:16:29,265 WARNING [OFF unmatched] session=AM_1127_super idx=6 t=2026-11-27T11:44:08.942378+0
+8:00 dp=-1234.73 label=微波炉 policy=safe active=[LED照明:22.6W@1795750562, LED照明:21.8W@1795750622, LED照明:22.3W@1795750684, 
+LED照明:20.5W@1795750742, LED照明:23.0W@1795750803, 电视:29.4W@1795750926] meta={'nearest_class': '电视', 'nearest_power_w': 29
+.42, 'nearest_diff_w': 1205.31, 'nearest_tol_w': 617.36}
+At line:15 char:3377
++ ... me+'.log'); & $py -X utf8 scripts\s50_event_energy.py @a *> $log; $rc ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (2026-12-28 13:1...tol_w': 617.36}:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+2026-12-28 13:16:29,266 WARNING [OFF unmatched] session=AM_1127_super idx=9 t=2026-11-27T11:48:10.841284+08:00 dp=-159.
+80 label=抽油烟机 policy=safe active=[LED照明:22.6W@1795750562, LED照明:21.8W@1795750622, LED照明:22.3W@1795750684, LED照明:20.5W@1
+795750742, LED照明:23.0W@1795750803, 电磁炉:1218.6W@1795751082] meta={'nearest_class': 'LED照明', 'nearest_power_w': 22.99, 'n
+earest_diff_w': 136.81, 'nearest_tol_w': 79.9}
+2026-12-28 13:16:29,268 WARNING [OFF unmatched] session=AM_1127_super idx=15 t=2026-11-27T11:56:46.439096+08:00 dp=-9.5
+4 label=PD20 policy=safe active=[LED照明:22.6W@1795750562, LED照明:21.8W@1795750622, LED照明:22.3W@1795750684, LED照明:20.5W@17
+95750742, LED照明:25.1W@1795751444, 抽油烟机:188.3W@1795751532, 电磁炉:1218.6W@1795751082, 电磁炉:1251.6W@1795751652, ...(+1)] meta
+={'nearest_class': '电视', 'nearest_power_w': 16.87, 'nearest_diff_w': 7.34, 'nearest_tol_w': 20.0}
+2026-12-28 13:16:29,268 WARNING [OFF unmatched] session=AM_1127_super idx=16 t=2026-11-27T11:58:27.839097+08:00 dp=-981
+.16 label=微波炉 policy=safe active=[LED照明:22.6W@1795750562, LED照明:21.8W@1795750622, LED照明:22.3W@1795750684, LED照明:20.5W@1
+795750742, LED照明:25.1W@1795751444, 抽油烟机:188.3W@1795751532, 电磁炉:1218.6W@1795751082, 电磁炉:1251.6W@1795751652, ...(+1)] met
+a={'nearest_class': '电磁炉', 'nearest_power_w': 1218.59, 'nearest_diff_w': 237.43, 'nearest_tol_w': 609.29}
+2026-12-28 13:16:29,269 WARNING [OFF unmatched] session=AM_1127_super idx=19 t=2026-11-27T12:02:02.138003+08:00 dp=-529
+.49 label=吸尘器 policy=safe active=[LED照明:22.6W@1795750562, LED照明:21.8W@1795750622, LED照明:22.3W@1795750684, LED照明:20.5W@1
+795750742, LED照明:25.1W@1795751444, 抽油烟机:188.3W@1795751532, 电磁炉:1218.6W@1795751082] meta={'nearest_class': '抽油烟机', 'near
+est_power_w': 188.31, 'nearest_diff_w': 341.18, 'nearest_tol_w': 264.75}
+2026-12-28 13:16:29,281 WARNING [OFF unmatched] session=PM_1126_batch1 idx=20 t=2026-11-26T15:57:41.947725+08:00 dp=-29
+4.40 label=洗衣机/水泵 policy=safe active=[LED照明:38.7W@1795679683, 电压力锅:978.7W@1795677847] meta={'nearest_class': 'LED照明', '
+nearest_power_w': 38.69, 'nearest_diff_w': 255.71, 'nearest_tol_w': 147.2}
+2026-12-28 13:16:29,284 WARNING [OFF unmatched] session=PM_1126_batch2 idx=7 t=2026-11-26T17:33:02.842709+08:00 dp=-184
+7.91 label=电取暖器 policy=safe active=[吹风机:1772.2W@1795684849, 水泵:495.5W@1795684941, 洗碗机:8.9W@1795684992] meta={'nearest_c
+lass': '吹风机', 'nearest_power_w': 1772.19, 'nearest_diff_w': 75.72, 'nearest_tol_w': 923.95}
+2026-12-28 13:16:29,284 WARNING [OFF unmatched] session=PM_1126_batch2 idx=10 t=2026-11-26T17:39:18.595834+08:00 dp=-56
+9.57 label=烘干机 policy=safe active=[吹风机:1772.2W@1795684849, 水泵:495.5W@1795684941, 洗碗机:8.9W@1795684992] meta={'nearest_cl
+ass': '水泵', 'nearest_power_w': 495.52, 'nearest_diff_w': 74.05, 'nearest_tol_w': 284.78}
+2026-12-28 13:16:29,286 WARNING [OFF unmatched] session=PM_1126_batch2 idx=11 t=2026-11-26T17:41:40.417084+08:00 dp=-16
+.29 label=LED照明 policy=safe active=[吹风机:1772.2W@1795684849, 水泵:495.5W@1795684941, 洗碗机:8.9W@1795684992] meta={'nearest_c
+lass': '洗碗机', 'nearest_power_w': 8.91, 'nearest_diff_w': 7.38, 'nearest_tol_w': 20.0}
+2026-12-28 13:16:29,299 WARNING [OFF unmatched] session=PM_1127_A idx=12 t=2026-11-27T13:36:12.949989+08:00 dp=-243.03 
+label=水泵 policy=safe active=[电磁炉:1197.5W@1795757545, 空气炸锅:1661.1W@1795757398] meta={'nearest_class': '电磁炉', 'nearest_po
+wer_w': 1197.5, 'nearest_diff_w': 954.48, 'nearest_tol_w': 598.75}
+2026-12-28 13:16:29,301 WARNING [OFF unmatched] session=PM_1127_A idx=16 t=2026-11-27T13:40:32.749989+08:00 dp=-929.89 
+label=微波炉 policy=safe active=[电压力锅:744.4W@1795757936, 电磁炉:1197.5W@1795757545, 空气炸锅:1661.1W@1795757398] meta={'nearest_c
+lass': '电压力锅', 'nearest_power_w': 744.38, 'nearest_diff_w': 185.51, 'nearest_tol_w': 464.94}
+2026-12-28 13:16:29,302 WARNING [OFF unmatched] session=PM_1127_A idx=17 t=2026-11-27T13:41:12.949989+08:00 dp=-883.74 
+label=电饭煲 policy=safe active=[电压力锅:744.4W@1795757936, 电磁炉:1197.5W@1795757545, 空气炸锅:1661.1W@1795757398] meta={'nearest_c
+lass': '电压力锅', 'nearest_power_w': 744.38, 'nearest_diff_w': 139.36, 'nearest_tol_w': 441.87}
+2026-12-28 13:16:29,303 WARNING [OFF unmatched] session=PM_1127_A idx=22 t=2026-11-27T13:46:42.549989+08:00 dp=-341.08 
+label=水泵 policy=safe active=[洗碗机:463.1W@1795758140, 电磁炉:1197.5W@1795757545, 空气炸锅:1661.1W@1795757398] meta={'nearest_cla
+ss': '洗碗机', 'nearest_power_w': 463.07, 'nearest_diff_w': 122.0, 'nearest_tol_w': 231.54}
+2026-12-28 13:16:29,303 WARNING [OFF unmatched] session=PM_1127_A idx=23 t=2026-11-27T13:47:48.949989+08:00 dp=-24.88 l
+abel=跑步机 policy=safe active=[洗碗机:463.1W@1795758140, 电磁炉:1197.5W@1795757545, 空气炸锅:1661.1W@1795757398] meta={'nearest_cla
+ss': '洗碗机', 'nearest_power_w': 463.07, 'nearest_diff_w': 438.19, 'nearest_tol_w': 231.54}
+2026-12-28 13:16:29,304 WARNING [OFF unmatched] session=PM_1127_A idx=26 t=2026-11-27T13:49:11.949989+08:00 dp=-2025.23
+ label=电取暖器 policy=safe active=[洗碗机:463.1W@1795758140, 电磁炉:1197.5W@1795757545, 空气炸锅:1661.1W@1795757398, 跑步机:41.0W@17957
+58485, 跑步机:14.5W@1795758508] meta={'nearest_class': '空气炸锅', 'nearest_power_w': 1661.15, 'nearest_diff_w': 364.08, 'near
+est_tol_w': 1012.61}
+2026-12-28 13:16:29,305 WARNING [OFF unmatched] session=PM_1127_B idx=1 t=2026-11-27T14:35:21.757109+08:00 dp=-912.47 l
+abel=烤箱 policy=safe active=[空气炸锅:215.1W@1795761288] meta={'nearest_class': '空气炸锅', 'nearest_power_w': 215.09, 'nearest_
+diff_w': 697.38, 'nearest_tol_w': 456.24}
+2026-12-28 13:16:29,307 WARNING [OFF unmatched] session=PM_1127_B idx=6 t=2026-11-27T14:40:39.056015+08:00 dp=-33.11 la
+bel=烘干机 policy=safe active=[吹风机:1857.9W@1795761612] meta={'nearest_class': '吹风机', 'nearest_power_w': 1857.95, 'nearest_
+diff_w': 1824.84, 'nearest_tol_w': 928.97}
+2026-12-28 13:16:29,312 WARNING [OFF unmatched] session=PM_1127_B idx=10 t=2026-11-27T14:42:56.554922+08:00 dp=-362.68 
+label=洗衣机 policy=safe active=[烘干机:314.1W@1795761723, 电饭煲:686.9W@1795761659] meta={'nearest_class': '烘干机', 'nearest_powe
+r_w': 314.09, 'nearest_diff_w': 48.58, 'nearest_tol_w': 181.34}
+2026-12-28 13:16:29,313 WARNING [OFF unmatched] session=PM_1127_B idx=13 t=2026-11-27T14:49:18.253828+08:00 dp=-8.35 la
+bel=跑步机 policy=safe active=[烘干机:314.1W@1795761723, 电饭煲:686.9W@1795761659] meta={'nearest_class': '烘干机', 'nearest_power_
+w': 314.09, 'nearest_diff_w': 305.74, 'nearest_tol_w': 157.05}
+2026-12-28 13:16:29,315 WARNING [OFF unmatched] session=PM_1127_B idx=16 t=2026-11-27T14:51:01.352734+08:00 dp=-12.54 l
+abel=台式机 policy=safe active=[烘干机:314.1W@1795761723, 电取暖器:1865.2W@1795762236, 电饭煲:686.9W@1795761659, 跑步机:18.4W@179576217
+3] meta={'nearest_class': '跑步机', 'nearest_power_w': 18.41, 'nearest_diff_w': 5.86, 'nearest_tol_w': 20.0}
+2026-12-28 13:16:29,315 WARNING [OFF unmatched] session=PM_1127_B idx=18 t=2026-11-27T14:54:35.752734+08:00 dp=-1229.19
+ label=电压力锅 policy=safe active=[烘干机:314.1W@1795761723, 烤箱:684.4W@1795762467, 电取暖器:1865.2W@1795762236, 电饭煲:686.9W@179576
+1659, 跑步机:18.4W@1795762173] meta={'nearest_class': '电饭煲', 'nearest_power_w': 686.94, 'nearest_diff_w': 542.26, 'nearest
+_tol_w': 614.6}
+2026-12-28 13:16:29,316 WARNING [OFF unmatched] session=PM_1127_B idx=22 t=2026-11-27T15:00:04.651640+08:00 dp=-81.36 l
+abel=LED照明 policy=safe active=[水泵:527.6W@1795762623, 洗碗机:11.6W@1795762704, 烘干机:314.1W@1795761723, 烤箱:684.4W@1795762467,
+ 电取暖器:1865.2W@1795762236, 跑步机:18.4W@1795762173] meta={'nearest_class': '跑步机', 'nearest_power_w': 18.41, 'nearest_diff_w
+': 62.95, 'nearest_tol_w': 40.68}
+========================================================================================
+[s50_event_energy] events=111 sessions=5 monitored=2.93 h
+  status: {'attributed': 89, 'unknown': 0, 'unmatched_off': 22, 'ignored_unknown': 0}
+  covered buckets: 2 day / 1 week / 1 month / 1 year
+  total_kwh=5.0384 known=5.0384 unknown=0.0000 (0.0%)
+  bus_total_kwh=5.1007 attributed_share=98.8%
+  class summary (avg calendar kWh/day | norm kWh/day | total kWh):
+    吹风机          total=   1.0691  day=  0.5345  week=  1.069  month=  1.069  year=    1.07  norm_day=  8.7667  events(on/off)=3/2
+    电磁炉          total=   0.9444  day=  0.4722  week=  0.944  month=  0.944  year=    0.94  norm_day=  7.7444  events(on/off)=4/2
+    空气炸锅         total=   0.6456  day=  0.3228  week=  0.646  month=  0.646  year=    0.65  norm_day=  5.2939  events(on/off)=3/2
+    电压力锅         total=   0.6115  day=  0.3057  week=  0.611  month=  0.611  year=    0.61  norm_day=  5.0141  events(on/off)=2/2
+    电饭煲          total=   0.4648  day=  0.2324  week=  0.465  month=  0.465  year=    0.46  norm_day=  3.8111  events(on/off)=2/3
+    电取暖器         total=   0.3233  day=  0.1617  week=  0.323  month=  0.323  year=    0.32  norm_day=  2.6511  events(on/off)=1/2
+    水泵           total=   0.2680  day=  0.1340  week=  0.268  month=  0.268  year=    0.27  norm_day=  2.1977  events(on/off)=2/3
+    烤箱           total=   0.1361  day=  0.0681  week=  0.136  month=  0.136  year=    0.14  norm_day=  1.1163  events(on/off)=3/3
+    抽油烟机         total=   0.1249  day=  0.0625  week=  0.125  month=  0.125  year=    0.12  norm_day=  1.0243  events(on/off)=2/3
+    吸尘器          total=   0.1070  day=  0.0535  week=  0.107  month=  0.107  year=    0.11  norm_day=  0.8774  events(on/off)=3/4
+    烘干机          total=   0.1000  day=  0.0500  week=  0.100  month=  0.100  year=    0.10  norm_day=  0.8200  events(on/off)=2/3
+    LED照明        total=   0.0750  day=  0.0375  week=  0.075  month=  0.075  year=    0.08  norm_day=  0.6151  events(on/off)=9/6
+  synthetic_validation: PASS {'A': 730.0, 'B': 182.25, 'C': 115.583333}
+  -> outputs\disagg_event_energy\summary.json
+  -> log: outputs\disagg_event_energy\event_energy.log

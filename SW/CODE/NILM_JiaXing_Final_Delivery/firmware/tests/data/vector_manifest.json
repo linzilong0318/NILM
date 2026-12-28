@@ -1,0 +1,149 @@
+{
+ "generated_by": "firmware/tests/generate_vectors.py",
+ "datasets": {
+  "steady_raw_clips": 58,
+  "steady_feature_test_all21": {
+   "csv": "test_all21.csv",
+   "n_test": 320,
+   "n_classes_test": 21,
+   "sha256": "5cedce54a23b07159f0a99096e9262dea7d01ba8f5c2de4f30032206fa8321fb"
+  },
+  "steady_feature_test_multiload": {
+   "csv": "test_multiload.csv",
+   "n_test": 188,
+   "n_classes_test": 8,
+   "sha256": "bb903bbf3e3c420d897aa49151f828e608f6a944f55d65a884d7d9300d80dabb"
+  },
+  "steady_feature_phase27_all21": {
+   "csv": "phase_test_all21.csv",
+   "n_test": 320,
+   "n_classes_test": 21,
+   "sha256": "52952eaf8762994842d901bc5877fc92fef98d9bf14f98d865aad6134c386b9f",
+   "n_features": 27
+  },
+  "steady_feature_phase27_multiload": {
+   "csv": "phase_test_multiload.csv",
+   "n_test": 188,
+   "n_classes_test": 8,
+   "sha256": "ae6bb60ab875ec97396088e44ca0b61177d97ba9ed5ce78674ca21be3a926721",
+   "n_features": 27
+  },
+  "event_sessions": {
+   "PM_1127_A": {
+    "n_1hz": 1824,
+    "n_5hz": 9120,
+    "counts": {
+     "ms": 103,
+     "cusum": 125,
+     "transient": 219,
+     "vote2": 48,
+     "vote3": 46
+    },
+    "reference_protocol": "p int16 0.5W/LSB quantized; uniform time t0+k*1.0 / t0+k*0.2"
+   },
+   "PM_1127_B": {
+    "n_1hz": 1790,
+    "n_5hz": 8952,
+    "counts": {
+     "ms": 144,
+     "cusum": 190,
+     "transient": 271,
+     "vote2": 83,
+     "vote3": 81
+    },
+    "reference_protocol": "p int16 0.5W/LSB quantized; uniform time t0+k*1.0 / t0+k*0.2"
+   }
+  },
+  "edge_cases": 7
+ },
+ "feature_count": 104,
+ "compact_feature_count": 21,
+ "compact_feature_names": [
+  "logQ",
+  "pf",
+  "abs_pf",
+  "q_over_s",
+  "form_i",
+  "h3_ratio",
+  "h5_ratio",
+  "h7_ratio",
+  "h9_ratio",
+  "h11_ratio",
+  "h13_ratio",
+  "h15_ratio",
+  "thd_i",
+  "zero_frac",
+  "halfwave",
+  "conduction_angle",
+  "vi_major",
+  "vi_q1",
+  "vi_q2",
+  "vi_q3",
+  "vi_q4"
+ ],
+ "phase_feature_count": 27,
+ "phase_feature_names": [
+  "logQ",
+  "pf",
+  "abs_pf",
+  "q_over_s",
+  "form_i",
+  "h3_ratio",
+  "h5_ratio",
+  "h7_ratio",
+  "h9_ratio",
+  "h11_ratio",
+  "h13_ratio",
+  "h15_ratio",
+  "thd_i",
+  "zero_frac",
+  "halfwave",
+  "conduction_angle",
+  "vi_major",
+  "vi_q1",
+  "vi_q2",
+  "vi_q3",
+  "vi_q4",
+  "h2_cos",
+  "h3_cos",
+  "h3_sin",
+  "h5_sin",
+  "vi_minor",
+  "vi_aspect"
+ ],
+ "v_scale": 0.031250953703421125,
+ "i_scale": 0.0019531846064638203,
+ "p_scale": 0.5,
+ "event_opt_params": {
+  "mean_shift": {
+   "win_s": [
+    3,
+    5,
+    8
+   ],
+   "lag_s": 2,
+   "k_sigma": 4.0,
+   "abs_floor": 8.0,
+   "min_gap_s": 4.0
+  },
+  "transient": {
+   "hp_win_s": 0.8,
+   "env_win_s": 0.2,
+   "k_sigma": 3.0,
+   "min_energy": 1.0,
+   "min_abs_w": 2.0,
+   "min_gap_s": 3.0
+  },
+  "cusum": {
+   "slack_w": 2.0,
+   "h": 2.0,
+   "min_dp_w": 8.0,
+   "min_gap_s": 2.0,
+   "local_backtrack": true,
+   "lookback_s": 15,
+   "wloc": 2,
+   "ref_win_post": 3,
+   "hold_s": 4
+  }
+ }
+}

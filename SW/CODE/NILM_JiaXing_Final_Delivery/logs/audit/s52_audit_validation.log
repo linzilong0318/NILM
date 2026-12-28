@@ -1,0 +1,19 @@
+﻿[1/4] 结构化数据集按负载属性分组评估...
+[2/4] 58 个原始片段干扰鲁棒性与时延测试...
+[3/4] 窗长敏感性与长时连续样本稳定性测试...
+[4/4] 独立批次 2026-11-13 真实数据跨批次验证（读取大文件，稍候）...
+[done] -> F:\Project\NILM\Code\NILM_JiaXing_Final_Delivery\logs\audit\functional_audit.json
+all21 test: {'n': 320, 'top1_accuracy': 0.9969, 'accept_rate': 1.0, 'accepted_n': 320, 'accepted_accuracy': 0.9969} groups: {'resistive_electric_heating': 0.988, 'inductive_motor': 1.0, 'capacitive_nonlinear': 1.0}
+multiload test: {'n': 188, 'top1_accuracy': 1.0, 'accept_rate': 0.9521, 'accepted_n': 179, 'accepted_accuracy': 1.0} all21: {'n': 188, 'top1_accuracy': 1.0, 'accept_rate': 0.9947, 'accepted_n': 187, 'accepted_accuracy': 1.0}
+clip clean              all21_acc=1.0 multi_in_acc=0.8684 accept=0.6842 out_rej=1.0
+clip i_noise_0p5        all21_acc=0.8103 multi_in_acc=0.8947 accept=0.6842 out_rej=1.0
+clip i_noise_1          all21_acc=0.7586 multi_in_acc=0.8947 accept=0.6842 out_rej=1.0
+clip i_noise_2          all21_acc=0.7414 multi_in_acc=0.8947 accept=0.6579 out_rej=1.0
+clip i_noise_5          all21_acc=0.6897 multi_in_acc=0.8421 accept=0.5526 out_rej=1.0
+clip v_fluct_pm10       all21_acc=0.9138 multi_in_acc=0.8684 accept=0.6842 out_rej=1.0
+clip v_harm3_phys       all21_acc=0.8103 multi_in_acc=0.7895 accept=0.6053 out_rej=0.8
+clip v_harm5_phys       all21_acc=0.8103 multi_in_acc=0.7895 accept=0.5789 out_rej=0.85
+clip v_harm3_vonly      all21_acc=0.6897 multi_in_acc=0.8684 accept=0.6842 out_rej=1.0
+clip v_harm3_fluct_pm10 all21_acc=0.8103 multi_in_acc=0.7895 accept=0.6053 out_rej=0.8
+window-length all21: {'0.25s': 0.9483, '0.5s': 0.9655, '1.0s': 1.0}
+new batch: 59 all21 {'n': 59, 'top1_accuracy': 0.9322, 'accept_rate': 0.9661, 'accepted_n': 57, 'accepted_accuracy': 0.9649} active {'n': 56, 'top1_accuracy': 0.9643, 'accept_rate': 0.9821, 'accepted_n': 55, 'accepted_accuracy': 0.9818} multi_in {'n': 31, 'top1_accuracy': 0.6452, 'accept_rate': 0.0968, 'accepted_n': 3, 'accepted_accuracy': 1.0} out_scope {'n': 28, 'reject_rate': 1.0, 'accepted_n': 0}

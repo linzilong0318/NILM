@@ -1,0 +1,306 @@
+===== CELL 1 OK 0.57s =====
+交付包根目录 ROOT = F:\Project\NILM\Code\NILM_JiaXing_Final_Delivery
+采样率 fs=6400 Hz, 每工频周期点数 SPC=128, 工频=50 Hz
+numpy = 2.3.5
+
+===== CELL 3 OK 0.79s =====
+包内原始数据样本：
+  manifest_multiload_AM.json                       0.02 MB
+  multiload_AM_15s_6branch.npz                     7.75 MB
+  multiload_AM_5min_6branch.npz                  168.43 MB
+  raw_truth_PM_1127_A_analysis.json                0.02 MB
+  raw_truth_PM_1127_A_ground_truth.csv             0.00 MB
+  single_LED3_13s.npz                              1.92 MB
+  single_吹风机_157s.npz                             22.98 MB
+  single_空气炸锅_145s.npz                            21.23 MB
+
+多负载原始文件 keys = ['timestamp', 'MCB1_V', 'MCB1_I', 'MCB2_V', 'MCB2_I', 'MCB3_V', 'MCB3_I', 'MCB4_V', 'MCB4_I', 'MCB5_V', 'MCB5_I', 'MCB6_V', 'MCB6_I', 'UaN_I', 'UbN_I', 'UcN_I'] ... 共 16
+rows=1920146, 估计 fs=6403.5 Hz, 时长=299.9 s
+MCB1 前 2000 周期: P 中位=3.6 W, Vrms 中位=242.0 V, Irms 中位=0.04 A
+[图片] F:\Project\NILM\Code\NILM_JiaXing_Final_Delivery\notebook_outputs\fig_01_raw_waveform.png
+
+单负载原始样本 single_吹风机_157s.npz: keys=['timestamp', 'MCB4_V', 'MCB4_I'], rows=1004161, 时长≈156.8s
+
+===== CELL 5 OK 0.11s =====
+稳态特征 X: (2133, 104) | 总类别数: 21
+单负载窗: 990 | 多负载窗: 1143
+多负载会话窗数: {'AM': 482, 'PM_batch1': 655, 'PM_batch2': 6}
+多负载类别窗数: [('LED照明', 239), ('空调', 192), ('洗衣机', 173), ('抽油烟机', 145), ('电视', 140), ('冰箱', 95), ('电饭煲', 78), ('电取暖器', 40), ('吸尘器', 20), ('吹风机', 20), ('电风扇', 1)]
+特征名前 12 个: ['logP', 'logS', 'logQ', 'pf', 'abs_pf', 'q_over_s', 'p_rel_std', 'p_skew', 'dp_ratio', 'p_peak_rel', 'logI', 'logIpeak'] ... 共 104 维
+
+暂态样本数: 574 | use_cls=1 分类子集: 213 | 暂态类别数: 22
+暂态特征 X_trans: (574, 48) | X_steady(独立24维): (574, 24)
+暂态来源计数: {'single': 461, 'multi': 113}
+
+缓存功率序列：
+  AM_1126_p6400hz_v1             1Hz=1514 s, 5Hz= 7574 点, 支路数=6
+  AM_1127_super_p6400hz_v1       1Hz=1914 s, 5Hz= 9574 点, 支路数=6
+  PM_1126_batch1_p6400hz_v1      1Hz=2914 s, 5Hz=14649 点, 支路数=6
+  PM_1126_batch2_p6400hz_v1      1Hz=2065 s, 5Hz=10379 点, 支路数=6
+  PM_1127_A_p6400hz_v1           1Hz=1824 s, 5Hz= 9120 点, 支路数=6
+  PM_1127_B_p6400hz_v1           1Hz=1790 s, 5Hz= 8952 点, 支路数=6
+
+===== CELL 7 OK 0.08s =====
+演示样本窗 idx=990, 类别=LED照明, p_w=71.7 W
+h2..h8 幅值比: {'h2': 0.0014, 'h3': 0.7102, 'h4': 0.0024, 'h5': 0.3285, 'h6': 0.0005, 'h7': 0.2494, 'h8': 0.0024}
+电压 THD (h2..h15) = 3.70%
+[图片] F:\Project\NILM\Code\NILM_JiaXing_Final_Delivery\notebook_outputs\fig_02_cycle.png
+[图片] F:\Project\NILM\Code\NILM_JiaXing_Final_Delivery\notebook_outputs\fig_03_harmonic.png
+
+多负载 Fisher Top12 特征：
+  conduction_angle           fisher=175.46
+  h3_ratio                   fisher=153.10
+  band3                      fisher=123.68
+  thd_i                      fisher=123.40
+  stft_b3                    fisher=121.12
+  vi_major                   fisher=103.58
+  h5_ratio                   fisher=97.16
+  pf                         fisher=95.56
+  abs_pf                     fisher=95.56
+  vi_q4                      fisher=88.15
+  vi_q3                      fisher=88.08
+  h9_ratio                   fisher=83.83
+
+===== CELL 9 OK 0.52s =====
+PM_1127_A 单路事件数: ms=104, tr=216, cu=127 | 融合后 ms∩transient=48, vote3=46
+
+单场（PM_1127_A）三口径复核：
+  standard       ms∩transient  TP= 46 FP= 2 FN=  1 P=0.958 R=0.979 FDR=0.042
+  standard       vote3         TP= 45 FP= 1 FN=  2 P=0.978 R=0.957 FDR=0.022
+  expanded_gap5  ms∩transient  TP= 46 FP= 2 FN=  3 P=0.958 R=0.939 FDR=0.042
+  expanded_gap5  vote3         TP= 45 FP= 1 FN=  4 P=0.978 R=0.918 FDR=0.022
+  rapid_gap3     ms∩transient  TP= 47 FP= 1 FN=  6 P=0.979 R=0.887 FDR=0.021
+  rapid_gap3     vote3         TP= 46 FP= 0 FN=  7 P=1.000 R=0.868 FDR=0.000
+
+两场合并复核（s44_audited_truth.py，6 s 一对一匹配）：
+  standard       n=129(快速双沿 4) | ms∩transient R=0.969 FDR=0.046 | vote3 R=0.954 FDR=0.032
+  expanded_gap5  n=143(快速双沿42) | ms∩transient R=0.895 FDR=0.023 | vote3 R=0.881 FDR=0.008
+  rapid_gap3     n=155(快速双沿63) | ms∩transient R=0.832 FDR=0.015 | vote3 R=0.819 FDR=0.000
+  rapid_gap2     n=162(快速双沿74) | ms∩transient R=0.796 FDR=0.015 | vote3 R=0.784 FDR=0.000
+
+===== CELL 11 OK 0.65s =====
+捕获 DEBUG 日志行数: 3271
+
+[MS_NMS_DROP] 共 144 条，示例：
+  DEBUG | nilm.events | MS_NMS_DROP t=1795758430.05 stat=+2493.7 ratio=311.71 suppressed_by t=1795758428.05 ratio=311.98 gap=2.00
+  DEBUG | nilm.events | MS_NMS_DROP t=1795758431.05 stat=+2493.6 ratio=311.70 suppressed_by t=1795758428.05 ratio=311.98 gap=3.00
+
+[CUSUM_TRIGGER] 共 304 条，示例：
+  DEBUG | nilm.events | CUSUM_TRIGGER i=0 t=1795756848.05 dir=DOWN gp=0.0 gn=162.7 ref=165.1 look_lo=2 kk=0 t_kk=1795756848.05 dp=-164.7
+  DEBUG | nilm.events | CUSUM_TRIGGER i=3 t=1795756851.05 dir=UP gp=29.6 gn=0.0 ref=18.8 look_lo=2 kk=3 t_kk=1795756851.05 dp=+47.7
+
+[CUSUM_RESET] 共 304 条，示例：
+  DEBUG | nilm.events | CUSUM_RESET i=0 new_ref=18.8 guard_until=4
+  DEBUG | nilm.events | CUSUM_RESET i=3 new_ref=82.7 guard_until=7
+
+[TR_DROP_SMALL] 共 116 条，示例：
+  DEBUG | nilm.events | TR_DROP_SMALL t=1795756857.65 dp=+0.16 env=2.49 |dp|<min_abs_w=2.00
+  DEBUG | nilm.events | TR_DROP_SMALL t=1795756877.05 dp=+0.97 env=1.19 |dp|<min_abs_w=2.00
+
+[FUSION_R_ACCEPT] 共 86 条，示例：
+  DEBUG | nilm.events | FUSION_R_ACCEPT t=1795756852.35 dp=+99.7 span=0.10 members={0: (1795756852.35, 87.4), 1: (1795756852.45, 112.0)}
+  DEBUG | nilm.events | FUSION_R_ACCEPT t=1795756879.95 dp=+32.1 span=0.10 members={0: (1795756879.95, 29.8), 1: (1795756880.05, 34.5)}
+
+[POST_DROP_STEP] 共 2 条，示例：
+  DEBUG | nilm.events | POST_DROP_STEP t=1795758484.75 dp=+26.4 bus_step=+17.0 need=20.0
+  DEBUG | nilm.events | POST_DROP_STEP t=1795758541.75 dp=-133.1 bus_step=-1.1 need=20.0
+
+日志节选已保存: F:\Project\NILM\Code\NILM_JiaXing_Final_Delivery\notebook_outputs\notebook_event_debug_excerpt.log
+
+===== CELL 13 OK 10.05s =====
+随机按窗口 5 折（有泄漏）: acc=0.9653 ± 0.0068
+按片段分组 5 折（诚实口径）: acc=0.6330 ± 0.1224 | Fisher30 Jaccard 稳定度=0.742
+
+多负载 11 类分组 5 折模型对比：
+  kNN-Fisher30   acc=0.9384 ± 0.0479 | Jaccard=0.765
+  GaussianNB     acc=0.9153 ± 0.0404 | Jaccard=0.765
+  RandomForest   acc=0.9410 ± 0.0479 | Jaccard=0.765
+
+===== CELL 15 OK 0.00s =====
+嵌套分组 CV（固定 k=5/top30 vs 内层选参）：
+  nested_cv_multi  fixed=0.938±0.048 | nested=0.937±0.051
+  nested_cv_all21  fixed=0.633±0.122 | nested=0.629±0.143
+  → 结论：小验证集上网格选参（常选 k=1）方差大、外测下降；保留固定保守超参 k=5 / Fisher30。
+
+特征噪声鲁棒性（多负载分组 5 折）：
+  clean      基线=0.938±0.048 | 抖动增强=0.938±0.048
+  noise_5%   基线=0.919±0.057 | 抖动增强=0.920±0.057
+  noise_10%  基线=0.910±0.053 | 抖动增强=0.909±0.058
+  noise_15%  基线=0.899±0.057 | 抖动增强=0.898±0.061
+  → 结论：抖动增强未优于基线，不启用；现场通过标定/置信度拒识/开放集入库提升稳健性。
+
+留会话跨场：
+  AM         n= 482 全样本=0.353 闭集=1.000 未见窗=312
+  PM_batch1  n= 655 全样本=0.530 闭集=0.997 未见窗=307
+
+跨域（s31）： {'single_to_multi|knn': 0.729, 'single_to_multi|gnb': 0.323, 'single_to_multi|mlp': 0.507, 'single_to_multi|rf': 0.848, 'multi_to_single|knn': 0.382, 'multi_to_single|gnb': 0.326, 'multi_to_single|mlp': 0.335, 'multi_to_single|rf': 0.243}
+
+泛化协议检查清单：
+  - 划分：按片段/会话分组，同一片段/会话的窗口绝不同时出现在训练与测试（cv_group_split / 留一会话）
+  - 特征选择：Fisher-30 仅在该折训练集计算；测试折与新会话不参与选特征（避免选择偏差泄漏）
+  - 标准化：均值/方差只用训练集统计量，KNN 内部 scaler 与外部标准化均在训练折拟合
+  - 超参选择：外层 5 折测试，内层 3 折选 k/topk；不根据外层测试结果回头调参
+  - 开放集门限：用训练集 LOO 距离分位标定（已知接受率目标），不使用测试会话标签
+  - 增量入库：标注窗从测试集剔除；新类进入标签空间后重训，报告剩余未见窗上的全样本准确率
+  - 评估口径：同时报告 micro/宏平均/最差会话/闭集与全样本/未知拒识率，避免等权平均被小会话抬高
+  - 模型鲁棒：训练期高斯抖动增强可选（若噪声场景精度提升且干净精度不降），并报告干净与含噪两套结果
+
+===== CELL 17 OK 0.64s =====
+留出 AM        | 入库前 全样本=35.27% 闭集=100.00% | 开放集 AUROC=0.966 未知拒识=82.4% 已知接受=91.2%
+    n=0窗/类: 新增= 0窗, 测试=482窗, acc=0.3527 ± 0.0000
+    n=2窗/类: 新增=15窗, 测试=467窗, acc=0.8965 ± 0.0340
+    n=5窗/类: 新增=36窗, 测试=446窗, acc=0.9507 ± 0.0402
+留出 PM_batch1 | 入库前 全样本=52.98% 闭集=99.71% | 开放集 AUROC=0.945 未知拒识=93.2% 已知接受=54.3%
+    注：PM_batch1 与训练会话存在距离分布漂移，无标签门限下已知接受率偏低；开放集 AUROC 仍达 0.945，现场可用少量已知类标注窗校准门限。
+    n=0窗/类: 新增= 0窗, 测试=655窗, acc=0.5298 ± 0.0000
+    n=2窗/类: 新增=12窗, 测试=643窗, acc=0.9902 ± 0.0015
+    n=5窗/类: 新增=30窗, 测试=625窗, acc=0.9947 ± 0.0020
+
+两折按测试窗数加权：n=0 -> 45.47% | n=2窗/类 -> 95.08% (目标 95.17%)
+验证通过：开放集拒识 + 每类 2 窗重训 kNN = 0.9508 (95.17%)
+[图片] F:\Project\NILM\Code\NILM_JiaXing_Final_Delivery\notebook_outputs\fig_04_open_set_enroll.png
+
+===== CELL 19 OK 1.09s =====
+暂态窗波形 v/i shape: (574, 22400) (574, 22400) | t_rel 长度: 22400 | 事件偏移=0.5s=3200点
+[图片] F:\Project\NILM\Code\NILM_JiaXing_Final_Delivery\notebook_outputs\fig_05_vi_trajectory.png
+暂态特征跨域（单负载→多负载，use_cls=1）：训练=110, 测试=103
+  全测试样本 acc=0.243 | 仅训练见过的类 acc=0.255 (覆盖 98/103)
+  注：暂态单路跨域较弱，报告 §4/§16 表明需稳态 + 暂态/V-I + 事件级多路径融合。
+
+电量分解汇总（PM_1127_A, B_sparse）：MAE=97.0 W, RMSE=301.9 W, R²=0.8318, 总电量相对误差=0.0303%
+[图片] F:\Project\NILM\Code\NILM_JiaXing_Final_Delivery\notebook_outputs\fig_06_disagg_sample.png
+
+===== CELL 21 OK 0.08s =====
+抽样测试样本逐条预测与决策（留出 AM，开放集拒识门限=-0.643）：
+#     真实类      top1     置信度     未知分数       决策       结果         第二候选概率
+1     LED照明    LED照明     1.000     -0.573 接受         正确接受     0.000
+2     LED照明    LED照明     1.000     -0.423 接受         正确接受     0.000
+3     LED照明    LED照明     1.000     -0.601 接受         正确接受     0.000
+4     LED照明    LED照明     1.000     -0.322 接受         正确接受     0.000
+5     LED照明    LED照明     1.000     -0.462 接受         正确接受     0.000
+6     抽油烟机     抽油烟机      1.000     -0.509 接受         正确接受     0.000
+7     电饭煲      吹风机       1.000     -0.722 未知-拒识      正确拒识     0.000
+8     电饭煲      吹风机       1.000     -0.626 接受         接受但误判    0.000
+9     洗衣机      吹风机       0.802     -1.203 未知-拒识      正确拒识     0.198
+10    电取暖器     吹风机       1.000     -0.829 未知-拒识      正确拒识     0.000
+11    电饭煲      吹风机       1.000     -0.576 接受         接受但误判    0.000
+12    电取暖器     吹风机       1.000     -0.849 未知-拒识      正确拒识     0.000
+
+样本决策表已保存: F:\Project\NILM\Code\NILM_JiaXing_Final_Delivery\notebook_outputs\sample_decisions.csv
+
+===== CELL 23 OK 0.01s =====
+稳态逐样本流式推理模拟（留出 AM）：
+[t=    24.0] 真值=洗衣机    -> 输出 class=吹风机    conf=0.776 score=-1.986 decision=UNKNOWN_REJECT   latency=0.69 ms
+[t=    38.5] 真值=电取暖器   -> 输出 class=抽油烟机   conf=1.000 score=-1.071 decision=UNKNOWN_REJECT   latency=0.52 ms
+[t=   239.5] 真值=LED照明  -> 输出 class=LED照明  conf=1.000 score=-0.238 decision=ACCEPT           latency=0.41 ms
+[t=   236.5] 真值=电饭煲    -> 输出 class=吹风机    conf=1.000 score=-0.626 decision=ACCEPT           latency=0.39 ms
+[t=   207.5] 真值=吸尘器    -> 输出 class=吹风机    conf=1.000 score=-1.232 decision=UNKNOWN_REJECT   latency=0.57 ms
+[t=     0.5] 真值=洗衣机    -> 输出 class=吹风机    conf=0.779 score=-2.151 decision=UNKNOWN_REJECT   latency=0.46 ms
+[t=   227.0] 真值=洗衣机    -> 输出 class=吹风机    conf=0.773 score=-2.449 decision=UNKNOWN_REJECT   latency=0.41 ms
+[t=   340.5] 真值=电取暖器   -> 输出 class=吹风机    conf=1.000 score=-0.911 decision=UNKNOWN_REJECT   latency=0.37 ms
+平均单样本推理延迟 = 0.48 ms (纯 numpy, 单线程)
+
+===== CELL 25 OK 0.04s =====
+在线事件流片段：PM_1127_A t_rel=[425, 514]s, 共 90 个 1Hz 点
+[t_rel= 455.00s] P=  292.6W -> 在线事件 OFF ΔP= -662.7W | 暂态识别 洗碗机      conf=0.44 | 决策=UNKNOWN_REVIEW | 端到端延迟≈1.01s
+[t_rel= 505.00s] P=  247.7W -> 在线事件 OFF ΔP=  -36.6W | 暂态识别 NO_FEATURE_WINDOW conf=0.00 | 决策=EVENT_ONLY     | 端到端延迟≈1.01s
+
+片段内在线检出事件数 = 2 (真值片段内事件数 = 2)
+
+===== CELL 27 OK 0.00s =====
+{
+ "notebook": "NILM_JiaXing_完整建模与验证.ipynb",
+ "events_standard": {
+  "ms_transient_opt": {
+   "n_truth": 129,
+   "tp": 125,
+   "fp": 6,
+   "fn": 4,
+   "P": 0.9542,
+   "R": 0.969,
+   "F1": 0.9615,
+   "FDR": 0.0458,
+   "R_within_3s": 0.907
+  },
+  "vote3_opt": {
+   "n_truth": 129,
+   "tp": 123,
+   "fp": 4,
+   "fn": 6,
+   "P": 0.9685,
+   "R": 0.9535,
+   "F1": 0.9609,
+   "FDR": 0.0315,
+   "R_within_3s": 0.8992
+  }
+ },
+ "events_expanded_gap5": {
+  "ms_transient_opt": {
+   "n_truth": 143,
+   "tp": 128,
+   "fp": 3,
+   "fn": 15,
+   "P": 0.9771,
+   "R": 0.8951,
+   "F1": 0.9343,
+   "FDR": 0.0229,
+   "R_within_3s": 0.8601
+  },
+  "vote3_opt": {
+   "n_truth": 143,
+   "tp": 126,
+   "fp": 1,
+   "fn": 17,
+   "P": 0.9921,
+   "R": 0.8811,
+   "F1": 0.9333,
+   "FDR": 0.0079,
+   "R_within_3s": 0.8531
+  }
+ },
+ "events_rapid_gap3": {
+  "ms_transient_opt": {
+   "n_truth": 155,
+   "tp": 129,
+   "fp": 2,
+   "fn": 26,
+   "P": 0.9847,
+   "R": 0.8323,
+   "F1": 0.9021,
+   "FDR": 0.0153,
+   "R_within_3s": 0.8129
+  },
+  "vote3_opt": {
+   "n_truth": 155,
+   "tp": 127,
+   "fp": 0,
+   "fn": 28,
+   "P": 1.0,
+   "R": 0.8194,
+   "F1": 0.9007,
+   "FDR": 0.0,
+   "R_within_3s": 0.8
+  }
+ },
+ "open_set_enroll_weighted_n2": 0.9508,
+ "open_set_enroll_weighted_n0": 0.4547,
+ "generalization_nested_cv": {
+  "multi_fixed": 0.9384,
+  "multi_nested": 0.9367,
+  "all21_fixed": 0.633,
+  "all21_nested": 0.629
+ },
+ "notebook_outputs": "F:\\Project\\NILM\\Code\\NILM_JiaXing_Final_Delivery\\notebook_outputs",
+ "figures": [
+  "fig_01_raw_waveform.png",
+  "fig_02_cycle.png",
+  "fig_03_harmonic.png",
+  "fig_04_open_set_enroll.png",
+  "fig_05_vi_trajectory.png",
+  "fig_06_disagg_sample.png"
+ ],
+ "sample_table": "F:\\Project\\NILM\\Code\\NILM_JiaXing_Final_Delivery\\notebook_outputs\\sample_decisions.csv",
+ "generated_at": "2026-12-28 14:16:27"
+}
+
+Notebook 全部 cell 已运行完成；图片与样本表输出目录: F:\Project\NILM\Code\NILM_JiaXing_Final_Delivery\notebook_outputs

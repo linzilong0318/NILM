@@ -1,0 +1,664 @@
+{
+ "generated_by": "scripts/s44_audited_truth.py",
+ "sessions": [
+  "PM_1127_A",
+  "PM_1127_B"
+ ],
+ "truth_sets": {
+  "standard": {
+   "gap_s": 10,
+   "n_total": 129,
+   "n_rapid_dual": 4,
+   "n_pulse_edge": 1,
+   "note": "gap=10 s 支路阶跃真值；gap≤5 起纳入快速循环双沿",
+   "rules": {
+    "ms_transient_opt": {
+     "n_truth": 129,
+     "tp": 125,
+     "fp": 6,
+     "fn": 4,
+     "P": 0.9542,
+     "R": 0.969,
+     "F1": 0.9615,
+     "FDR": 0.0458,
+     "R_within_3s": 0.907
+    },
+    "vote3_opt": {
+     "n_truth": 129,
+     "tp": 123,
+     "fp": 4,
+     "fn": 6,
+     "P": 0.9685,
+     "R": 0.9535,
+     "F1": 0.9609,
+     "FDR": 0.0315,
+     "R_within_3s": 0.8992
+    },
+    "ms_transient_rapidmode": {
+     "n_truth": 129,
+     "tp": 123,
+     "fp": 13,
+     "fn": 6,
+     "P": 0.9044,
+     "R": 0.9535,
+     "F1": 0.9283,
+     "FDR": 0.0956,
+     "R_within_3s": 0.9302
+    },
+    "vote3_rapidmode": {
+     "n_truth": 129,
+     "tp": 121,
+     "fp": 11,
+     "fn": 8,
+     "P": 0.9167,
+     "R": 0.938,
+     "F1": 0.9272,
+     "FDR": 0.0833,
+     "R_within_3s": 0.9147
+    }
+   },
+   "rule_by_kind": {
+    "ms_transient_opt": {
+     "rapid_dual": {
+      "n": 4,
+      "tp": 4,
+      "R": 1.0
+     },
+     "normal": {
+      "n": 125,
+      "tp": 121,
+      "R": 0.968
+     }
+    },
+    "vote3_opt": {
+     "rapid_dual": {
+      "n": 4,
+      "tp": 4,
+      "R": 1.0
+     },
+     "normal": {
+      "n": 125,
+      "tp": 119,
+      "R": 0.952
+     }
+    }
+   }
+  },
+  "expanded_gap5": {
+   "gap_s": 5,
+   "n_total": 143,
+   "n_rapid_dual": 42,
+   "n_pulse_edge": 10,
+   "note": "gap=5 s 支路阶跃真值；gap≤5 起纳入快速循环双沿",
+   "rules": {
+    "ms_transient_opt": {
+     "n_truth": 143,
+     "tp": 128,
+     "fp": 3,
+     "fn": 15,
+     "P": 0.9771,
+     "R": 0.8951,
+     "F1": 0.9343,
+     "FDR": 0.0229,
+     "R_within_3s": 0.8601
+    },
+    "vote3_opt": {
+     "n_truth": 143,
+     "tp": 126,
+     "fp": 1,
+     "fn": 17,
+     "P": 0.9921,
+     "R": 0.8811,
+     "F1": 0.9333,
+     "FDR": 0.0079,
+     "R_within_3s": 0.8531
+    },
+    "ms_transient_rapidmode": {
+     "n_truth": 143,
+     "tp": 131,
+     "fp": 5,
+     "fn": 12,
+     "P": 0.9632,
+     "R": 0.9161,
+     "F1": 0.9391,
+     "FDR": 0.0368,
+     "R_within_3s": 0.8951
+    },
+    "vote3_rapidmode": {
+     "n_truth": 143,
+     "tp": 129,
+     "fp": 3,
+     "fn": 14,
+     "P": 0.9773,
+     "R": 0.9021,
+     "F1": 0.9382,
+     "FDR": 0.0227,
+     "R_within_3s": 0.8811
+    }
+   },
+   "rule_by_kind": {
+    "ms_transient_opt": {
+     "rapid_dual": {
+      "n": 42,
+      "tp": 32,
+      "R": 0.7619
+     },
+     "normal": {
+      "n": 101,
+      "tp": 97,
+      "R": 0.9604
+     }
+    },
+    "vote3_opt": {
+     "rapid_dual": {
+      "n": 42,
+      "tp": 32,
+      "R": 0.7619
+     },
+     "normal": {
+      "n": 101,
+      "tp": 95,
+      "R": 0.9406
+     }
+    }
+   }
+  },
+  "rapid_gap3": {
+   "gap_s": 3,
+   "n_total": 155,
+   "n_rapid_dual": 63,
+   "n_pulse_edge": 14,
+   "note": "gap=3 s 支路阶跃真值；gap≤5 起纳入快速循环双沿",
+   "rules": {
+    "ms_transient_opt": {
+     "n_truth": 155,
+     "tp": 129,
+     "fp": 2,
+     "fn": 26,
+     "P": 0.9847,
+     "R": 0.8323,
+     "F1": 0.9021,
+     "FDR": 0.0153,
+     "R_within_3s": 0.8129
+    },
+    "vote3_opt": {
+     "n_truth": 155,
+     "tp": 127,
+     "fp": 0,
+     "fn": 28,
+     "P": 1.0,
+     "R": 0.8194,
+     "F1": 0.9007,
+     "FDR": 0.0,
+     "R_within_3s": 0.8
+    },
+    "ms_transient_rapidmode": {
+     "n_truth": 155,
+     "tp": 133,
+     "fp": 3,
+     "fn": 22,
+     "P": 0.9779,
+     "R": 0.8581,
+     "F1": 0.9141,
+     "FDR": 0.0221,
+     "R_within_3s": 0.8452
+    },
+    "vote3_rapidmode": {
+     "n_truth": 155,
+     "tp": 131,
+     "fp": 1,
+     "fn": 24,
+     "P": 0.9924,
+     "R": 0.8452,
+     "F1": 0.9129,
+     "FDR": 0.0076,
+     "R_within_3s": 0.8323
+    }
+   },
+   "rule_by_kind": {
+    "ms_transient_opt": {
+     "rapid_dual": {
+      "n": 63,
+      "tp": 43,
+      "R": 0.6825
+     },
+     "normal": {
+      "n": 92,
+      "tp": 88,
+      "R": 0.9565
+     }
+    },
+    "vote3_opt": {
+     "rapid_dual": {
+      "n": 63,
+      "tp": 43,
+      "R": 0.6825
+     },
+     "normal": {
+      "n": 92,
+      "tp": 86,
+      "R": 0.9348
+     }
+    }
+   }
+  },
+  "rapid_gap2": {
+   "gap_s": 2,
+   "n_total": 162,
+   "n_rapid_dual": 74,
+   "n_pulse_edge": 17,
+   "note": "gap=2 s 支路阶跃真值；gap≤5 起纳入快速循环双沿",
+   "rules": {
+    "ms_transient_opt": {
+     "n_truth": 162,
+     "tp": 129,
+     "fp": 2,
+     "fn": 33,
+     "P": 0.9847,
+     "R": 0.7963,
+     "F1": 0.8805,
+     "FDR": 0.0153,
+     "R_within_3s": 0.784
+    },
+    "vote3_opt": {
+     "n_truth": 162,
+     "tp": 127,
+     "fp": 0,
+     "fn": 35,
+     "P": 1.0,
+     "R": 0.784,
+     "F1": 0.8789,
+     "FDR": 0.0,
+     "R_within_3s": 0.7716
+    },
+    "ms_transient_rapidmode": {
+     "n_truth": 162,
+     "tp": 133,
+     "fp": 3,
+     "fn": 29,
+     "P": 0.9779,
+     "R": 0.821,
+     "F1": 0.8926,
+     "FDR": 0.0221,
+     "R_within_3s": 0.8086
+    },
+    "vote3_rapidmode": {
+     "n_truth": 162,
+     "tp": 131,
+     "fp": 1,
+     "fn": 31,
+     "P": 0.9924,
+     "R": 0.8086,
+     "F1": 0.8912,
+     "FDR": 0.0076,
+     "R_within_3s": 0.7963
+    }
+   },
+   "rule_by_kind": {
+    "ms_transient_opt": {
+     "rapid_dual": {
+      "n": 74,
+      "tp": 46,
+      "R": 0.6216
+     },
+     "normal": {
+      "n": 88,
+      "tp": 85,
+      "R": 0.9659
+     }
+    },
+    "vote3_opt": {
+     "rapid_dual": {
+      "n": 74,
+      "tp": 46,
+      "R": 0.6216
+     },
+     "normal": {
+      "n": 88,
+      "tp": 83,
+      "R": 0.9432
+     }
+    }
+   }
+  }
+ },
+ "per_session": {
+  "PM_1127_A": {
+   "standard": {
+    "ms_transient_opt": {
+     "n_truth": 47,
+     "n_det": 48,
+     "tp": 46,
+     "fp": 2,
+     "fn": 1,
+     "P": 0.9583,
+     "R": 0.9787,
+     "F1": 0.9684,
+     "FDR": 0.0417,
+     "R_within_3s": 0.9149
+    },
+    "vote3_opt": {
+     "n_truth": 47,
+     "n_det": 46,
+     "tp": 45,
+     "fp": 1,
+     "fn": 2,
+     "P": 0.9783,
+     "R": 0.9574,
+     "F1": 0.9677,
+     "FDR": 0.0217,
+     "R_within_3s": 0.8936
+    },
+    "ms_transient_rapidmode": {
+     "n_truth": 47,
+     "n_det": 47,
+     "tp": 45,
+     "fp": 2,
+     "fn": 2,
+     "P": 0.9574,
+     "R": 0.9574,
+     "F1": 0.9574,
+     "FDR": 0.0426,
+     "R_within_3s": 0.9149
+    },
+    "vote3_rapidmode": {
+     "n_truth": 47,
+     "n_det": 45,
+     "tp": 44,
+     "fp": 1,
+     "fn": 3,
+     "P": 0.9778,
+     "R": 0.9362,
+     "F1": 0.9565,
+     "FDR": 0.0222,
+     "R_within_3s": 0.8936
+    }
+   },
+   "expanded_gap5": {
+    "ms_transient_opt": {
+     "n_truth": 49,
+     "n_det": 48,
+     "tp": 46,
+     "fp": 2,
+     "fn": 3,
+     "P": 0.9583,
+     "R": 0.9388,
+     "F1": 0.9485,
+     "FDR": 0.0417,
+     "R_within_3s": 0.898
+    },
+    "vote3_opt": {
+     "n_truth": 49,
+     "n_det": 46,
+     "tp": 45,
+     "fp": 1,
+     "fn": 4,
+     "P": 0.9783,
+     "R": 0.9184,
+     "F1": 0.9474,
+     "FDR": 0.0217,
+     "R_within_3s": 0.8776
+    },
+    "ms_transient_rapidmode": {
+     "n_truth": 49,
+     "n_det": 47,
+     "tp": 46,
+     "fp": 1,
+     "fn": 3,
+     "P": 0.9787,
+     "R": 0.9388,
+     "F1": 0.9583,
+     "FDR": 0.0213,
+     "R_within_3s": 0.898
+    },
+    "vote3_rapidmode": {
+     "n_truth": 49,
+     "n_det": 45,
+     "tp": 45,
+     "fp": 0,
+     "fn": 4,
+     "P": 1.0,
+     "R": 0.9184,
+     "F1": 0.9574,
+     "FDR": 0.0,
+     "R_within_3s": 0.8776
+    }
+   },
+   "rapid_gap3": {
+    "ms_transient_opt": {
+     "n_truth": 53,
+     "n_det": 48,
+     "tp": 47,
+     "fp": 1,
+     "fn": 6,
+     "P": 0.9792,
+     "R": 0.8868,
+     "F1": 0.9307,
+     "FDR": 0.0208,
+     "R_within_3s": 0.8679
+    },
+    "vote3_opt": {
+     "n_truth": 53,
+     "n_det": 46,
+     "tp": 46,
+     "fp": 0,
+     "fn": 7,
+     "P": 1.0,
+     "R": 0.8679,
+     "F1": 0.9293,
+     "FDR": 0.0,
+     "R_within_3s": 0.8491
+    },
+    "ms_transient_rapidmode": {
+     "n_truth": 53,
+     "n_det": 47,
+     "tp": 46,
+     "fp": 1,
+     "fn": 7,
+     "P": 0.9787,
+     "R": 0.8679,
+     "F1": 0.92,
+     "FDR": 0.0213,
+     "R_within_3s": 0.8679
+    },
+    "vote3_rapidmode": {
+     "n_truth": 53,
+     "n_det": 45,
+     "tp": 45,
+     "fp": 0,
+     "fn": 8,
+     "P": 1.0,
+     "R": 0.8491,
+     "F1": 0.9184,
+     "FDR": 0.0,
+     "R_within_3s": 0.8491
+    }
+   }
+  },
+  "PM_1127_B": {
+   "standard": {
+    "ms_transient_opt": {
+     "n_truth": 82,
+     "n_det": 83,
+     "tp": 79,
+     "fp": 4,
+     "fn": 3,
+     "P": 0.9518,
+     "R": 0.9634,
+     "F1": 0.9576,
+     "FDR": 0.0482,
+     "R_within_3s": 0.9024
+    },
+    "vote3_opt": {
+     "n_truth": 82,
+     "n_det": 81,
+     "tp": 78,
+     "fp": 3,
+     "fn": 4,
+     "P": 0.963,
+     "R": 0.9512,
+     "F1": 0.9571,
+     "FDR": 0.037,
+     "R_within_3s": 0.9024
+    },
+    "ms_transient_rapidmode": {
+     "n_truth": 82,
+     "n_det": 89,
+     "tp": 78,
+     "fp": 11,
+     "fn": 4,
+     "P": 0.8764,
+     "R": 0.9512,
+     "F1": 0.9123,
+     "FDR": 0.1236,
+     "R_within_3s": 0.939
+    },
+    "vote3_rapidmode": {
+     "n_truth": 82,
+     "n_det": 87,
+     "tp": 77,
+     "fp": 10,
+     "fn": 5,
+     "P": 0.8851,
+     "R": 0.939,
+     "F1": 0.9112,
+     "FDR": 0.1149,
+     "R_within_3s": 0.9268
+    }
+   },
+   "expanded_gap5": {
+    "ms_transient_opt": {
+     "n_truth": 94,
+     "n_det": 83,
+     "tp": 82,
+     "fp": 1,
+     "fn": 12,
+     "P": 0.988,
+     "R": 0.8723,
+     "F1": 0.9266,
+     "FDR": 0.012,
+     "R_within_3s": 0.8404
+    },
+    "vote3_opt": {
+     "n_truth": 94,
+     "n_det": 81,
+     "tp": 81,
+     "fp": 0,
+     "fn": 13,
+     "P": 1.0,
+     "R": 0.8617,
+     "F1": 0.9257,
+     "FDR": 0.0,
+     "R_within_3s": 0.8404
+    },
+    "ms_transient_rapidmode": {
+     "n_truth": 94,
+     "n_det": 89,
+     "tp": 85,
+     "fp": 4,
+     "fn": 9,
+     "P": 0.9551,
+     "R": 0.9043,
+     "F1": 0.929,
+     "FDR": 0.0449,
+     "R_within_3s": 0.8936
+    },
+    "vote3_rapidmode": {
+     "n_truth": 94,
+     "n_det": 87,
+     "tp": 84,
+     "fp": 3,
+     "fn": 10,
+     "P": 0.9655,
+     "R": 0.8936,
+     "F1": 0.9282,
+     "FDR": 0.0345,
+     "R_within_3s": 0.883
+    }
+   },
+   "rapid_gap3": {
+    "ms_transient_opt": {
+     "n_truth": 102,
+     "n_det": 83,
+     "tp": 82,
+     "fp": 1,
+     "fn": 20,
+     "P": 0.988,
+     "R": 0.8039,
+     "F1": 0.8865,
+     "FDR": 0.012,
+     "R_within_3s": 0.7843
+    },
+    "vote3_opt": {
+     "n_truth": 102,
+     "n_det": 81,
+     "tp": 81,
+     "fp": 0,
+     "fn": 21,
+     "P": 1.0,
+     "R": 0.7941,
+     "F1": 0.8852,
+     "FDR": 0.0,
+     "R_within_3s": 0.7745
+    },
+    "ms_transient_rapidmode": {
+     "n_truth": 102,
+     "n_det": 89,
+     "tp": 87,
+     "fp": 2,
+     "fn": 15,
+     "P": 0.9775,
+     "R": 0.8529,
+     "F1": 0.911,
+     "FDR": 0.0225,
+     "R_within_3s": 0.8333
+    },
+    "vote3_rapidmode": {
+     "n_truth": 102,
+     "n_det": 87,
+     "tp": 86,
+     "fp": 1,
+     "fn": 16,
+     "P": 0.9885,
+     "R": 0.8431,
+     "F1": 0.9101,
+     "FDR": 0.0115,
+     "R_within_3s": 0.8235
+    }
+   }
+  }
+ },
+ "elapsed_s": 2.8,
+ "params": {
+  "mean_shift": {
+   "win_s": [
+    3,
+    5,
+    8
+   ],
+   "lag_s": 2,
+   "k_sigma": 4.0,
+   "abs_floor": 8.0,
+   "min_gap_s": 4.0
+  },
+  "transient": {
+   "hp_win_s": 0.8,
+   "env_win_s": 0.2,
+   "k_sigma": 3.0,
+   "min_energy": 1.0,
+   "min_abs_w": 2.0,
+   "min_gap_s": 3.0
+  },
+  "cusum": {
+   "slack_w": 2.0,
+   "h": 2.0,
+   "min_dp_w": 8.0,
+   "min_gap_s": 2.0,
+   "local_backtrack": true,
+   "lookback_s": 15,
+   "wloc": 2,
+   "ref_win_post": 3,
+   "hold_s": 4
+  }
+ }
+}

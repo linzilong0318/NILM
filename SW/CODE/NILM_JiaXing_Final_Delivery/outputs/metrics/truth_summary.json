@@ -1,0 +1,47 @@
+[
+  {
+    "session": "PM_1126_batch1",
+    "n_events": 45,
+    "n_pass": 42,
+    "pass_rate": 0.933,
+    "n_classes": 22,
+    "classes": "LED照明|PD20|台式机|吸尘器|吹风机|微波炉|抽油烟机|水泵|洗碗机|洗衣机|洗衣机/水泵|烘干机|烤箱|烧水壶|电压力锅|电磁炉|电视|电风扇|电饭煲|空气炸锅|空调|跑步机",
+    "duration_min": 87.0
+  },
+  {
+    "session": "PM_1126_batch2",
+    "n_events": 21,
+    "n_pass": 19,
+    "pass_rate": 0.905,
+    "n_classes": 10,
+    "classes": "LED照明|PD20|台式机|吹风机|水泵|洗碗机|烘干机|烧水壶|电取暖器|跑步机",
+    "duration_min": 33.0
+  },
+  {
+    "session": "AM_1127_super",
+    "n_events": 29,
+    "n_pass": 29,
+    "pass_rate": 1.0,
+    "n_classes": 7,
+    "classes": "LED照明|PD20|吸尘器|微波炉|抽油烟机|电磁炉|电视",
+    "duration_min": 28.5
+  },
+  {
+    "session": "PM_1127_A",
+    "n_events": 43,
+    "n_pass": 41,
+    "pass_rate": 0.953,
+    "n_classes": 22,
+    "classes": "LED照明|台式机|吸尘器|吹风机|微波炉|抽油烟机|显示器|水泵|洗碗机|洗衣机|烘干机|烤箱|烧水壶|电压力锅|电取暖器|电磁炉|电视|电风扇|电饭煲|空气炸锅|空调|跑步机",
+    "duration_min": 30.0
+  },
+  {
+    "session": "PM_1127_B",
+    "n_events": 43,
+    "n_pass": 39,
+    "pass_rate": 0.907,
+    "n_classes": 22,
+    "classes": "LED照明|台式机|吸尘器|吹风机|微波炉|抽油烟机|显示器|水泵|洗碗机|洗衣机|烘干机|烤箱|烧水壶|电压力锅|电取暖器|电磁炉|电视|电风扇|电饭煲|空气炸锅|空调|跑步机",
+    "duration_min": 28.0
+  }
+]

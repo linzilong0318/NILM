@@ -1,0 +1,157 @@
+{
+ "best_model": {
+  "model": "gnb",
+  "variant": "fisher30",
+  "acc": 0.6188,
+  "macro_f1": 0.3875
+ },
+ "per_class": [
+  {
+   "label": "烤箱",
+   "support": 30,
+   "precision": 0.0,
+   "recall": 0.0,
+   "f1": 0.0
+  },
+  {
+   "label": "电压力锅",
+   "support": 30,
+   "precision": 0.0,
+   "recall": 0.0,
+   "f1": 0.0
+  },
+  {
+   "label": "电风扇",
+   "support": 32,
+   "precision": 1.0,
+   "recall": 0.9375,
+   "f1": 0.9677
+  },
+  {
+   "label": "烘干机",
+   "support": 35,
+   "precision": 0.0,
+   "recall": 0.0,
+   "f1": 0.0
+  },
+  {
+   "label": "电磁炉",
+   "support": 35,
+   "precision": 0.0,
+   "recall": 0.0,
+   "f1": 0.0
+  },
+  {
+   "label": "微波炉",
+   "support": 55,
+   "precision": 0.0,
+   "recall": 0.0,
+   "f1": 0.0
+  },
+  {
+   "label": "空气炸锅",
+   "support": 56,
+   "precision": 0.0,
+   "recall": 0.0,
+   "f1": 0.0
+  },
+  {
+   "label": "水泵",
+   "support": 60,
+   "precision": 0.0,
+   "recall": 0.0,
+   "f1": 0.0
+  },
+  {
+   "label": "洗碗机",
+   "support": 60,
+   "precision": 0.0,
+   "recall": 0.0,
+   "f1": 0.0
+  },
+  {
+   "label": "烧水壶",
+   "support": 60,
+   "precision": 0.0,
+   "recall": 0.0,
+   "f1": 0.0
+  },
+  {
+   "label": "跑步机",
+   "support": 60,
+   "precision": 0.0,
+   "recall": 0.0,
+   "f1": 0.0
+  },
+  {
+   "label": "吸尘器",
+   "support": 71,
+   "precision": 1.0,
+   "recall": 0.9437,
+   "f1": 0.971
+  },
+  {
+   "label": "吹风机",
+   "support": 78,
+   "precision": 0.0,
+   "recall": 0.0,
+   "f1": 0.0
+  },
+  {
+   "label": "冰箱",
+   "support": 95,
+   "precision": 0.9792,
+   "recall": 0.9895,
+   "f1": 0.9843
+  },
+  {
+   "label": "电取暖器",
+   "support": 100,
+   "precision": 0.7556,
+   "recall": 0.34,
+   "f1": 0.469
+  },
+  {
+   "label": "电饭煲",
+   "support": 138,
+   "precision": 0.2542,
+   "recall": 0.2174,
+   "f1": 0.2344
+  },
+  {
+   "label": "电视",
+   "support": 200,
+   "precision": 0.9171,
+   "recall": 0.995,
+   "f1": 0.9544
+  },
+  {
+   "label": "抽油烟机",
+   "support": 205,
+   "precision": 1.0,
+   "recall": 0.9756,
+   "f1": 0.9877
+  },
+  {
+   "label": "洗衣机",
+   "support": 233,
+   "precision": 0.7065,
+   "recall": 0.9399,
+   "f1": 0.8066
+  },
+  {
+   "label": "LED照明",
+   "support": 250,
+   "precision": 0.9843,
+   "recall": 1.0,
+   "f1": 0.9921
+  },
+  {
+   "label": "空调",
+   "support": 250,
+   "precision": 0.7548,
+   "recall": 0.788,
+   "f1": 0.771
+  }
+ ]
+}

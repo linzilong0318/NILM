@@ -1,0 +1,25 @@
+﻿python.exe : C:\Users\dychint\.dsh\dsh-runtimes\dsh-primary-runtime\dependencies\python\Lib\site-packages\numpy\_core\f
+romnumeric.py:3860: RuntimeWarning: Mean of empty slice.
+At line:15 char:2676
++ ...  -replace '\.py$','.log'); & $py -X utf8 "scripts\$s" *> $log; $rc=$L ...
++                                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (C:\Users\dychin...of empty slice.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  return _methods._mean(a, axis=axis, dtype=dtype,
+C:\Users\dychint\.dsh\dsh-runtimes\dsh-primary-runtime\dependencies\python\Lib\site-packages\numpy\_core\_methods.py:14
+4: RuntimeWarning: invalid value encountered in scalar divide
+  ret = ret.dtype.type(ret / rcount)
+truth PM_1127_A standard       n=47 rapid=0
+truth PM_1127_A expanded_gap5  n=49 rapid=9
+truth PM_1127_A rapid_gap3     n=53 rapid=16
+truth PM_1127_A rapid_gap2     n=56 rapid=20
+truth PM_1127_B standard       n=82 rapid=4
+truth PM_1127_B expanded_gap5  n=94 rapid=33
+truth PM_1127_B rapid_gap3     n=102 rapid=47
+truth PM_1127_B rapid_gap2     n=106 rapid=54
+[truth-audit] -> F:\Project\NILM\Code\NILM_JiaXing_Final_Delivery\outputs\metrics\event_truth_audit.json
+ standard       n=129 rapid=  4 | ms_tr R=0.969 FDR=0.046 | vote3 R=0.954 FDR=0.032 | rapidmode ms R=0.954 vote3 R=0.938
+ expanded_gap5  n=143 rapid= 42 | ms_tr R=0.895 FDR=0.023 | vote3 R=0.881 FDR=0.008 | rapidmode ms R=0.916 vote3 R=0.902
+ rapid_gap3     n=155 rapid= 63 | ms_tr R=0.832 FDR=0.015 | vote3 R=0.819 FDR=0.000 | rapidmode ms R=0.858 vote3 R=0.845
+ rapid_gap2     n=162 rapid= 74 | ms_tr R=0.796 FDR=0.015 | vote3 R=0.784 FDR=0.000 | rapidmode ms R=0.821 vote3 R=0.809

@@ -1,0 +1,25 @@
+﻿case,status,detail
+feature_inphase_sine,PASS,rc=0 pf=1.0000 q_over_s=0.0000 thd=0.0000 h3=0.0000 cyc_ok=1
+feature_quadrature,PASS,pf=0.0000 abs_pf=0.0000 q_over_s=1.0000
+feature_harmonic3,PASS,h3=0.2996 thd=0.2996 odd_even=1000000.00 h2=0.0000
+feature_dc_offset,PASS,dc_ratio=0.8165 halfwave=1.8003 logI=0.3891
+feature_zero_input,PASS,rc=0 pf=0.0000 vi_major=0.0000
+feature_constant_dc,PASS,rc=0 v_rms_pu=0.0000 logI=0.6990
+feature_short_window,PASS,n=8 finite
+feature_null_guard,PASS,null pointer returns -1 & zeros
+feature_n_zero,PASS,n=0 returns -1
+feature_noise_finite,PASS,noise 6400 samples finite
+feature_index_lookup,PASS,pf/quaternion/h15 index
+knn_model_meta,PASS,multiload n_proto=765 dim=30 k=5 classes=11 thr=-0.4525
+knn_predict_invariants,PASS,rc=0 top1=空调 top2=LED照明 conf=1.0000 score=-15.6653 acc=0 probsum=1.000000
+knn_predict_all21,PASS,rc=0 top1=洗碗机 conf=1.0000 probsum=1.000000
+knn_null_guard,PASS,null/unknown returns -1
+event_refine_step,PASS,t=18.90 dp=30.0
+event_merge_basic,PASS,"n=2 e0=(10.0,52.5) e1=(20.0,-27.5)"
+event_merge_gates,PASS,nsign=0 nratio=0 nbad=-1
+event_postprocess_dp_nms,PASS,n=1 t=12.0 dp=50.0
+event_postprocess_cap,PASS,cap truncation safe
+event_synthetic_pipeline,PASS,nms=3 ncu=2 ntr=2 vote2=2 vote3=2 hit_on=1 hit_off=1
+event_detector_cap,PASS,mean_shift cap=2
+event_short_series_safe,PASS,short series no crash
+event_null_guard,PASS,null returns error

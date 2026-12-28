@@ -1,0 +1,171 @@
+{
+ "limits": {
+  "ram_bytes": 102400,
+  "flash_bytes": 409600,
+  "stack_reserve_bytes": 8192
+ },
+ "after": {
+  "context_bytes": 82736,
+  "io_bytes": 25600,
+  "workspace_bytes": 49920,
+  "ws_ms_bytes": 40960,
+  "ws_cu_bytes": 14336,
+  "ws_tr_bytes": 49920,
+  "ws_fusion_bytes": 2944,
+  "event_lists_bytes": 7168,
+  "footprint_exe_sections": {
+   ".text": 27208,
+   ".data": 144,
+   ".rdata": 212720,
+   ".pdata": 1092,
+   ".xdata": 1136,
+   ".bss": 85160,
+   ".idata": 1988,
+   ".CRT": 104,
+   ".tls": 16,
+   ".debug_aranges": 80,
+   ".debug_info": 7944,
+   ".debug_abbrev": 329,
+   ".debug_line": 546,
+   ".debug_frame": 72,
+   ".debug_str": 155
+  },
+  "footprint_exe_flash_load_bytes": 240072,
+  "footprint_exe_flash_upper_bytes": 244408,
+  "footprint_exe_static_ram_bytes": 87412,
+  "ram_estimate_with_stack_bytes": 95604,
+  "ram_margin_bytes": 6796,
+  "flash_margin_bytes": 165192,
+  "objects": {
+   "build/obj/nilm_context.o": {
+    "text": 516,
+    "data": 28,
+    "bss": 0
+   },
+   "build/obj/nilm_features.o": {
+    "text": 4968,
+    "data": 32,
+    "bss": 0
+   },
+   "build/obj/nilm_knn.o": {
+    "text": 2728,
+    "data": 0,
+    "bss": 0
+   },
+   "build/obj/nilm_events.o": {
+    "text": 12264,
+    "data": 0,
+    "bss": 0
+   },
+   "build/obj/nilm_model_data.o": {
+    "text": 210304,
+    "data": 0,
+    "bss": 0
+   }
+  },
+  "footprint_exe_size": {
+   "text": 242156,
+   "data": 2252,
+   "bss": 85160
+  },
+  "model_prototype_bytes": 205712,
+  "uses_malloc_sources": false,
+  "dynamic_source_hits": [],
+  "dynamic_symbol_hits": []
+ },
+ "before": {
+  "source": "legacy dynamic 104-feature double-precision C firmware (before resource-constrained engineering)",
+  "features": {
+   "computed_dim": 104,
+   "model_input_dim": 30,
+   "selected_topk": 30,
+   "selected_features_example": [
+    "pf",
+    "abs_pf",
+    "form_i",
+    "h2_cos",
+    "h3_ratio",
+    "h4_ratio",
+    "h5_ratio",
+    "h5_sin",
+    "h7_ratio",
+    "h9_ratio",
+    "h11_ratio",
+    "h13_ratio",
+    "thd_i",
+    "band2",
+    "band3",
+    "band4",
+    "stft_b1",
+    "stft_b2",
+    "stft_b3",
+    "stft_b4",
+    "zero_frac",
+    "halfwave",
+    "conduction_angle",
+    "env_p95_rel",
+    "vi_major",
+    "vi_aspect",
+    "vi_q1",
+    "vi_q2",
+    "vi_q3",
+    "vi_q4"
+   ]
+  },
+  "model_data": {
+   "prototype_dtype": "double",
+   "n_prototypes_multiload": 765,
+   "n_prototypes_all21": 1493,
+   "prototype_bytes": 541440,
+   "model_data_object_text_bytes": 546304
+  },
+  "objects": {
+   "nilm_features.o": {
+    "text": 20080,
+    "data": 0,
+    "bss": 0
+   },
+   "nilm_events.o": {
+    "text": 21424,
+    "data": 0,
+    "bss": 0
+   },
+   "nilm_knn.o": {
+    "text": 2596,
+    "data": 0,
+    "bss": 0
+   },
+   "nilm_model_data.o": {
+    "text": 546304,
+    "data": 0,
+    "bss": 0
+   }
+  },
+  "library_text_bytes_sum": 590404,
+  "cli_exe": {
+   "text": 629252,
+   "data": 2804,
+   "bss": 5248
+  },
+  "dynamic_memory": {
+   "uses_malloc": true,
+   "steady_analyze_heap_peak_bytes": 1265153,
+   "events_vote3_heap_peak_bytes": 1920232,
+   "measurement": "old CLI compiled with -Wl,--wrap=malloc/calloc/realloc/free and _msize tracking; peak RSS-like heap bytes during analyze (clip_001_ch3) / events vote3 (PM_1127_A)"
+  },
+  "performance": {
+   "old_c_steady_cpu_median_ms_per_sample": 14.0,
+   "old_c_steady_wall_median_ms_per_process": 36.0,
+   "old_c_event_stage_wall_s_for_10_cases_incl_startup": 0.795,
+   "old_sil_feature_points": 6032,
+   "old_sil_feature_max_abs_err": 2.9675054765976316e-06
+  },
+  "notes": "Archived baseline metrics/models/SIL in outputs/legacy_104/ for before/after comparison."
+ },
+ "criteria": {
+  "no_dynamic_memory": true,
+  "ram_under_100kB_with_8kB_stack": true,
+  "flash_under_400kB": true,
+  "context_under_92kB": true
+ }
+}

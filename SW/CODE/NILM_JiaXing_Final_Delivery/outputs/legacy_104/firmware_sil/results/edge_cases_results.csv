@@ -1,0 +1,26 @@
+﻿case,stage,rc,status,detail,elapsed_ms
+edge_zero,features,0,PASS,finite=True n_feat=104 qual=True,45.47
+edge_zero,analyze_all21,0,PASS,decision=REJECT score=-11.8095855718339 probsum=1.000000,48.12
+edge_zero,analyze_multiload,0,PASS,decision=REJECT score=-15.8958175445014 probsum=1.000000,47.02
+edge_dc,features,0,PASS,finite=True n_feat=104 qual=True,100.08
+edge_dc,analyze_all21,0,PASS,decision=REJECT score=-2012158.96253592 probsum=1.000000,89.79
+edge_dc,analyze_multiload,0,PASS,decision=REJECT score=-2122370.22007887 probsum=1.000000,112.83
+edge_sine_inphase,features,0,PASS,finite=True n_feat=104 qual=True,93.80
+edge_sine_inphase,analyze_all21,0,PASS,decision=REJECT score=-4.77992510979579 probsum=1.000000,52.05
+edge_sine_inphase,analyze_multiload,0,PASS,decision=REJECT score=-2.49947835500424 probsum=1.000000,47.49
+edge_sine_quad,features,0,PASS,finite=True n_feat=104 qual=True,47.48
+edge_sine_quad,analyze_all21,0,PASS,decision=ACCEPT:洗碗机 score=-2.88121153643642 probsum=1.000000,43.33
+edge_sine_quad,analyze_multiload,0,PASS,decision=REJECT score=-4.40346825838974 probsum=1.000000,52.21
+edge_harm3,features,0,PASS,finite=True n_feat=104 qual=True,55.04
+edge_harm3,analyze_all21,0,PASS,decision=ACCEPT:空调 score=-2.14032557184479 probsum=1.000000,41.98
+edge_harm3,analyze_multiload,0,PASS,decision=REJECT score=-3.3625820394278 probsum=1.000000,44.97
+edge_short,features,0,PASS,finite=True n_feat=104 qual=True,26.34
+edge_short,analyze_all21,0,PASS,decision=REJECT score=-9.00186249606221 probsum=1.000000,31.57
+edge_short,analyze_multiload,0,PASS,decision=REJECT score=-8.25364466703119 probsum=1.000000,29.52
+edge_noise,features,0,PASS,finite=True n_feat=104 qual=True,98.26
+edge_noise,analyze_all21,0,PASS,decision=REJECT score=-23.0428545287049 probsum=1.000000,45.17
+edge_noise,analyze_multiload,0,PASS,decision=REJECT score=-77.5209949737253 probsum=1.000000,41.71
+neg_missing_bin,cli_negative,2,PASS,expected_rc=2 stderr=读取二进制失败,20.43
+neg_bad_model,cli_negative,2,PASS,expected_rc=2 stderr=未知模型: bad_model,18.65
+neg_bad_mode,cli_negative,2,PASS,expected_rc=2 stderr=未知 mode: bad_mode,44.42
+neg_missing_args,cli_negative,2,PASS,expected_rc=2 stderr=features 需要 --vbin --ibin,17.85

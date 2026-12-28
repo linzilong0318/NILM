@@ -1,0 +1,2672 @@
+{
+  "generated_by": "scripts/s52_audit_validation.py",
+  "generated_at": "2026-12-28 14:18:52",
+  "groups": {
+    "resistive_electric_heating": [
+      "吹风机",
+      "烘干机",
+      "烤箱",
+      "烧水壶",
+      "电压力锅",
+      "电取暖器",
+      "电磁炉",
+      "电饭煲",
+      "空气炸锅"
+    ],
+    "inductive_motor": [
+      "冰箱",
+      "吸尘器",
+      "抽油烟机",
+      "水泵",
+      "洗碗机",
+      "洗衣机",
+      "电风扇",
+      "空调"
+    ],
+    "capacitive_nonlinear": [
+      "LED照明",
+      "微波炉",
+      "电视",
+      "跑步机"
+    ]
+  },
+  "interference_kinds": [
+    "clean",
+    "i_noise_0p5",
+    "i_noise_1",
+    "i_noise_2",
+    "i_noise_5",
+    "v_fluct_pm10",
+    "v_harm3_phys",
+    "v_harm5_phys",
+    "v_harm3_vonly",
+    "v_harm3_fluct_pm10"
+  ],
+  "dataset_categories": {
+    "steady_all21_phase27": {
+      "overall_all21": {
+        "n": 320,
+        "top1_accuracy": 0.9969,
+        "accept_rate": 1.0,
+        "accepted_n": 320,
+        "accepted_accuracy": 0.9969
+      },
+      "overall_multiload_guard": {
+        "n": 320,
+        "top1_accuracy": 0.6781,
+        "accept_rate": 0.575,
+        "accepted_n": 184,
+        "accepted_accuracy": 0.9946
+      },
+      "groups_all21": {
+        "resistive_electric_heating": {
+          "n": 83,
+          "top1_accuracy": 0.988,
+          "accept_rate": 1.0,
+          "accepted_n": 83,
+          "accepted_accuracy": 0.988
+        },
+        "inductive_motor": {
+          "n": 152,
+          "top1_accuracy": 1.0,
+          "accept_rate": 1.0,
+          "accepted_n": 152,
+          "accepted_accuracy": 1.0
+        },
+        "capacitive_nonlinear": {
+          "n": 85,
+          "top1_accuracy": 1.0,
+          "accept_rate": 1.0,
+          "accepted_n": 85,
+          "accepted_accuracy": 1.0
+        }
+      },
+      "groups_multiload_guard": {
+        "resistive_electric_heating": {
+          "n": 83,
+          "top1_accuracy": 0.3253,
+          "accept_rate": 0.2771,
+          "accepted_n": 23,
+          "accepted_accuracy": 1.0
+        },
+        "inductive_motor": {
+          "n": 152,
+          "top1_accuracy": 0.8026,
+          "accept_rate": 0.6974,
+          "accepted_n": 106,
+          "accepted_accuracy": 0.9906
+        },
+        "capacitive_nonlinear": {
+          "n": 85,
+          "top1_accuracy": 0.8,
+          "accept_rate": 0.6471,
+          "accepted_n": 55,
+          "accepted_accuracy": 1.0
+        }
+      }
+    },
+    "steady_multiload_phase27": {
+      "overall_all21": {
+        "n": 188,
+        "top1_accuracy": 1.0,
+        "accept_rate": 0.9947,
+        "accepted_n": 187,
+        "accepted_accuracy": 1.0
+      },
+      "overall_multiload_guard": {
+        "n": 188,
+        "top1_accuracy": 1.0,
+        "accept_rate": 0.9521,
+        "accepted_n": 179,
+        "accepted_accuracy": 1.0
+      },
+      "groups_all21": {
+        "resistive_electric_heating": {
+          "n": 28,
+          "top1_accuracy": 1.0,
+          "accept_rate": 1.0,
+          "accepted_n": 28,
+          "accepted_accuracy": 1.0
+        },
+        "inductive_motor": {
+          "n": 107,
+          "top1_accuracy": 1.0,
+          "accept_rate": 0.9907,
+          "accepted_n": 106,
+          "accepted_accuracy": 1.0
+        },
+        "capacitive_nonlinear": {
+          "n": 53,
+          "top1_accuracy": 1.0,
+          "accept_rate": 1.0,
+          "accepted_n": 53,
+          "accepted_accuracy": 1.0
+        }
+      },
+      "groups_multiload_guard": {
+        "resistive_electric_heating": {
+          "n": 28,
+          "top1_accuracy": 1.0,
+          "accept_rate": 1.0,
+          "accepted_n": 28,
+          "accepted_accuracy": 1.0
+        },
+        "inductive_motor": {
+          "n": 107,
+          "top1_accuracy": 1.0,
+          "accept_rate": 0.9907,
+          "accepted_n": 106,
+          "accepted_accuracy": 1.0
+        },
+        "capacitive_nonlinear": {
+          "n": 53,
+          "top1_accuracy": 1.0,
+          "accept_rate": 0.8491,
+          "accepted_n": 45,
+          "accepted_accuracy": 1.0
+        }
+      }
+    },
+    "generalization_ref": {
+      "nested_cv_multiload": {
+        "n_outer": 5,
+        "n_inner": 3,
+        "fixed": {
+          "k": 5,
+          "topk": 30,
+          "outer_acc_mean": 0.9384,
+          "outer_acc_std": 0.0479,
+          "outer_acc_min": 0.883,
+          "per_fold": [
+            0.906,
+            0.883,
+            0.9955,
+            0.9114,
+            0.9962
+          ]
+        },
+        "nested": {
+          "grid_k": [
+            1,
+            3,
+            5,
+            7,
+            11
+          ],
+          "grid_topk": [
+            15,
+            30,
+            50
+          ],
+          "outer_acc_mean": 0.9367,
+          "outer_acc_std": 0.0513,
+          "outer_acc_min": 0.883,
+          "per_fold": [
+            0.8889,
+            0.883,
+            1.0,
+            0.9156,
+            0.9962
+          ],
+          "selected_params": [
+            {
+              "fold": 0,
+              "chosen_k": 11,
+              "chosen_topk": 15,
+              "inner_acc": 0.9545,
+              "outer_acc": 0.8889,
+              "fixed_outer_acc": 0.906,
+              "inner_top3": [
+                {
+                  "k": 11,
+                  "topk": 15,
+                  "inner_acc": 0.9544845625800132
+                },
+                {
+                  "k": 7,
+                  "topk": 15,
+                  "inner_acc": 0.9532898194497862
+                },
+                {
+                  "k": 3,
+                  "topk": 15,
+                  "inner_acc": 0.9520950763195591
+                }
+              ]
+            },
+            {
+              "fold": 1,
+              "chosen_k": 1,
+              "chosen_topk": 50,
+              "inner_acc": 0.9567,
+              "outer_acc": 0.883,
+              "fixed_outer_acc": 0.883,
+              "inner_top3": [
+                {
+                  "k": 1,
+                  "topk": 50,
+                  "inner_acc": 0.9567224080267559
+                },
+                {
+                  "k": 3,
+                  "topk": 50,
+                  "inner_acc": 0.9567224080267559
+                },
+                {
+                  "k": 5,
+                  "topk": 50,
+                  "inner_acc": 0.9567224080267559
+                }
+              ]
+            },
+            {
+              "fold": 2,
+              "chosen_k": 1,
+              "chosen_topk": 15,
+              "inner_acc": 0.9408,
+              "outer_acc": 1.0,
+              "fixed_outer_acc": 0.9955,
+              "inner_top3": [
+                {
+                  "k": 1,
+                  "topk": 15,
+                  "inner_acc": 0.9408057924780987
+                },
+                {
+                  "k": 3,
+                  "topk": 15,
+                  "inner_acc": 0.9327262332207673
+                },
+                {
+                  "k": 1,
+                  "topk": 50,
+                  "inner_acc": 0.9321133490836772
+                }
+              ]
+            },
+            {
+              "fold": 3,
+              "chosen_k": 1,
+              "chosen_topk": 15,
+              "inner_acc": 0.9515,
+              "outer_acc": 0.9156,
+              "fixed_outer_acc": 0.9114,
+              "inner_top3": [
+                {
+                  "k": 1,
+                  "topk": 15,
+                  "inner_acc": 0.9515305310205502
+                },
+                {
+                  "k": 5,
+                  "topk": 15,
+                  "inner_acc": 0.9453385805561539
+                },
+                {
+                  "k": 7,
+                  "topk": 15,
+                  "inner_acc": 0.9453385805561539
+                }
+              ]
+            },
+            {
+              "fold": 4,
+              "chosen_k": 3,
+              "chosen_topk": 15,
+              "inner_acc": 0.95,
+              "outer_acc": 0.9962,
+              "fixed_outer_acc": 0.9962,
+              "inner_top3": [
+                {
+                  "k": 3,
+                  "topk": 15,
+                  "inner_acc": 0.9500364188634216
+                },
+                {
+                  "k": 5,
+                  "topk": 15,
+                  "inner_acc": 0.9500364188634216
+                },
+                {
+                  "k": 1,
+                  "topk": 30,
+                  "inner_acc": 0.9499525146164074
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "nested_cv_all21": {
+        "n_outer": 5,
+        "n_inner": 3,
+        "fixed": {
+          "k": 5,
+          "topk": 30,
+          "outer_acc_mean": 0.633,
+          "outer_acc_std": 0.1224,
+          "outer_acc_min": 0.4976,
+          "per_fold": [
+            0.4976,
+            0.6742,
+            0.5,
+            0.822,
+            0.6713
+          ]
+        },
+        "nested": {
+          "grid_k": [
+            1,
+            3,
+            5,
+            7,
+            11
+          ],
+          "grid_topk": [
+            15,
+            30,
+            50
+          ],
+          "outer_acc_mean": 0.629,
+          "outer_acc_std": 0.1426,
+          "outer_acc_min": 0.3909,
+          "per_fold": [
+            0.5694,
+            0.6742,
+            0.3909,
+            0.8168,
+            0.6936
+          ],
+          "selected_params": [
+            {
+              "fold": 0,
+              "chosen_k": 3,
+              "chosen_topk": 30,
+              "inner_acc": 0.7098,
+              "outer_acc": 0.5694,
+              "fixed_outer_acc": 0.4976,
+              "inner_top3": [
+                {
+                  "k": 3,
+                  "topk": 30,
+                  "inner_acc": 0.7097767751723603
+                },
+                {
+                  "k": 5,
+                  "topk": 30,
+                  "inner_acc": 0.7085931054872843
+                },
+                {
+                  "k": 1,
+                  "topk": 30,
+                  "inner_acc": 0.7079070097429323
+                }
+              ]
+            },
+            {
+              "fold": 1,
+              "chosen_k": 11,
+              "chosen_topk": 50,
+              "inner_acc": 0.6726,
+              "outer_acc": 0.6742,
+              "fixed_outer_acc": 0.6742,
+              "inner_top3": [
+                {
+                  "k": 11,
+                  "topk": 50,
+                  "inner_acc": 0.6725848984740349
+                },
+                {
+                  "k": 7,
+                  "topk": 50,
+                  "inner_acc": 0.6700075788864059
+                },
+                {
+                  "k": 5,
+                  "topk": 50,
+                  "inner_acc": 0.6695780256218011
+                }
+              ]
+            },
+            {
+              "fold": 2,
+              "chosen_k": 5,
+              "chosen_topk": 50,
+              "inner_acc": 0.7387,
+              "outer_acc": 0.3909,
+              "fixed_outer_acc": 0.5,
+              "inner_top3": [
+                {
+                  "k": 5,
+                  "topk": 50,
+                  "inner_acc": 0.7386767312398582
+                },
+                {
+                  "k": 3,
+                  "topk": 50,
+                  "inner_acc": 0.7374649405665202
+                },
+                {
+                  "k": 7,
+                  "topk": 50,
+                  "inner_acc": 0.7373084615100066
+                }
+              ]
+            },
+            {
+              "fold": 3,
+              "chosen_k": 1,
+              "chosen_topk": 30,
+              "inner_acc": 0.5873,
+              "outer_acc": 0.8168,
+              "fixed_outer_acc": 0.822,
+              "inner_top3": [
+                {
+                  "k": 1,
+                  "topk": 30,
+                  "inner_acc": 0.5873026767673528
+                },
+                {
+                  "k": 1,
+                  "topk": 15,
+                  "inner_acc": 0.586849957896119
+                },
+                {
+                  "k": 3,
+                  "topk": 30,
+                  "inner_acc": 0.5809036075410584
+                }
+              ]
+            },
+            {
+              "fold": 4,
+              "chosen_k": 1,
+              "chosen_topk": 15,
+              "inner_acc": 0.6624,
+              "outer_acc": 0.6936,
+              "fixed_outer_acc": 0.6713,
+              "inner_top3": [
+                {
+                  "k": 1,
+                  "topk": 15,
+                  "inner_acc": 0.662424876710591
+                },
+                {
+                  "k": 3,
+                  "topk": 50,
+                  "inner_acc": 0.6536068973043764
+                },
+                {
+                  "k": 1,
+                  "topk": 50,
+                  "inner_acc": 0.6534555547160589
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "leave_session": {
+        "per_session": {
+          "AM": {
+            "n": 482,
+            "acc_micro": 0.3527,
+            "closed_set_acc": 1.0,
+            "n_seen": 170,
+            "n_unseen": 312
+          },
+          "PM_batch1": {
+            "n": 655,
+            "acc_micro": 0.5298,
+            "closed_set_acc": 0.9971,
+            "n_seen": 348,
+            "n_unseen": 307
+          },
+          "PM_batch2": {
+            "n": 6,
+            "skipped": true
+          }
+        },
+        "acc_micro": 0.4547,
+        "closed_set_acc": 0.9981
+      }
+    }
+  },
+  "raw_clips_interference": {
+    "clean": {
+      "all21": {
+        "n": 58,
+        "top1_accuracy": 1.0,
+        "accept_rate": 1.0,
+        "accepted_n": 58,
+        "accepted_accuracy": 1.0
+      },
+      "all21_all21test": {
+        "n": 42,
+        "top1_accuracy": 1.0,
+        "accept_rate": 1.0,
+        "accepted_n": 42,
+        "accepted_accuracy": 1.0
+      },
+      "all21_multiloadtest": {
+        "n": 16,
+        "top1_accuracy": 1.0,
+        "accept_rate": 1.0,
+        "accepted_n": 16,
+        "accepted_accuracy": 1.0
+      },
+      "multi_guard_all58": {
+        "n": 58,
+        "top1_accuracy": 0.569,
+        "accept_rate": 0.4483,
+        "accepted_n": 26,
+        "accepted_accuracy": 1.0
+      },
+      "multi_guard_in_scope": {
+        "n": 38,
+        "top1_accuracy": 0.8684,
+        "accept_rate": 0.6842,
+        "accepted_n": 26,
+        "accepted_accuracy": 1.0
+      },
+      "multi_guard_out_scope": {
+        "n": 20,
+        "reject_rate": 1.0,
+        "accepted_n": 0
+      },
+      "multi_guard_accepted_accuracy": 1.0,
+      "group_all21": {
+        "resistive_electric_heating": {
+          "n": 22,
+          "top1_accuracy": 1.0,
+          "accept_rate": 1.0,
+          "accepted_n": 22,
+          "accepted_accuracy": 1.0
+        },
+        "inductive_motor": {
+          "n": 24,
+          "top1_accuracy": 1.0,
+          "accept_rate": 1.0,
+          "accepted_n": 24,
+          "accepted_accuracy": 1.0
+        },
+        "capacitive_nonlinear": {
+          "n": 12,
+          "top1_accuracy": 1.0,
+          "accept_rate": 1.0,
+          "accepted_n": 12,
+          "accepted_accuracy": 1.0
+        }
+      }
+    },
+    "i_noise_0p5": {
+      "all21": {
+        "n": 58,
+        "top1_accuracy": 0.8103,
+        "accept_rate": 1.0,
+        "accepted_n": 58,
+        "accepted_accuracy": 0.8103
+      },
+      "all21_all21test": {
+        "n": 42,
+        "top1_accuracy": 0.7857,
+        "accept_rate": 1.0,
+        "accepted_n": 42,
+        "accepted_accuracy": 0.7857
+      },
+      "all21_multiloadtest": {
+        "n": 16,
+        "top1_accuracy": 0.875,
+        "accept_rate": 1.0,
+        "accepted_n": 16,
+        "accepted_accuracy": 0.875
+      },
+      "multi_guard_all58": {
+        "n": 58,
+        "top1_accuracy": 0.5862,
+        "accept_rate": 0.4483,
+        "accepted_n": 26,
+        "accepted_accuracy": 1.0
+      },
+      "multi_guard_in_scope": {
+        "n": 38,
+        "top1_accuracy": 0.8947,
+        "accept_rate": 0.6842,
+        "accepted_n": 26,
+        "accepted_accuracy": 1.0
+      },
+      "multi_guard_out_scope": {
+        "n": 20,
+        "reject_rate": 1.0,
+        "accepted_n": 0
+      },
+      "multi_guard_accepted_accuracy": 1.0,
+      "group_all21": {
+        "resistive_electric_heating": {
+          "n": 22,
+          "top1_accuracy": 0.5,
+          "accept_rate": 1.0,
+          "accepted_n": 22,
+          "accepted_accuracy": 0.5
+        },
+        "inductive_motor": {
+          "n": 24,
+          "top1_accuracy": 1.0,
+          "accept_rate": 1.0,
+          "accepted_n": 24,
+          "accepted_accuracy": 1.0
+        },
+        "capacitive_nonlinear": {
+          "n": 12,
+          "top1_accuracy": 1.0,
+          "accept_rate": 1.0,
+          "accepted_n": 12,
+          "accepted_accuracy": 1.0
+        }
+      }
+    },
+    "i_noise_1": {
+      "all21": {
+        "n": 58,
+        "top1_accuracy": 0.7586,
+        "accept_rate": 1.0,
+        "accepted_n": 58,
+        "accepted_accuracy": 0.7586
+      },
+      "all21_all21test": {
+        "n": 42,
+        "top1_accuracy": 0.7619,
+        "accept_rate": 1.0,
+        "accepted_n": 42,
+        "accepted_accuracy": 0.7619
+      },
+      "all21_multiloadtest": {
+        "n": 16,
+        "top1_accuracy": 0.75,
+        "accept_rate": 1.0,
+        "accepted_n": 16,
+        "accepted_accuracy": 0.75
+      },
+      "multi_guard_all58": {
+        "n": 58,
+        "top1_accuracy": 0.5862,
+        "accept_rate": 0.4483,
+        "accepted_n": 26,
+        "accepted_accuracy": 1.0
+      },
+      "multi_guard_in_scope": {
+        "n": 38,
+        "top1_accuracy": 0.8947,
+        "accept_rate": 0.6842,
+        "accepted_n": 26,
+        "accepted_accuracy": 1.0
+      },
+      "multi_guard_out_scope": {
+        "n": 20,
+        "reject_rate": 1.0,
+        "accepted_n": 0
+      },
+      "multi_guard_accepted_accuracy": 1.0,
+      "group_all21": {
+        "resistive_electric_heating": {
+          "n": 22,
+          "top1_accuracy": 0.3636,
+          "accept_rate": 1.0,
+          "accepted_n": 22,
+          "accepted_accuracy": 0.3636
+        },
+        "inductive_motor": {
+          "n": 24,
+          "top1_accuracy": 1.0,
+          "accept_rate": 1.0,
+          "accepted_n": 24,
+          "accepted_accuracy": 1.0
+        },
+        "capacitive_nonlinear": {
+          "n": 12,
+          "top1_accuracy": 1.0,
+          "accept_rate": 1.0,
+          "accepted_n": 12,
+          "accepted_accuracy": 1.0
+        }
+      }
+    },
+    "i_noise_2": {
+      "all21": {
+        "n": 58,
+        "top1_accuracy": 0.7414,
+        "accept_rate": 1.0,
+        "accepted_n": 58,
+        "accepted_accuracy": 0.7414
+      },
+      "all21_all21test": {
+        "n": 42,
+        "top1_accuracy": 0.7381,
+        "accept_rate": 1.0,
+        "accepted_n": 42,
+        "accepted_accuracy": 0.7381
+      },
+      "all21_multiloadtest": {
+        "n": 16,
+        "top1_accuracy": 0.75,
+        "accept_rate": 1.0,
+        "accepted_n": 16,
+        "accepted_accuracy": 0.75
+      },
+      "multi_guard_all58": {
+        "n": 58,
+        "top1_accuracy": 0.5862,
+        "accept_rate": 0.431,
+        "accepted_n": 25,
+        "accepted_accuracy": 1.0
+      },
+      "multi_guard_in_scope": {
+        "n": 38,
+        "top1_accuracy": 0.8947,
+        "accept_rate": 0.6579,
+        "accepted_n": 25,
+        "accepted_accuracy": 1.0
+      },
+      "multi_guard_out_scope": {
+        "n": 20,
+        "reject_rate": 1.0,
+        "accepted_n": 0
+      },
+      "multi_guard_accepted_accuracy": 1.0,
+      "group_all21": {
+        "resistive_electric_heating": {
+          "n": 22,
+          "top1_accuracy": 0.3182,
+          "accept_rate": 1.0,
+          "accepted_n": 22,
+          "accepted_accuracy": 0.3182
+        },
+        "inductive_motor": {
+          "n": 24,
+          "top1_accuracy": 1.0,
+          "accept_rate": 1.0,
+          "accepted_n": 24,
+          "accepted_accuracy": 1.0
+        },
+        "capacitive_nonlinear": {
+          "n": 12,
+          "top1_accuracy": 1.0,
+          "accept_rate": 1.0,
+          "accepted_n": 12,
+          "accepted_accuracy": 1.0
+        }
+      }
+    },
+    "i_noise_5": {
+      "all21": {
+        "n": 58,
+        "top1_accuracy": 0.6897,
+        "accept_rate": 1.0,
+        "accepted_n": 58,
+        "accepted_accuracy": 0.6897
+      },
+      "all21_all21test": {
+        "n": 42,
+        "top1_accuracy": 0.6667,
+        "accept_rate": 1.0,
+        "accepted_n": 42,
+        "accepted_accuracy": 0.6667
+      },
+      "all21_multiloadtest": {
+        "n": 16,
+        "top1_accuracy": 0.75,
+        "accept_rate": 1.0,
+        "accepted_n": 16,
+        "accepted_accuracy": 0.75
+      },
+      "multi_guard_all58": {
+        "n": 58,
+        "top1_accuracy": 0.5517,
+        "accept_rate": 0.3621,
+        "accepted_n": 21,
+        "accepted_accuracy": 0.9048
+      },
+      "multi_guard_in_scope": {
+        "n": 38,
+        "top1_accuracy": 0.8421,
+        "accept_rate": 0.5526,
+        "accepted_n": 21,
+        "accepted_accuracy": 0.9048
+      },
+      "multi_guard_out_scope": {
+        "n": 20,
+        "reject_rate": 1.0,
+        "accepted_n": 0
+      },
+      "multi_guard_accepted_accuracy": 0.9048,
+      "group_all21": {
+        "resistive_electric_heating": {
+          "n": 22,
+          "top1_accuracy": 0.2273,
+          "accept_rate": 1.0,
+          "accepted_n": 22,
+          "accepted_accuracy": 0.2273
+        },
+        "inductive_motor": {
+          "n": 24,
+          "top1_accuracy": 0.9583,
+          "accept_rate": 1.0,
+          "accepted_n": 24,
+          "accepted_accuracy": 0.9583
+        },
+        "capacitive_nonlinear": {
+          "n": 12,
+          "top1_accuracy": 1.0,
+          "accept_rate": 1.0,
+          "accepted_n": 12,
+          "accepted_accuracy": 1.0
+        }
+      }
+    },
+    "v_fluct_pm10": {
+      "all21": {
+        "n": 58,
+        "top1_accuracy": 0.9138,
+        "accept_rate": 1.0,
+        "accepted_n": 58,
+        "accepted_accuracy": 0.9138
+      },
+      "all21_all21test": {
+        "n": 42,
+        "top1_accuracy": 0.881,
+        "accept_rate": 1.0,
+        "accepted_n": 42,
+        "accepted_accuracy": 0.881
+      },
+      "all21_multiloadtest": {
+        "n": 16,
+        "top1_accuracy": 1.0,
+        "accept_rate": 1.0,
+        "accepted_n": 16,
+        "accepted_accuracy": 1.0
+      },
+      "multi_guard_all58": {
+        "n": 58,
+        "top1_accuracy": 0.569,
+        "accept_rate": 0.4483,
+        "accepted_n": 26,
+        "accepted_accuracy": 1.0
+      },
+      "multi_guard_in_scope": {
+        "n": 38,
+        "top1_accuracy": 0.8684,
+        "accept_rate": 0.6842,
+        "accepted_n": 26,
+        "accepted_accuracy": 1.0
+      },
+      "multi_guard_out_scope": {
+        "n": 20,
+        "reject_rate": 1.0,
+        "accepted_n": 0
+      },
+      "multi_guard_accepted_accuracy": 1.0,
+      "group_all21": {
+        "resistive_electric_heating": {
+          "n": 22,
+          "top1_accuracy": 0.8182,
+          "accept_rate": 1.0,
+          "accepted_n": 22,
+          "accepted_accuracy": 0.8182
+        },
+        "inductive_motor": {
+          "n": 24,
+          "top1_accuracy": 0.9583,
+          "accept_rate": 1.0,
+          "accepted_n": 24,
+          "accepted_accuracy": 0.9583
+        },
+        "capacitive_nonlinear": {
+          "n": 12,
+          "top1_accuracy": 1.0,
+          "accept_rate": 1.0,
+          "accepted_n": 12,
+          "accepted_accuracy": 1.0
+        }
+      }
+    },
+    "v_harm3_phys": {
+      "all21": {
+        "n": 58,
+        "top1_accuracy": 0.8103,
+        "accept_rate": 1.0,
+        "accepted_n": 58,
+        "accepted_accuracy": 0.8103
+      },
+      "all21_all21test": {
+        "n": 42,
+        "top1_accuracy": 0.8095,
+        "accept_rate": 1.0,
+        "accepted_n": 42,
+        "accepted_accuracy": 0.8095
+      },
+      "all21_multiloadtest": {
+        "n": 16,
+        "top1_accuracy": 0.8125,
+        "accept_rate": 1.0,
+        "accepted_n": 16,
+        "accepted_accuracy": 0.8125
+      },
+      "multi_guard_all58": {
+        "n": 58,
+        "top1_accuracy": 0.5172,
+        "accept_rate": 0.4655,
+        "accepted_n": 27,
+        "accepted_accuracy": 0.8148
+      },
+      "multi_guard_in_scope": {
+        "n": 38,
+        "top1_accuracy": 0.7895,
+        "accept_rate": 0.6053,
+        "accepted_n": 23,
+        "accepted_accuracy": 0.9565
+      },
+      "multi_guard_out_scope": {
+        "n": 20,
+        "reject_rate": 0.8,
+        "accepted_n": 4
+      },
+      "multi_guard_accepted_accuracy": 0.8148,
+      "group_all21": {
+        "resistive_electric_heating": {
+          "n": 22,
+          "top1_accuracy": 0.5455,
+          "accept_rate": 1.0,
+          "accepted_n": 22,
+          "accepted_accuracy": 0.5455
+        },
+        "inductive_motor": {
+          "n": 24,
+          "top1_accuracy": 0.9583,
+          "accept_rate": 1.0,
+          "accepted_n": 24,
+          "accepted_accuracy": 0.9583
+        },
+        "capacitive_nonlinear": {
+          "n": 12,
+          "top1_accuracy": 1.0,
+          "accept_rate": 1.0,
+          "accepted_n": 12,
+          "accepted_accuracy": 1.0
+        }
+      }
+    },
+    "v_harm5_phys": {
+      "all21": {
+        "n": 58,
+        "top1_accuracy": 0.8103,
+        "accept_rate": 1.0,
+        "accepted_n": 58,
+        "accepted_accuracy": 0.8103
+      },
+      "all21_all21test": {
+        "n": 42,
+        "top1_accuracy": 0.7857,
+        "accept_rate": 1.0,
+        "accepted_n": 42,
+        "accepted_accuracy": 0.7857
+      },
+      "all21_multiloadtest": {
+        "n": 16,
+        "top1_accuracy": 0.875,
+        "accept_rate": 1.0,
+        "accepted_n": 16,
+        "accepted_accuracy": 0.875
+      },
+      "multi_guard_all58": {
+        "n": 58,
+        "top1_accuracy": 0.5172,
+        "accept_rate": 0.431,
+        "accepted_n": 25,
+        "accepted_accuracy": 0.84
+      },
+      "multi_guard_in_scope": {
+        "n": 38,
+        "top1_accuracy": 0.7895,
+        "accept_rate": 0.5789,
+        "accepted_n": 22,
+        "accepted_accuracy": 0.9545
+      },
+      "multi_guard_out_scope": {
+        "n": 20,
+        "reject_rate": 0.85,
+        "accepted_n": 3
+      },
+      "multi_guard_accepted_accuracy": 0.84,
+      "group_all21": {
+        "resistive_electric_heating": {
+          "n": 22,
+          "top1_accuracy": 0.5455,
+          "accept_rate": 1.0,
+          "accepted_n": 22,
+          "accepted_accuracy": 0.5455
+        },
+        "inductive_motor": {
+          "n": 24,
+          "top1_accuracy": 0.9583,
+          "accept_rate": 1.0,
+          "accepted_n": 24,
+          "accepted_accuracy": 0.9583
+        },
+        "capacitive_nonlinear": {
+          "n": 12,
+          "top1_accuracy": 1.0,
+          "accept_rate": 1.0,
+          "accepted_n": 12,
+          "accepted_accuracy": 1.0
+        }
+      }
+    },
+    "v_harm3_vonly": {
+      "all21": {
+        "n": 58,
+        "top1_accuracy": 0.6897,
+        "accept_rate": 1.0,
+        "accepted_n": 58,
+        "accepted_accuracy": 0.6897
+      },
+      "all21_all21test": {
+        "n": 42,
+        "top1_accuracy": 0.6667,
+        "accept_rate": 1.0,
+        "accepted_n": 42,
+        "accepted_accuracy": 0.6667
+      },
+      "all21_multiloadtest": {
+        "n": 16,
+        "top1_accuracy": 0.75,
+        "accept_rate": 1.0,
+        "accepted_n": 16,
+        "accepted_accuracy": 0.75
+      },
+      "multi_guard_all58": {
+        "n": 58,
+        "top1_accuracy": 0.569,
+        "accept_rate": 0.4483,
+        "accepted_n": 26,
+        "accepted_accuracy": 0.9615
+      },
+      "multi_guard_in_scope": {
+        "n": 38,
+        "top1_accuracy": 0.8684,
+        "accept_rate": 0.6842,
+        "accepted_n": 26,
+        "accepted_accuracy": 0.9615
+      },
+      "multi_guard_out_scope": {
+        "n": 20,
+        "reject_rate": 1.0,
+        "accepted_n": 0
+      },
+      "multi_guard_accepted_accuracy": 0.9615,
+      "group_all21": {
+        "resistive_electric_heating": {
+          "n": 22,
+          "top1_accuracy": 0.2273,
+          "accept_rate": 1.0,
+          "accepted_n": 22,
+          "accepted_accuracy": 0.2273
+        },
+        "inductive_motor": {
+          "n": 24,
+          "top1_accuracy": 0.9583,
+          "accept_rate": 1.0,
+          "accepted_n": 24,
+          "accepted_accuracy": 0.9583
+        },
+        "capacitive_nonlinear": {
+          "n": 12,
+          "top1_accuracy": 1.0,
+          "accept_rate": 1.0,
+          "accepted_n": 12,
+          "accepted_accuracy": 1.0
+        }
+      }
+    },
+    "v_harm3_fluct_pm10": {
+      "all21": {
+        "n": 58,
+        "top1_accuracy": 0.8103,
+        "accept_rate": 1.0,
+        "accepted_n": 58,
+        "accepted_accuracy": 0.8103
+      },
+      "all21_all21test": {
+        "n": 42,
+        "top1_accuracy": 0.7857,
+        "accept_rate": 1.0,
+        "accepted_n": 42,
+        "accepted_accuracy": 0.7857
+      },
+      "all21_multiloadtest": {
+        "n": 16,
+        "top1_accuracy": 0.875,
+        "accept_rate": 1.0,
+        "accepted_n": 16,
+        "accepted_accuracy": 0.875
+      },
+      "multi_guard_all58": {
+        "n": 58,
+        "top1_accuracy": 0.5172,
+        "accept_rate": 0.4655,
+        "accepted_n": 27,
+        "accepted_accuracy": 0.8148
+      },
+      "multi_guard_in_scope": {
+        "n": 38,
+        "top1_accuracy": 0.7895,
+        "accept_rate": 0.6053,
+        "accepted_n": 23,
+        "accepted_accuracy": 0.9565
+      },
+      "multi_guard_out_scope": {
+        "n": 20,
+        "reject_rate": 0.8,
+        "accepted_n": 4
+      },
+      "multi_guard_accepted_accuracy": 0.8148,
+      "group_all21": {
+        "resistive_electric_heating": {
+          "n": 22,
+          "top1_accuracy": 0.5455,
+          "accept_rate": 1.0,
+          "accepted_n": 22,
+          "accepted_accuracy": 0.5455
+        },
+        "inductive_motor": {
+          "n": 24,
+          "top1_accuracy": 0.9583,
+          "accept_rate": 1.0,
+          "accepted_n": 24,
+          "accepted_accuracy": 0.9583
+        },
+        "capacitive_nonlinear": {
+          "n": 12,
+          "top1_accuracy": 1.0,
+          "accept_rate": 1.0,
+          "accepted_n": 12,
+          "accepted_accuracy": 1.0
+        }
+      }
+    },
+    "python_latency_ms_per_clip": {
+      "runs_ms": [
+        19.48,
+        13.64,
+        16.122
+      ],
+      "median_ms": 16.122,
+      "note": "27维特征提取 + all21 kNN + multiload kNN + phase20守门 单次总时延"
+    }
+  },
+  "duration_window_audit": {
+    "clip_window_length": {
+      "0.25s": {
+        "all21": {
+          "n": 58,
+          "top1_accuracy": 0.9483,
+          "accept_rate": 1.0,
+          "accepted_n": 58,
+          "accepted_accuracy": 0.9483
+        },
+        "multi_guard_all58": {
+          "n": 58,
+          "top1_accuracy": 0.5345,
+          "accept_rate": 0.3448,
+          "accepted_n": 20,
+          "accepted_accuracy": 0.85
+        }
+      },
+      "0.5s": {
+        "all21": {
+          "n": 58,
+          "top1_accuracy": 0.9655,
+          "accept_rate": 1.0,
+          "accepted_n": 58,
+          "accepted_accuracy": 0.9655
+        },
+        "multi_guard_all58": {
+          "n": 58,
+          "top1_accuracy": 0.6034,
+          "accept_rate": 0.3966,
+          "accepted_n": 23,
+          "accepted_accuracy": 1.0
+        }
+      },
+      "1.0s": {
+        "all21": {
+          "n": 58,
+          "top1_accuracy": 1.0,
+          "accept_rate": 1.0,
+          "accepted_n": 58,
+          "accepted_accuracy": 1.0
+        },
+        "multi_guard_all58": {
+          "n": 58,
+          "top1_accuracy": 0.569,
+          "accept_rate": 0.4483,
+          "accepted_n": 26,
+          "accepted_accuracy": 1.0
+        }
+      }
+    },
+    "long_raw_samples_active": {
+      "single_吹风机_157s.npz": {
+        "label": "吹风机",
+        "n_windows_total": 32,
+        "n_active_p20": 25,
+        "top1_active": 0.92,
+        "pred_distribution": {
+          "冰箱": 2,
+          "吹风机": 23
+        }
+      },
+      "single_空气炸锅_145s.npz": {
+        "label": "空气炸锅",
+        "n_windows_total": 29,
+        "n_active_p20": 24,
+        "top1_active": 1.0,
+        "pred_distribution": {
+          "空气炸锅": 24
+        }
+      },
+      "single_LED3_13s.npz": {
+        "label": "LED照明",
+        "n_windows_total": 3,
+        "n_active_p20": 1,
+        "top1_active": 1.0,
+        "pred_distribution": {
+          "LED照明": 1
+        }
+      }
+    }
+  },
+  "new_batch_20261113": {
+    "available": true,
+    "source": "F:\\Project\\NILM\\Data\\20261113_SingleLoadNew",
+    "n_windows": 59,
+    "all21": {
+      "n": 59,
+      "top1_accuracy": 0.9322,
+      "accept_rate": 0.9661,
+      "accepted_n": 57,
+      "accepted_accuracy": 0.9649
+    },
+    "all21_active_p20": {
+      "n": 56,
+      "top1_accuracy": 0.9643,
+      "accept_rate": 0.9821,
+      "accepted_n": 55,
+      "accepted_accuracy": 0.9818
+    },
+    "multi_guard_in_scope": {
+      "n": 31,
+      "top1_accuracy": 0.6452,
+      "accept_rate": 0.0968,
+      "accepted_n": 3,
+      "accepted_accuracy": 1.0
+    },
+    "multi_guard_out_scope": {
+      "n": 28,
+      "reject_rate": 1.0,
+      "accepted_n": 0
+    },
+    "per_class_all21": {
+      "LED照明": {
+        "n": 3,
+        "top1_accuracy": 1.0,
+        "accept_rate": 1.0,
+        "accepted_n": 3,
+        "accepted_accuracy": 1.0
+      },
+      "吸尘器": {
+        "n": 3,
+        "top1_accuracy": 1.0,
+        "accept_rate": 1.0,
+        "accepted_n": 3,
+        "accepted_accuracy": 1.0
+      },
+      "吹风机": {
+        "n": 3,
+        "top1_accuracy": 1.0,
+        "accept_rate": 1.0,
+        "accepted_n": 3,
+        "accepted_accuracy": 1.0
+      },
+      "微波炉": {
+        "n": 3,
+        "top1_accuracy": 1.0,
+        "accept_rate": 1.0,
+        "accepted_n": 3,
+        "accepted_accuracy": 1.0
+      },
+      "抽油烟机": {
+        "n": 3,
+        "top1_accuracy": 0.6667,
+        "accept_rate": 1.0,
+        "accepted_n": 3,
+        "accepted_accuracy": 0.6667
+      },
+      "洗碗机": {
+        "n": 4,
+        "top1_accuracy": 0.75,
+        "accept_rate": 1.0,
+        "accepted_n": 4,
+        "accepted_accuracy": 0.75
+      },
+      "洗衣机": {
+        "n": 4,
+        "top1_accuracy": 1.0,
+        "accept_rate": 1.0,
+        "accepted_n": 4,
+        "accepted_accuracy": 1.0
+      },
+      "烘干机": {
+        "n": 3,
+        "top1_accuracy": 1.0,
+        "accept_rate": 1.0,
+        "accepted_n": 3,
+        "accepted_accuracy": 1.0
+      },
+      "烤箱": {
+        "n": 3,
+        "top1_accuracy": 1.0,
+        "accept_rate": 1.0,
+        "accepted_n": 3,
+        "accepted_accuracy": 1.0
+      },
+      "烧水壶": {
+        "n": 3,
+        "top1_accuracy": 1.0,
+        "accept_rate": 1.0,
+        "accepted_n": 3,
+        "accepted_accuracy": 1.0
+      },
+      "电压力锅": {
+        "n": 3,
+        "top1_accuracy": 0.3333,
+        "accept_rate": 0.3333,
+        "accepted_n": 1,
+        "accepted_accuracy": 1.0
+      },
+      "电取暖器": {
+        "n": 3,
+        "top1_accuracy": 1.0,
+        "accept_rate": 1.0,
+        "accepted_n": 3,
+        "accepted_accuracy": 1.0
+      },
+      "电磁炉": {
+        "n": 3,
+        "top1_accuracy": 1.0,
+        "accept_rate": 1.0,
+        "accepted_n": 3,
+        "accepted_accuracy": 1.0
+      },
+      "电视": {
+        "n": 3,
+        "top1_accuracy": 1.0,
+        "accept_rate": 1.0,
+        "accepted_n": 3,
+        "accepted_accuracy": 1.0
+      },
+      "电风扇": {
+        "n": 3,
+        "top1_accuracy": 1.0,
+        "accept_rate": 1.0,
+        "accepted_n": 3,
+        "accepted_accuracy": 1.0
+      },
+      "电饭煲": {
+        "n": 3,
+        "top1_accuracy": 1.0,
+        "accept_rate": 1.0,
+        "accepted_n": 3,
+        "accepted_accuracy": 1.0
+      },
+      "空气炸锅": {
+        "n": 3,
+        "top1_accuracy": 1.0,
+        "accept_rate": 1.0,
+        "accepted_n": 3,
+        "accepted_accuracy": 1.0
+      },
+      "空调": {
+        "n": 3,
+        "top1_accuracy": 1.0,
+        "accept_rate": 1.0,
+        "accepted_n": 3,
+        "accepted_accuracy": 1.0
+      },
+      "跑步机": {
+        "n": 3,
+        "top1_accuracy": 1.0,
+        "accept_rate": 1.0,
+        "accepted_n": 3,
+        "accepted_accuracy": 1.0
+      }
+    },
+    "rows": [
+      {
+        "label": "电视",
+        "channel": 1,
+        "t": 1794547935.0,
+        "time": "13:32:15",
+        "v_rms": 234.53,
+        "i_rms": 0.293,
+        "p_w": 40.5,
+        "all21_pred": "电视",
+        "all21_accept": true,
+        "multi_pred": "电视",
+        "multi_accept": false,
+        "in_multi_scope": true
+      },
+      {
+        "label": "电视",
+        "channel": 1,
+        "t": 1794547945.0,
+        "time": "13:32:25",
+        "v_rms": 234.29,
+        "i_rms": 0.294,
+        "p_w": 41.4,
+        "all21_pred": "电视",
+        "all21_accept": true,
+        "multi_pred": "电视",
+        "multi_accept": false,
+        "in_multi_scope": true
+      },
+      {
+        "label": "电视",
+        "channel": 1,
+        "t": 1794547955.0,
+        "time": "13:32:35",
+        "v_rms": 234.52,
+        "i_rms": 0.298,
+        "p_w": 41.6,
+        "all21_pred": "电视",
+        "all21_accept": true,
+        "multi_pred": "电视",
+        "multi_accept": false,
+        "in_multi_scope": true
+      },
+      {
+        "label": "吸尘器",
+        "channel": 1,
+        "t": 1794548085.0,
+        "time": "13:34:45",
+        "v_rms": 233.66,
+        "i_rms": 2.823,
+        "p_w": 644.6,
+        "all21_pred": "吸尘器",
+        "all21_accept": true,
+        "multi_pred": "吸尘器",
+        "multi_accept": false,
+        "in_multi_scope": true
+      },
+      {
+        "label": "吸尘器",
+        "channel": 1,
+        "t": 1794548105.0,
+        "time": "13:35:05",
+        "v_rms": 233.65,
+        "i_rms": 2.808,
+        "p_w": 641.4,
+        "all21_pred": "吸尘器",
+        "all21_accept": true,
+        "multi_pred": "吸尘器",
+        "multi_accept": false,
+        "in_multi_scope": true
+      },
+      {
+        "label": "吸尘器",
+        "channel": 1,
+        "t": 1794548125.0,
+        "time": "13:35:25",
+        "v_rms": 233.54,
+        "i_rms": 2.798,
+        "p_w": 638.8,
+        "all21_pred": "吸尘器",
+        "all21_accept": true,
+        "multi_pred": "吸尘器",
+        "multi_accept": false,
+        "in_multi_scope": true
+      },
+      {
+        "label": "电取暖器",
+        "channel": 1,
+        "t": 1794548255.0,
+        "time": "13:37:35",
+        "v_rms": 232.16,
+        "i_rms": 10.231,
+        "p_w": 2375.3,
+        "all21_pred": "电取暖器",
+        "all21_accept": true,
+        "multi_pred": "电饭煲",
+        "multi_accept": false,
+        "in_multi_scope": true
+      },
+      {
+        "label": "电取暖器",
+        "channel": 1,
+        "t": 1794548280.0,
+        "time": "13:38:00",
+        "v_rms": 232.65,
+        "i_rms": 10.225,
+        "p_w": 2378.8,
+        "all21_pred": "电取暖器",
+        "all21_accept": true,
+        "multi_pred": "电饭煲",
+        "multi_accept": false,
+        "in_multi_scope": true
+      },
+      {
+        "label": "电取暖器",
+        "channel": 1,
+        "t": 1794548305.0,
+        "time": "13:38:25",
+        "v_rms": 232.5,
+        "i_rms": 10.206,
+        "p_w": 2373.0,
+        "all21_pred": "电取暖器",
+        "all21_accept": true,
+        "multi_pred": "电饭煲",
+        "multi_accept": false,
+        "in_multi_scope": true
+      },
+      {
+        "label": "电风扇",
+        "channel": 1,
+        "t": 1794548375.0,
+        "time": "13:39:35",
+        "v_rms": 235.23,
+        "i_rms": 0.164,
+        "p_w": 37.1,
+        "all21_pred": "电风扇",
+        "all21_accept": true,
+        "multi_pred": "抽油烟机",
+        "multi_accept": false,
+        "in_multi_scope": true
+      },
+      {
+        "label": "电风扇",
+        "channel": 1,
+        "t": 1794548400.0,
+        "time": "13:40:00",
+        "v_rms": 235.16,
+        "i_rms": 0.164,
+        "p_w": 37.0,
+        "all21_pred": "电风扇",
+        "all21_accept": true,
+        "multi_pred": "电风扇",
+        "multi_accept": false,
+        "in_multi_scope": true
+      },
+      {
+        "label": "电风扇",
+        "channel": 1,
+        "t": 1794548425.0,
+        "time": "13:40:25",
+        "v_rms": 235.14,
+        "i_rms": 0.164,
+        "p_w": 36.9,
+        "all21_pred": "电风扇",
+        "all21_accept": true,
+        "multi_pred": "电风扇",
+        "multi_accept": false,
+        "in_multi_scope": true
+      },
+      {
+        "label": "跑步机",
+        "channel": 1,
+        "t": 1794548575.0,
+        "time": "13:42:55",
+        "v_rms": 234.71,
+        "i_rms": 0.758,
+        "p_w": 77.6,
+        "all21_pred": "跑步机",
+        "all21_accept": true,
+        "multi_pred": "电视",
+        "multi_accept": false,
+        "in_multi_scope": false
+      },
+      {
+        "label": "跑步机",
+        "channel": 1,
+        "t": 1794548595.0,
+        "time": "13:43:15",
+        "v_rms": 234.65,
+        "i_rms": 0.763,
+        "p_w": 78.8,
+        "all21_pred": "跑步机",
+        "all21_accept": true,
+        "multi_pred": "电视",
+        "multi_accept": false,
+        "in_multi_scope": false
+      },
+      {
+        "label": "跑步机",
+        "channel": 1,
+        "t": 1794548615.0,
+        "time": "13:43:35",
+        "v_rms": 234.74,
+        "i_rms": 0.76,
+        "p_w": 78.7,
+        "all21_pred": "跑步机",
+        "all21_accept": true,
+        "multi_pred": "电视",
+        "multi_accept": false,
+        "in_multi_scope": false
+      },
+      {
+        "label": "抽油烟机",
+        "channel": 2,
+        "t": 1794548675.0,
+        "time": "13:44:35",
+        "v_rms": 232.97,
+        "i_rms": 0.406,
+        "p_w": 1.7,
+        "all21_pred": "洗碗机",
+        "all21_accept": true,
+        "multi_pred": "空调",
+        "multi_accept": false,
+        "in_multi_scope": true
+      },
+      {
+        "label": "抽油烟机",
+        "channel": 2,
+        "t": 1794548700.0,
+        "time": "13:45:00",
+        "v_rms": 232.8,
+        "i_rms": 0.96,
+        "p_w": 217.9,
+        "all21_pred": "抽油烟机",
+        "all21_accept": true,
+        "multi_pred": "抽油烟机",
+        "multi_accept": true,
+        "in_multi_scope": true
+      },
+      {
+        "label": "抽油烟机",
+        "channel": 2,
+        "t": 1794548725.0,
+        "time": "13:45:25",
+        "v_rms": 233.02,
+        "i_rms": 0.959,
+        "p_w": 217.1,
+        "all21_pred": "抽油烟机",
+        "all21_accept": true,
+        "multi_pred": "抽油烟机",
+        "multi_accept": true,
+        "in_multi_scope": true
+      },
+      {
+        "label": "空气炸锅",
+        "channel": 2,
+        "t": 1794548855.0,
+        "time": "13:47:35",
+        "v_rms": 231.64,
+        "i_rms": 7.276,
+        "p_w": 1684.1,
+        "all21_pred": "空气炸锅",
+        "all21_accept": true,
+        "multi_pred": "吹风机",
+        "multi_accept": false,
+        "in_multi_scope": false
+      },
+      {
+        "label": "空气炸锅",
+        "channel": 2,
+        "t": 1794548880.0,
+        "time": "13:48:00",
+        "v_rms": 231.76,
+        "i_rms": 7.21,
+        "p_w": 1669.7,
+        "all21_pred": "空气炸锅",
+        "all21_accept": true,
+        "multi_pred": "吹风机",
+        "multi_accept": false,
+        "in_multi_scope": false
+      },
+      {
+        "label": "空气炸锅",
+        "channel": 2,
+        "t": 1794548905.0,
+        "time": "13:48:25",
+        "v_rms": 231.64,
+        "i_rms": 7.177,
+        "p_w": 1661.2,
+        "all21_pred": "空气炸锅",
+        "all21_accept": true,
+        "multi_pred": "吹风机",
+        "multi_accept": false,
+        "in_multi_scope": false
+      },
+      {
+        "label": "电磁炉",
+        "channel": 2,
+        "t": 1794548975.0,
+        "time": "13:49:35",
+        "v_rms": 231.75,
+        "i_rms": 8.255,
+        "p_w": 1892.0,
+        "all21_pred": "电磁炉",
+        "all21_accept": true,
+        "multi_pred": "吹风机",
+        "multi_accept": false,
+        "in_multi_scope": false
+      },
+      {
+        "label": "电磁炉",
+        "channel": 2,
+        "t": 1794549000.0,
+        "time": "13:50:00",
+        "v_rms": 232.03,
+        "i_rms": 8.292,
+        "p_w": 1902.9,
+        "all21_pred": "电磁炉",
+        "all21_accept": true,
+        "multi_pred": "抽油烟机",
+        "multi_accept": false,
+        "in_multi_scope": false
+      },
+      {
+        "label": "电磁炉",
+        "channel": 2,
+        "t": 1794549025.0,
+        "time": "13:50:25",
+        "v_rms": 232.37,
+        "i_rms": 8.184,
+        "p_w": 1879.7,
+        "all21_pred": "电磁炉",
+        "all21_accept": true,
+        "multi_pred": "抽油烟机",
+        "multi_accept": false,
+        "in_multi_scope": false
+      },
+      {
+        "label": "LED照明",
+        "channel": 3,
+        "t": 1794549090.0,
+        "time": "13:51:30",
+        "v_rms": 233.93,
+        "i_rms": 0.17,
+        "p_w": 26.4,
+        "all21_pred": "LED照明",
+        "all21_accept": true,
+        "multi_pred": "LED照明",
+        "multi_accept": false,
+        "in_multi_scope": true
+      },
+      {
+        "label": "LED照明",
+        "channel": 3,
+        "t": 1794549092.5,
+        "time": "13:51:32",
+        "v_rms": 233.98,
+        "i_rms": 0.17,
+        "p_w": 26.4,
+        "all21_pred": "LED照明",
+        "all21_accept": true,
+        "multi_pred": "LED照明",
+        "multi_accept": false,
+        "in_multi_scope": true
+      },
+      {
+        "label": "LED照明",
+        "channel": 3,
+        "t": 1794549095.0,
+        "time": "13:51:35",
+        "v_rms": 233.99,
+        "i_rms": 0.17,
+        "p_w": 26.4,
+        "all21_pred": "LED照明",
+        "all21_accept": true,
+        "multi_pred": "LED照明",
+        "multi_accept": false,
+        "in_multi_scope": true
+      },
+      {
+        "label": "洗衣机",
+        "channel": 4,
+        "t": 1794549508.8,
+        "time": "13:58:28",
+        "v_rms": 235.22,
+        "i_rms": 1.454,
+        "p_w": 323.6,
+        "all21_pred": "洗衣机",
+        "all21_accept": true,
+        "multi_pred": "洗衣机",
+        "multi_accept": false,
+        "in_multi_scope": true
+      },
+      {
+        "label": "洗衣机",
+        "channel": 4,
+        "t": 1794549949.6,
+        "time": "14:05:49",
+        "v_rms": 235.23,
+        "i_rms": 2.339,
+        "p_w": 496.2,
+        "all21_pred": "洗衣机",
+        "all21_accept": true,
+        "multi_pred": "洗衣机",
+        "multi_accept": false,
+        "in_multi_scope": true
+      },
+      {
+        "label": "洗衣机",
+        "channel": 4,
+        "t": 1794550390.4,
+        "time": "14:13:10",
+        "v_rms": 234.57,
+        "i_rms": 1.441,
+        "p_w": 321.8,
+        "all21_pred": "洗衣机",
+        "all21_accept": true,
+        "multi_pred": "洗衣机",
+        "multi_accept": false,
+        "in_multi_scope": true
+      },
+      {
+        "label": "洗衣机",
+        "channel": 4,
+        "t": 1794550831.2,
+        "time": "14:20:31",
+        "v_rms": 234.86,
+        "i_rms": 2.609,
+        "p_w": 558.0,
+        "all21_pred": "洗衣机",
+        "all21_accept": true,
+        "multi_pred": "洗衣机",
+        "multi_accept": false,
+        "in_multi_scope": true
+      },
+      {
+        "label": "吹风机",
+        "channel": 4,
+        "t": 1794551255.0,
+        "time": "14:27:35",
+        "v_rms": 233.02,
+        "i_rms": 8.316,
+        "p_w": 1937.8,
+        "all21_pred": "吹风机",
+        "all21_accept": true,
+        "multi_pred": "吹风机",
+        "multi_accept": false,
+        "in_multi_scope": true
+      },
+      {
+        "label": "吹风机",
+        "channel": 4,
+        "t": 1794551280.0,
+        "time": "14:28:00",
+        "v_rms": 232.61,
+        "i_rms": 8.301,
+        "p_w": 1930.8,
+        "all21_pred": "吹风机",
+        "all21_accept": true,
+        "multi_pred": "吹风机",
+        "multi_accept": true,
+        "in_multi_scope": true
+      },
+      {
+        "label": "吹风机",
+        "channel": 4,
+        "t": 1794551305.0,
+        "time": "14:28:25",
+        "v_rms": 233.29,
+        "i_rms": 8.326,
+        "p_w": 1942.2,
+        "all21_pred": "吹风机",
+        "all21_accept": true,
+        "multi_pred": "吹风机",
+        "multi_accept": false,
+        "in_multi_scope": true
+      },
+      {
+        "label": "烘干机",
+        "channel": 4,
+        "t": 1794551375.0,
+        "time": "14:29:35",
+        "v_rms": 233.8,
+        "i_rms": 3.37,
+        "p_w": 778.9,
+        "all21_pred": "烘干机",
+        "all21_accept": true,
+        "multi_pred": "吸尘器",
+        "multi_accept": false,
+        "in_multi_scope": false
+      },
+      {
+        "label": "烘干机",
+        "channel": 4,
+        "t": 1794551400.0,
+        "time": "14:30:00",
+        "v_rms": 233.9,
+        "i_rms": 3.302,
+        "p_w": 763.3,
+        "all21_pred": "烘干机",
+        "all21_accept": true,
+        "multi_pred": "吸尘器",
+        "multi_accept": false,
+        "in_multi_scope": false
+      },
+      {
+        "label": "烘干机",
+        "channel": 4,
+        "t": 1794551425.0,
+        "time": "14:30:25",
+        "v_rms": 233.74,
+        "i_rms": 3.287,
+        "p_w": 759.2,
+        "all21_pred": "烘干机",
+        "all21_accept": true,
+        "multi_pred": "吸尘器",
+        "multi_accept": false,
+        "in_multi_scope": false
+      },
+      {
+        "label": "空调",
+        "channel": 5,
+        "t": 1794551496.8,
+        "time": "14:31:36",
+        "v_rms": 233.45,
+        "i_rms": 2.071,
+        "p_w": 244.9,
+        "all21_pred": "空调",
+        "all21_accept": true,
+        "multi_pred": "电视",
+        "multi_accept": false,
+        "in_multi_scope": true
+      },
+      {
+        "label": "空调",
+        "channel": 5,
+        "t": 1794551550.0,
+        "time": "14:32:30",
+        "v_rms": 233.41,
+        "i_rms": 3.133,
+        "p_w": 370.2,
+        "all21_pred": "空调",
+        "all21_accept": true,
+        "multi_pred": "电视",
+        "multi_accept": false,
+        "in_multi_scope": true
+      },
+      {
+        "label": "空调",
+        "channel": 5,
+        "t": 1794551603.2,
+        "time": "14:33:23",
+        "v_rms": 232.93,
+        "i_rms": 2.1,
+        "p_w": 449.4,
+        "all21_pred": "空调",
+        "all21_accept": true,
+        "multi_pred": "吸尘器",
+        "multi_accept": false,
+        "in_multi_scope": true
+      },
+      {
+        "label": "微波炉",
+        "channel": 6,
+        "t": 1794551735.0,
+        "time": "14:35:35",
+        "v_rms": 232.76,
+        "i_rms": 6.326,
+        "p_w": 1316.3,
+        "all21_pred": "微波炉",
+        "all21_accept": true,
+        "multi_pred": "洗衣机",
+        "multi_accept": false,
+        "in_multi_scope": false
+      },
+      {
+        "label": "微波炉",
+        "channel": 6,
+        "t": 1794551760.0,
+        "time": "14:36:00",
+        "v_rms": 232.91,
+        "i_rms": 6.284,
+        "p_w": 1311.3,
+        "all21_pred": "微波炉",
+        "all21_accept": true,
+        "multi_pred": "洗衣机",
+        "multi_accept": false,
+        "in_multi_scope": false
+      },
+      {
+        "label": "微波炉",
+        "channel": 6,
+        "t": 1794551785.0,
+        "time": "14:36:25",
+        "v_rms": 232.95,
+        "i_rms": 6.236,
+        "p_w": 1306.3,
+        "all21_pred": "微波炉",
+        "all21_accept": true,
+        "multi_pred": "洗衣机",
+        "multi_accept": false,
+        "in_multi_scope": false
+      },
+      {
+        "label": "电压力锅",
+        "channel": 6,
+        "t": 1794551915.0,
+        "time": "14:38:35",
+        "v_rms": 233.09,
+        "i_rms": 4.44,
+        "p_w": 1035.0,
+        "all21_pred": "电压力锅",
+        "all21_accept": true,
+        "multi_pred": "吹风机",
+        "multi_accept": false,
+        "in_multi_scope": false
+      },
+      {
+        "label": "电压力锅",
+        "channel": 6,
+        "t": 1794551940.0,
+        "time": "14:39:00",
+        "v_rms": 234.05,
+        "i_rms": 2.853,
+        "p_w": 429.0,
+        "all21_pred": "冰箱",
+        "all21_accept": false,
+        "multi_pred": "冰箱",
+        "multi_accept": false,
+        "in_multi_scope": false
+      },
+      {
+        "label": "电压力锅",
+        "channel": 6,
+        "t": 1794551965.0,
+        "time": "14:39:25",
+        "v_rms": 234.35,
+        "i_rms": 0.035,
+        "p_w": 3.4,
+        "all21_pred": "LED照明",
+        "all21_accept": false,
+        "multi_pred": "电视",
+        "multi_accept": false,
+        "in_multi_scope": false
+      },
+      {
+        "label": "烤箱",
+        "channel": 6,
+        "t": 1794552045.0,
+        "time": "14:40:45",
+        "v_rms": 231.98,
+        "i_rms": 8.884,
+        "p_w": 2060.9,
+        "all21_pred": "烤箱",
+        "all21_accept": true,
+        "multi_pred": "吹风机",
+        "multi_accept": false,
+        "in_multi_scope": false
+      },
+      {
+        "label": "烤箱",
+        "channel": 6,
+        "t": 1794552065.0,
+        "time": "14:41:05",
+        "v_rms": 232.41,
+        "i_rms": 8.855,
+        "p_w": 2057.9,
+        "all21_pred": "烤箱",
+        "all21_accept": true,
+        "multi_pred": "吹风机",
+        "multi_accept": false,
+        "in_multi_scope": false
+      },
+      {
+        "label": "烤箱",
+        "channel": 6,
+        "t": 1794552085.0,
+        "time": "14:41:25",
+        "v_rms": 232.01,
+        "i_rms": 8.778,
+        "p_w": 2036.6,
+        "all21_pred": "烤箱",
+        "all21_accept": true,
+        "multi_pred": "吹风机",
+        "multi_accept": false,
+        "in_multi_scope": false
+      },
+      {
+        "label": "烧水壶",
+        "channel": 6,
+        "t": 1794552165.6,
+        "time": "14:42:45",
+        "v_rms": 232.47,
+        "i_rms": 7.293,
+        "p_w": 1695.4,
+        "all21_pred": "烧水壶",
+        "all21_accept": true,
+        "multi_pred": "吹风机",
+        "multi_accept": false,
+        "in_multi_scope": false
+      },
+      {
+        "label": "烧水壶",
+        "channel": 6,
+        "t": 1794552215.0,
+        "time": "14:43:35",
+        "v_rms": 232.19,
+        "i_rms": 7.274,
+        "p_w": 1688.9,
+        "all21_pred": "烧水壶",
+        "all21_accept": true,
+        "multi_pred": "吹风机",
+        "multi_accept": false,
+        "in_multi_scope": false
+      },
+      {
+        "label": "烧水壶",
+        "channel": 6,
+        "t": 1794552264.4,
+        "time": "14:44:24",
+        "v_rms": 232.43,
+        "i_rms": 7.28,
+        "p_w": 1692.0,
+        "all21_pred": "烧水壶",
+        "all21_accept": true,
+        "multi_pred": "吹风机",
+        "multi_accept": false,
+        "in_multi_scope": false
+      },
+      {
+        "label": "洗碗机",
+        "channel": 6,
+        "t": 1794552630.0,
+        "time": "14:50:30",
+        "v_rms": 232.32,
+        "i_rms": 6.467,
+        "p_w": 1501.5,
+        "all21_pred": "洗碗机",
+        "all21_accept": true,
+        "multi_pred": "吹风机",
+        "multi_accept": false,
+        "in_multi_scope": false
+      },
+      {
+        "label": "洗碗机",
+        "channel": 6,
+        "t": 1794553010.0,
+        "time": "14:56:50",
+        "v_rms": 233.73,
+        "i_rms": 0.32,
+        "p_w": 50.0,
+        "all21_pred": "洗碗机",
+        "all21_accept": true,
+        "multi_pred": "洗衣机",
+        "multi_accept": false,
+        "in_multi_scope": false
+      },
+      {
+        "label": "洗碗机",
+        "channel": 6,
+        "t": 1794553390.0,
+        "time": "15:03:10",
+        "v_rms": 233.12,
+        "i_rms": 0.243,
+        "p_w": 24.0,
+        "all21_pred": "电饭煲",
+        "all21_accept": true,
+        "multi_pred": "冰箱",
+        "multi_accept": false,
+        "in_multi_scope": false
+      },
+      {
+        "label": "洗碗机",
+        "channel": 6,
+        "t": 1794553770.0,
+        "time": "15:09:30",
+        "v_rms": 233.09,
+        "i_rms": 0.057,
+        "p_w": 10.1,
+        "all21_pred": "洗碗机",
+        "all21_accept": true,
+        "multi_pred": "洗衣机",
+        "multi_accept": false,
+        "in_multi_scope": false
+      },
+      {
+        "label": "电饭煲",
+        "channel": 6,
+        "t": 1794554194.8,
+        "time": "15:16:34",
+        "v_rms": 231.7,
+        "i_rms": 3.754,
+        "p_w": 869.9,
+        "all21_pred": "电饭煲",
+        "all21_accept": true,
+        "multi_pred": "吹风机",
+        "multi_accept": false,
+        "in_multi_scope": true
+      },
+      {
+        "label": "电饭煲",
+        "channel": 6,
+        "t": 1794554400.0,
+        "time": "15:20:00",
+        "v_rms": 232.02,
+        "i_rms": 3.731,
+        "p_w": 865.5,
+        "all21_pred": "电饭煲",
+        "all21_accept": true,
+        "multi_pred": "吹风机",
+        "multi_accept": false,
+        "in_multi_scope": true
+      },
+      {
+        "label": "电饭煲",
+        "channel": 6,
+        "t": 1794554605.2,
+        "time": "15:23:25",
+        "v_rms": 232.96,
+        "i_rms": 3.74,
+        "p_w": 871.3,
+        "all21_pred": "电饭煲",
+        "all21_accept": true,
+        "multi_pred": "吹风机",
+        "multi_accept": false,
+        "in_multi_scope": true
+      }
+    ]
+  },
+  "references": {
+    "train_test": {
+      "feature_set": "compact",
+      "datasets": {
+        "steady_all21_compact": {
+          "val_acc": 0.984375,
+          "test_acc": 0.996875,
+          "group_cv_mean": 0.6118,
+          "group_cv_std": 0.1543,
+          "open_threshold": -1.7317470031826452,
+          "selected_features": [
+            "logQ",
+            "q_over_s",
+            "form_i",
+            "h3_ratio",
+            "h5_ratio",
+            "h7_ratio",
+            "h9_ratio",
+            "h11_ratio",
+            "h13_ratio",
+            "h15_ratio",
+            "thd_i",
+            "zero_frac",
+            "conduction_angle",
+            "vi_q1",
+            "vi_q2",
+            "vi_q3"
+          ]
+        },
+        "steady_multiload_compact": {
+          "val_acc": 1.0,
+          "test_acc": 1.0,
+          "group_cv_mean": 0.9606,
+          "group_cv_std": 0.039,
+          "open_threshold": -0.2913194151238597,
+          "selected_features": [
+            "pf",
+            "abs_pf",
+            "h3_ratio",
+            "h5_ratio",
+            "h7_ratio",
+            "h9_ratio",
+            "h11_ratio",
+            "h13_ratio",
+            "thd_i",
+            "zero_frac",
+            "conduction_angle",
+            "vi_major",
+            "vi_q1",
+            "vi_q2",
+            "vi_q3",
+            "vi_q4"
+          ]
+        },
+        "steady_all21_phase27": {
+          "val_acc": 0.96875,
+          "test_acc": 0.978125,
+          "group_cv_mean": 0.6219,
+          "group_cv_std": 0.1655,
+          "open_threshold": -2.616077296499374,
+          "selected_features": [
+            "logQ",
+            "q_over_s",
+            "form_i",
+            "h3_ratio",
+            "h5_ratio",
+            "h7_ratio",
+            "h9_ratio",
+            "h11_ratio",
+            "h13_ratio",
+            "h15_ratio",
+            "thd_i",
+            "zero_frac",
+            "conduction_angle",
+            "vi_q1",
+            "vi_q2",
+            "h2_cos",
+            "h3_cos",
+            "h3_sin",
+            "vi_minor",
+            "vi_aspect"
+          ]
+        },
+        "steady_multiload_phase27": {
+          "val_acc": 0.994737,
+          "test_acc": 1.0,
+          "group_cv_mean": 0.9523,
+          "group_cv_std": 0.0372,
+          "open_threshold": -0.4185208877177014,
+          "selected_features": [
+            "pf",
+            "abs_pf",
+            "form_i",
+            "h3_ratio",
+            "h5_ratio",
+            "h7_ratio",
+            "h9_ratio",
+            "h11_ratio",
+            "h13_ratio",
+            "thd_i",
+            "zero_frac",
+            "conduction_angle",
+            "vi_major",
+            "vi_q1",
+            "vi_q2",
+            "vi_q3",
+            "vi_q4",
+            "h2_cos",
+            "h5_sin",
+            "vi_aspect"
+          ]
+        }
+      }
+    },
+    "generalization": {
+      "nested_cv_multiload_fixed": {
+        "k": 5,
+        "topk": 30,
+        "outer_acc_mean": 0.9384,
+        "outer_acc_std": 0.0479,
+        "outer_acc_min": 0.883,
+        "per_fold": [
+          0.906,
+          0.883,
+          0.9955,
+          0.9114,
+          0.9962
+        ]
+      },
+      "nested_cv_multiload_nested": {
+        "outer_acc_mean": 0.9367,
+        "outer_acc_std": 0.0513,
+        "outer_acc_min": 0.883
+      },
+      "nested_cv_all21_fixed": {
+        "k": 5,
+        "topk": 30,
+        "outer_acc_mean": 0.633,
+        "outer_acc_std": 0.1224,
+        "outer_acc_min": 0.4976,
+        "per_fold": [
+          0.4976,
+          0.6742,
+          0.5,
+          0.822,
+          0.6713
+        ]
+      },
+      "nested_cv_all21_nested": {
+        "outer_acc_mean": 0.629,
+        "outer_acc_std": 0.1426,
+        "outer_acc_min": 0.3909
+      },
+      "noise_robustness_multi": {
+        "noise_levels": [
+          0.0,
+          0.05,
+          0.1,
+          0.15
+        ],
+        "aug_mode": "训练集追加 σ=5%/10% 高斯抖动副本各 1 份",
+        "baseline": {
+          "clean": {
+            "acc_mean": 0.9384,
+            "acc_std": 0.0479
+          },
+          "noise_5%": {
+            "acc_mean": 0.9194,
+            "acc_std": 0.0571
+          },
+          "noise_10%": {
+            "acc_mean": 0.9099,
+            "acc_std": 0.0531
+          },
+          "noise_15%": {
+            "acc_mean": 0.8991,
+            "acc_std": 0.057
+          }
+        },
+        "augmented": {
+          "clean": {
+            "acc_mean": 0.9384,
+            "acc_std": 0.0479
+          },
+          "noise_5%": {
+            "acc_mean": 0.9202,
+            "acc_std": 0.057
+          },
+          "noise_10%": {
+            "acc_mean": 0.9089,
+            "acc_std": 0.0575
+          },
+          "noise_15%": {
+            "acc_mean": 0.8983,
+            "acc_std": 0.061
+          }
+        }
+      },
+      "leave_session_multi": {
+        "per_session": {
+          "AM": {
+            "n": 482,
+            "acc_micro": 0.3527,
+            "closed_set_acc": 1.0,
+            "n_seen": 170,
+            "n_unseen": 312
+          },
+          "PM_batch1": {
+            "n": 655,
+            "acc_micro": 0.5298,
+            "closed_set_acc": 0.9971,
+            "n_seen": 348,
+            "n_unseen": 307
+          },
+          "PM_batch2": {
+            "n": 6,
+            "skipped": true
+          }
+        },
+        "acc_micro": 0.4547,
+        "closed_set_acc": 0.9981
+      }
+    },
+    "open_set_enroll": {
+      "folds": {
+        "AM": {
+          "open_set_before": {
+            "closed_set_acc_before": 1.0,
+            "full_sample_acc_before": 0.3527,
+            "auroc_knn": 0.9665,
+            "known_accept_rate_at_thr": 0.9118,
+            "unknown_reject_rate_at_thr": 0.8237
+          },
+          "curves": {
+            "0": {
+              "acc": 0.3527,
+              "acc_std": 0.0
+            },
+            "2": {
+              "acc": 0.8965,
+              "acc_std": 0.034
+            },
+            "5": {
+              "acc": 0.9507,
+              "acc_std": 0.0402
+            }
+          }
+        },
+        "PM_batch1": {
+          "open_set_before": {
+            "closed_set_acc_before": 0.9971,
+            "full_sample_acc_before": 0.5298,
+            "auroc_knn": 0.9447,
+            "known_accept_rate_at_thr": 0.5431,
+            "unknown_reject_rate_at_thr": 0.9316
+          },
+          "curves": {
+            "0": {
+              "acc": 0.5298,
+              "acc_std": 0.0
+            },
+            "2": {
+              "acc": 0.9902,
+              "acc_std": 0.0015
+            },
+            "5": {
+              "acc": 0.9947,
+              "acc_std": 0.002
+            }
+          }
+        }
+      },
+      "weighted": {
+        "0": {
+          "acc_weighted": 0.4547,
+          "n_test_total": 1137,
+          "n_added_total": 0
+        },
+        "2": {
+          "acc_weighted": 0.9508,
+          "n_test_total": 1110,
+          "n_added_total": 27
+        },
+        "5": {
+          "acc_weighted": 0.9764,
+          "n_test_total": 1071,
+          "n_added_total": 66
+        }
+      },
+      "verify_target": {
+        "target": 0.9517,
+        "metric": "两折（AM/PM_batch1）按测试窗数加权的 2 窗/类全样本准确率",
+        "actual": 0.9508,
+        "passed": true
+      }
+    },
+    "event_energy": {
+      "inputs": {
+        "events": "outputs/events/events_detected.csv",
+        "recognition": null,
+        "label_cols": [
+          "cls_truth"
+        ],
+        "filter": {
+          "col": "verdict",
+          "value": "PASS"
+        },
+        "n_rows_input": 111
+      },
+      "n_events_by_status": {
+        "attributed": 89,
+        "unknown": 0,
+        "unmatched_off": 22,
+        "ignored_unknown": 0
+      },
+      "total_kwh_attributed": 5.03843,
+      "unknown_share_pct": 0.0,
+      "bus_total_kwh": 5.100744,
+      "attributed_share_of_bus_pct": 98.778,
+      "synthetic_365d_all_pass": true
+    },
+    "branch_disaggregation": {
+      "per_session": {
+        "PM_1127_A": {
+          "A1_accum": {
+            "mae": 211.5569,
+            "r2": 0.6004,
+            "energy_rel_pct": 2.3592
+          },
+          "A2_share": {
+            "mae": 192.5318,
+            "r2": 0.6289,
+            "energy_rel_pct": 0.0
+          },
+          "B_sparse": {
+            "mae": 96.974,
+            "r2": 0.8318,
+            "energy_rel_pct": 0.0003
+          },
+          "C_nmf_prior": {
+            "mae": 169.863,
+            "r2": 0.8321,
+            "energy_rel_pct": 0.0
+          },
+          "C_nmf_rnd": {
+            "mae": 340.6769,
+            "r2": 0.3008,
+            "energy_rel_pct": 0.0
+          },
+          "D_synth": {
+            "mae": 122.966,
+            "r2": 0.8685,
+            "energy_rel_pct": 0.0
+          }
+        },
+        "PM_1127_B": {
+          "A1_accum": {
+            "mae": 1035.486,
+            "r2": -5.7403,
+            "energy_rel_pct": 211.3765
+          },
+          "A2_share": {
+            "mae": 300.9286,
+            "r2": 0.4619,
+            "energy_rel_pct": -0.0
+          },
+          "B_sparse": {
+            "mae": 250.6475,
+            "r2": 0.3741,
+            "energy_rel_pct": -0.0
+          },
+          "C_nmf_prior": {
+            "mae": 305.5446,
+            "r2": 0.6429,
+            "energy_rel_pct": -0.0
+          },
+          "C_nmf_rnd": {
+            "mae": 531.9669,
+            "r2": -0.1804,
+            "energy_rel_pct": -0.0
+          },
+          "D_synth": {
+            "mae": 275.4319,
+            "r2": 0.5676,
+            "energy_rel_pct": -0.0
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,605 @@
+{
+ "generated_by": "firmware/tests/run_sil.py",
+ "feature_engineering": {
+  "before": {
+   "computed_dim": 104,
+   "model_input_dim": 30,
+   "selected": "Fisher Top-30 104维中",
+   "requires": [
+    "6400-pt FFT",
+    "STFT(256)",
+    "db4 5层小波",
+    "Hilbert 包络",
+    "V-I 协方差几何 9维"
+   ]
+  },
+  "after": {
+   "computed_dim": 27,
+   "model_input_dim": 16,
+   "guard_model_input_dim": 20,
+   "selected": "主分类器 Fisher Top-16(compact21)；20维相位备选/守门 Fisher Top-20(compact21+phase6)",
+   "requires": [
+    "功率/电流标量",
+    "128点整周期平均+2..15次谐波DFT(含复相位)",
+    "V-I 协方差几何(长轴/短轴/纵横比)"
+   ]
+  },
+  "model_input_dim_reduction": "30 -> 16 (-46.7%); 提取特征 104 -> 21 (基础) / 27 (含相位扩展, -74.0%)",
+  "flash_model_prototypes": {
+   "before_bytes": 541920,
+   "after_bytes": 205712,
+   "reduction": "double 30维 -> float32 16维主模型 + float32 20维相位守门；541440 -> 205712 B (-62.0%)"
+  }
+ },
+ "scheme": {
+  "selected": "compact16 主分类器 + phase20 含谐波相位守门（multiload）；all21 仅 compact16",
+  "alternatives": [
+   "compact16 单独（开放集下降）",
+   "phase20 单独（开放集 100% 但闭集 val/test/gcv 略降）",
+   "compact16 分类 + phase20 守门（最终选用：top1 不变、范围外拒识 100%、已接受准确率 100%）"
+  ],
+  "raw_clips_multiload": {
+   "compact16_base": {
+    "n": 58,
+    "top1_accuracy": 0.569,
+    "accept_rate": 0.7414,
+    "accepted_correct": 30,
+    "accepted_accuracy": 0.6977,
+    "out_of_scope_n": 20,
+    "out_of_scope_reject_rate": 0.4,
+    "in_scope_n": 38,
+    "in_scope_accept_correct": 0.7895
+   },
+   "hybrid_guard": {
+    "n": 58,
+    "top1_accuracy": 0.569,
+    "accept_rate": 0.4483,
+    "accepted_correct": 26,
+    "accepted_accuracy": 1.0,
+    "out_of_scope_n": 20,
+    "out_of_scope_reject_rate": 1.0,
+    "in_scope_n": 38,
+    "in_scope_accept_correct": 0.6842
+   },
+   "phase20_standalone": {
+    "n": 58,
+    "top1_accuracy": 0.569,
+    "accept_rate": 0.4655,
+    "accepted_accuracy": 1.0,
+    "out_of_scope_n": 20,
+    "out_of_scope_reject_rate": 1.0,
+    "in_scope_n": 38,
+    "in_scope_accept_correct": 0.7105
+   }
+  },
+  "guard_threshold": -0.4185208877177014
+ },
+ "accuracy_training": {
+  "all21": {
+   "before_104_top30": {
+    "test_acc": 0.990625,
+    "val_acc": 0.96875,
+    "group_cv_mean": 0.633,
+    "group_cv_std": 0.1224,
+    "open_threshold": -3.37855059833818,
+    "selected_topk": 30,
+    "input_dim": 104,
+    "selected_features": [
+     "logQ",
+     "q_over_s",
+     "form_i",
+     "h2_cos",
+     "h3_ratio",
+     "h3_cos",
+     "h3_sin",
+     "h5_ratio",
+     "h7_ratio",
+     "h7_cos",
+     "h9_ratio",
+     "h11_ratio",
+     "h13_ratio",
+     "h15_ratio",
+     "thd_i",
+     "band2",
+     "band3",
+     "band4",
+     "w_a5",
+     "stft_b1",
+     "stft_b2",
+     "stft_b3",
+     "stft_b4",
+     "sc_skew",
+     "zero_frac",
+     "conduction_angle",
+     "env_p95_rel",
+     "vi_minor",
+     "vi_q1",
+     "vi_q2"
+    ]
+   },
+   "after_compact16": {
+    "test_acc": 0.996875,
+    "val_acc": 0.984375,
+    "group_cv_mean": 0.6118,
+    "group_cv_std": 0.1543,
+    "open_threshold": -1.7317470031826452,
+    "selected_topk": 16,
+    "input_dim": 21,
+    "selected_features": [
+     "logQ",
+     "q_over_s",
+     "form_i",
+     "h3_ratio",
+     "h5_ratio",
+     "h7_ratio",
+     "h9_ratio",
+     "h11_ratio",
+     "h13_ratio",
+     "h15_ratio",
+     "thd_i",
+     "zero_frac",
+     "conduction_angle",
+     "vi_q1",
+     "vi_q2",
+     "vi_q3"
+    ]
+   },
+   "after_phase20_standalone": {
+    "test_acc": 0.978125,
+    "val_acc": 0.96875,
+    "group_cv_mean": 0.6219,
+    "group_cv_std": 0.1655,
+    "open_threshold": -2.616077296499374,
+    "selected_topk": 20,
+    "input_dim": 27,
+    "selected_features": [
+     "logQ",
+     "q_over_s",
+     "form_i",
+     "h3_ratio",
+     "h5_ratio",
+     "h7_ratio",
+     "h9_ratio",
+     "h11_ratio",
+     "h13_ratio",
+     "h15_ratio",
+     "thd_i",
+     "zero_frac",
+     "conduction_angle",
+     "vi_q1",
+     "vi_q2",
+     "h2_cos",
+     "h3_cos",
+     "h3_sin",
+     "vi_minor",
+     "vi_aspect"
+    ]
+   }
+  },
+  "multiload": {
+   "before_104_top30": {
+    "test_acc": 1.0,
+    "val_acc": 1.0,
+    "group_cv_mean": 0.9384,
+    "group_cv_std": 0.0479,
+    "open_threshold": -0.4744929588508777,
+    "selected_topk": 30,
+    "input_dim": 104,
+    "selected_features": [
+     "pf",
+     "abs_pf",
+     "form_i",
+     "h2_cos",
+     "h3_ratio",
+     "h4_ratio",
+     "h5_ratio",
+     "h5_sin",
+     "h7_ratio",
+     "h9_ratio",
+     "h11_ratio",
+     "h13_ratio",
+     "thd_i",
+     "band2",
+     "band3",
+     "band4",
+     "stft_b1",
+     "stft_b2",
+     "stft_b3",
+     "stft_b4",
+     "zero_frac",
+     "conduction_angle",
+     "env_p95_rel",
+     "vi_major",
+     "vi_minor",
+     "vi_aspect",
+     "vi_q1",
+     "vi_q2",
+     "vi_q3",
+     "vi_q4"
+    ]
+   },
+   "after_compact16": {
+    "test_acc": 1.0,
+    "val_acc": 1.0,
+    "group_cv_mean": 0.9606,
+    "group_cv_std": 0.039,
+    "open_threshold": -0.2913194151238597,
+    "selected_topk": 16,
+    "input_dim": 21,
+    "selected_features": [
+     "pf",
+     "abs_pf",
+     "h3_ratio",
+     "h5_ratio",
+     "h7_ratio",
+     "h9_ratio",
+     "h11_ratio",
+     "h13_ratio",
+     "thd_i",
+     "zero_frac",
+     "conduction_angle",
+     "vi_major",
+     "vi_q1",
+     "vi_q2",
+     "vi_q3",
+     "vi_q4"
+    ]
+   },
+   "after_phase20_standalone": {
+    "test_acc": 1.0,
+    "val_acc": 0.994737,
+    "group_cv_mean": 0.9523,
+    "group_cv_std": 0.0372,
+    "open_threshold": -0.4185208877177014,
+    "selected_topk": 20,
+    "input_dim": 27,
+    "selected_features": [
+     "pf",
+     "abs_pf",
+     "form_i",
+     "h3_ratio",
+     "h5_ratio",
+     "h7_ratio",
+     "h9_ratio",
+     "h11_ratio",
+     "h13_ratio",
+     "thd_i",
+     "zero_frac",
+     "conduction_angle",
+     "vi_major",
+     "vi_q1",
+     "vi_q2",
+     "vi_q3",
+     "vi_q4",
+     "h2_cos",
+     "h5_sin",
+     "vi_aspect"
+    ]
+   }
+  }
+ },
+ "accuracy_raw_clips": {
+  "before_104": {
+   "overall_top1": 0.9655,
+   "all21_test_top1": 0.9524,
+   "multiload_test_top1": 1.0,
+   "multi_openset_outscope_reject": 1.0
+  },
+  "after_hybrid_guard": {
+   "overall_top1": 1.0,
+   "all21_test_top1": 1.0,
+   "multiload_test_top1": 1.0,
+   "multiload_test_accept_rate": 0.9375,
+   "multiload_test_accepted_acc": 1.0,
+   "multi_openset_outscope_reject": 1.0
+  }
+ },
+ "accuracy_events": {
+  "before_104_standard": {
+   "ms": {
+    "n_truth": 129,
+    "tp": 127,
+    "fp": 122,
+    "fn": 2,
+    "P": 0.51,
+    "R": 0.9845,
+    "F1": 0.672,
+    "FDR": 0.49,
+    "R_within_3s": 0.9535
+   },
+   "cusum": {
+    "n_truth": 129,
+    "tp": 127,
+    "fp": 190,
+    "fn": 2,
+    "P": 0.4006,
+    "R": 0.9845,
+    "F1": 0.5695,
+    "FDR": 0.5994,
+    "R_within_3s": 0.9302
+   },
+   "transient": {
+    "n_truth": 129,
+    "tp": 129,
+    "fp": 357,
+    "fn": 0,
+    "P": 0.2654,
+    "R": 1.0,
+    "F1": 0.4195,
+    "FDR": 0.7346,
+    "R_within_3s": 0.9922
+   },
+   "vote2": {
+    "n_truth": 129,
+    "tp": 125,
+    "fp": 6,
+    "fn": 4,
+    "P": 0.9542,
+    "R": 0.969,
+    "F1": 0.9615,
+    "FDR": 0.0458,
+    "R_within_3s": 0.907
+   },
+   "vote3": {
+    "n_truth": 129,
+    "tp": 123,
+    "fp": 4,
+    "fn": 6,
+    "P": 0.9685,
+    "R": 0.9535,
+    "F1": 0.9609,
+    "FDR": 0.0315,
+    "R_within_3s": 0.8992
+   }
+  },
+  "note": "紧凑特征不影响事件检测（事件链路输入为功率序列，无特征维度变化）；新 C 以 int16 0.5W 量化与 float32 静态运算复现同一指标",
+  "after_static_hybrid_standard": {
+   "ms": {
+    "n_truth": 129,
+    "tp": 127,
+    "fp": 119,
+    "fn": 2,
+    "P": 0.5163,
+    "R": 0.9845,
+    "F1": 0.6773,
+    "FDR": 0.4837,
+    "R_within_3s": 0.9535
+   },
+   "cusum": {
+    "n_truth": 129,
+    "tp": 127,
+    "fp": 188,
+    "fn": 2,
+    "P": 0.4032,
+    "R": 0.9845,
+    "F1": 0.5721,
+    "FDR": 0.5968,
+    "R_within_3s": 0.9302
+   },
+   "transient": {
+    "n_truth": 129,
+    "tp": 129,
+    "fp": 361,
+    "fn": 0,
+    "P": 0.2633,
+    "R": 1.0,
+    "F1": 0.4168,
+    "FDR": 0.7367,
+    "R_within_3s": 0.9922
+   },
+   "vote2": {
+    "n_truth": 129,
+    "tp": 125,
+    "fp": 6,
+    "fn": 4,
+    "P": 0.9542,
+    "R": 0.969,
+    "F1": 0.9615,
+    "FDR": 0.0458,
+    "R_within_3s": 0.907
+   },
+   "vote3": {
+    "n_truth": 129,
+    "tp": 123,
+    "fp": 4,
+    "fn": 6,
+    "P": 0.9685,
+    "R": 0.9535,
+    "F1": 0.9609,
+    "FDR": 0.0315,
+    "R_within_3s": 0.8992
+   }
+  }
+ },
+ "speed": {
+  "python_features_ms_per_clip": {
+   "old_python_104": {
+    "clips": 58,
+    "best_total_s": 0.9732,
+    "avg_ms_per_clip": 16.78
+   },
+   "new_python_21": {
+    "clips": 58,
+    "best_total_s": 0.8893,
+    "avg_ms_per_clip": 15.334
+   },
+   "new_python_27": {
+    "clips": 58,
+    "best_total_s": 0.7289,
+    "avg_ms_per_clip": 12.567
+   }
+  },
+  "c_steady_bench": {
+   "clips": [
+    "clip_001_ch3",
+    "clip_001_ch3",
+    "clip_039_ch5",
+    "clip_039_ch5",
+    "clip_017_ch4",
+    "clip_017_ch4"
+   ],
+   "avg_us_median": 799.25,
+   "wall_avg_us_median_incl_process": 1070.92,
+   "runs": [
+    {
+     "model": "steady_multiload_compact",
+     "n": 6400,
+     "iters": 2000,
+     "total_cpu_ms": 1418.0,
+     "avg_us": 709.0,
+     "top1": "LED照明",
+     "score": -0.872073293,
+     "acc": -1744.14659,
+     "clip_stem": "clip_001_ch3",
+     "true_class": "LED照明",
+     "wall_ms": 1598.53,
+     "wall_avg_us": 799.26
+    },
+    {
+     "model": "steady_all21_compact",
+     "n": 6400,
+     "iters": 2000,
+     "total_cpu_ms": 1744.0,
+     "avg_us": 872.0,
+     "top1": "LED照明",
+     "score": -0.265075326,
+     "acc": -530.150652,
+     "clip_stem": "clip_001_ch3",
+     "true_class": "LED照明",
+     "wall_ms": 2310.78,
+     "wall_avg_us": 1155.39
+    },
+    {
+     "model": "steady_multiload_compact",
+     "n": 6400,
+     "iters": 2000,
+     "total_cpu_ms": 1977.0,
+     "avg_us": 988.5,
+     "top1": "LED照明",
+     "score": -2.41185451,
+     "acc": -4823.70901,
+     "clip_stem": "clip_039_ch5",
+     "true_class": "空调",
+     "wall_ms": 2606.57,
+     "wall_avg_us": 1303.29
+    },
+    {
+     "model": "steady_all21_compact",
+     "n": 6400,
+     "iters": 2000,
+     "total_cpu_ms": 2339.0,
+     "avg_us": 1169.5,
+     "top1": "空调",
+     "score": -1.00632739,
+     "acc": -2012.65478,
+     "clip_stem": "clip_039_ch5",
+     "true_class": "空调",
+     "wall_ms": 2652.12,
+     "wall_avg_us": 1326.06
+    },
+    {
+     "model": "steady_multiload_compact",
+     "n": 6400,
+     "iters": 2000,
+     "total_cpu_ms": 1377.0,
+     "avg_us": 688.5,
+     "top1": "洗衣机",
+     "score": -0.196468025,
+     "acc": -392.936051,
+     "clip_stem": "clip_017_ch4",
+     "true_class": "洗衣机",
+     "wall_ms": 1787.96,
+     "wall_avg_us": 893.98
+    },
+    {
+     "model": "steady_all21_compact",
+     "n": 6400,
+     "iters": 2000,
+     "total_cpu_ms": 1453.0,
+     "avg_us": 726.5,
+     "top1": "洗衣机",
+     "score": -0.0296698157,
+     "acc": -59.3396313,
+     "clip_stem": "clip_017_ch4",
+     "true_class": "洗衣机",
+     "wall_ms": 1972.89,
+     "wall_avg_us": 986.45
+    }
+   ]
+  },
+  "c_steady_before_dynamic_ms_per_sample": 14.0,
+  "speedup_vs_old_c_estimated": 17.5,
+  "c_events_bench": [
+   {
+    "mode": "vote3",
+    "n1": 1824,
+    "n5": 9120,
+    "iters": 10,
+    "n_events": 46,
+    "total_cpu_ms": 430.0,
+    "avg_ms": 43.0,
+    "overflow": 0,
+    "session": "PM_1127_A",
+    "wall_ms": 1326.83
+   },
+   {
+    "mode": "vote3",
+    "n1": 1790,
+    "n5": 8952,
+    "iters": 10,
+    "n_events": 81,
+    "total_cpu_ms": 311.0,
+    "avg_ms": 31.1,
+    "overflow": 0,
+    "session": "PM_1127_B",
+    "wall_ms": 404.73
+   }
+  ],
+  "c_events_before_stage_wall_s_10_cases": 0.795
+ },
+ "resources": {
+  "before_dynamic_104": {
+   "library_text_bytes_sum": 590404,
+   "model_prototype_bytes_double": 541440,
+   "dynamic_heap_peak_steady_bytes": 1265153,
+   "dynamic_heap_peak_events_bytes": 1920232,
+   "uses_malloc": true
+  },
+  "after_static_hybrid": {
+   "context_bytes": 82736,
+   "workspace_bytes": 49920,
+   "io_bytes": 25600,
+   "footprint_exe_sections": {
+    ".text": 27208,
+    ".data": 144,
+    ".rdata": 212720,
+    ".pdata": 1092,
+    ".xdata": 1136,
+    ".bss": 85160,
+    ".idata": 1988,
+    ".CRT": 104,
+    ".tls": 16,
+    ".debug_aranges": 80,
+    ".debug_info": 7944,
+    ".debug_abbrev": 329,
+    ".debug_line": 546,
+    ".debug_frame": 72,
+    ".debug_str": 155
+   },
+   "flash_upper_bytes": 244408,
+   "flash_load_bytes": 240072,
+   "static_ram_bytes": 87412,
+   "ram_estimate_with_8k_stack_bytes": 95604,
+   "ram_margin_bytes": 6796,
+   "flash_margin_bytes": 165192,
+   "model_prototype_bytes": 205712,
+   "uses_malloc": false,
+   "criteria": {
+    "no_dynamic_memory": true,
+    "ram_under_100kB_with_8kB_stack": true,
+    "flash_under_400kB": true,
+    "context_under_92kB": true
+   }
+  }
+ }
+}

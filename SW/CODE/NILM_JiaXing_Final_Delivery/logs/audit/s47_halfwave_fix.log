@@ -1,0 +1,16 @@
+﻿==========================================================================================
+s47 生成直接可用的结构化训练/测试数据 + 原始采集格式抽样数据
+==========================================================================================
+[in] F:\Project\NILM\Code\NILM_JiaXing_Final_Delivery\outputs\cache\t2\steady_feats.npz: X=(2133, 104), classes=21, source={'single': 990, 'split': 1143}
+[A] steady_all21: n=2133 classes=21 splits={'train': 1493, 'val': 320, 'test': 320} test_classes=21
+[B] steady_multiload: n=1143 classes=11 splits={'train': 765, 'val': 190, 'test': 188} test_classes=['LED照明', '冰箱', '抽油烟机', '洗衣机', '电取暖器', '电视', '电饭煲', '空调']
+    train classes: {'LED照明': 176, '冰箱': 55, '吸尘器': 20, '吹风机': 20, '抽油烟机': 105, '洗衣机': 103, '电取暖器': 20, '电视': 100, '电风扇': 1, '电饭煲': 50, '空调': 115}
+    val   classes: {'LED照明': 30, '冰箱': 20, '抽油烟机': 20, '洗衣机': 40, '电视': 20, '电饭煲': 20, '空调': 40}
+    test  classes: {'LED照明': 33, '冰箱': 20, '抽油烟机': 20, '洗衣机': 30, '电取暖器': 20, '电视': 20, '电饭煲': 8, '空调': 37}
+[B2] compact 21 dims from 104: ['logQ', 'pf', 'abs_pf', 'q_over_s', 'form_i', 'h3_ratio', 'h5_ratio', 'h7_ratio', 'h9_ratio', 'h11_ratio', 'h13_ratio', 'h15_ratio', 'thd_i', 'zero_frac', 'halfwave', 'conduction_angle', 'vi_major', 'vi_q1', 'vi_q2', 'vi_q3', 'vi_q4']
+[B2] steady_all21_compact: n=2133 dims=21 | steady_multiload_compact: n=1143 dims=21
+[B3] steady_all21_phase27: n=2133 dims=27 | steady_multiload_phase27: n=1143 dims=27
+[C] 生成 1 s 原始采集格式片段（timestamp + MCBx_V/I）...
+  -> raw clips: 58 个 -> F:\Project\NILM\Code\NILM_JiaXing_Final_Delivery\data\raw_format\clips
+    manifest -> F:\Project\NILM\Code\NILM_JiaXing_Final_Delivery\data\raw_format\manifest.csv (58 条)
+[done] elapsed 16.0 s -> F:\Project\NILM\Code\NILM_JiaXing_Final_Delivery\datasets

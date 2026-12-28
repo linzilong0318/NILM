@@ -1,0 +1,17 @@
+SIL vector generation @ 2026-12-27 08:45:57
+$ C:\Users\dychint\.dsh\dsh-runtimes\dsh-primary-runtime\dependencies\python\python.exe -X utf8 F:\Project\NILM\Code\NILM_JiaXing_Final_Delivery\firmware\tests\generate_vectors.py
+[cwd] F:\Project\NILM\Code\NILM_JiaXing_Final_Delivery
+[rc] 0  [elapsed_s] 5.240
+[stdout]
+================================================================================
+generate_vectors: SIL 测试样本与 Python 参考结果
+================================================================================
+[vectors] steady_raw_clips: 58 clips (116 bin buffers)
+[vectors] steady_features/test_all21.csv: n=320 classes=21
+[vectors] steady_features/test_multiload.csv: n=188 classes=8
+[vectors] events/PM_1127_A: {'ms': 104, 'cusum': 127, 'transient': 216, 'vote2': 48, 'vote3': 46}  truth=47/49
+[vectors] events/PM_1127_B: {'ms': 145, 'cusum': 190, 'transient': 270, 'vote2': 83, 'vote3': 81}  truth=82/94
+[vectors] edge: 7 cases
+[vectors] done -> F:\Project\NILM\Code\NILM_JiaXing_Final_Delivery\firmware\tests\data\vector_manifest.json
+
+==============================================================================

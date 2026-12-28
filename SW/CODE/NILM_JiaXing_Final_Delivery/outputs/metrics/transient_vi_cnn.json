@@ -1,0 +1,143 @@
+{
+ "grid": 64,
+ "n_images": 574,
+ "vi_names": [
+  "v_area",
+  "v_major",
+  "v_minor",
+  "v_aspect",
+  "v_angle",
+  "v_closure",
+  "v_revisit",
+  "v_cross",
+  "v_curv",
+  "v_qent",
+  "v_coff",
+  "v_len",
+  "v_sym"
+ ],
+ "results": {
+  "on": {
+   "scope": "on",
+   "n_events": 83,
+   "n_classes": 14,
+   "classes": [
+    "LED照明",
+    "吸尘器",
+    "吹风机",
+    "水泵",
+    "洗碗机",
+    "洗衣机",
+    "烘干机",
+    "烤箱",
+    "烧水壶",
+    "电压力锅",
+    "电磁炉",
+    "电视",
+    "电饭煲",
+    "空调"
+   ],
+   "geometry_only": {
+    "acc_mean": 0.4738955823293172,
+    "acc_std": 0.015026736493068037,
+    "macro_f1_mean": 0.2973015617116679,
+    "macro_f1_std": 0.02264342337329366,
+    "acc_per_repeat": [
+     0.4699,
+     0.494,
+     0.4578
+    ]
+   },
+   "geom_plus_scalar_lr": {
+    "acc_mean": 0.5903614457831327,
+    "acc_std": 0.009837308203948538,
+    "macro_f1_mean": 0.5282303897268728,
+    "macro_f1_std": 0.017427765701022894,
+    "acc_per_repeat": [
+     0.6024,
+     0.5904,
+     0.5783
+    ]
+   },
+   "cnn_trans_image": {
+    "acc_mean": 0.5903614457831325,
+    "acc_std": 0.009837308203948538,
+    "macro_f1_mean": 0.5107285983169686
+   },
+   "cnn_plus_lr_fusion": {
+    "acc": 0.6506024096385542,
+    "macro_f1": 0.6009406003171252
+   }
+  },
+  "all": {
+   "scope": "all",
+   "n_events": 208,
+   "n_classes": 20,
+   "classes": [
+    "LED照明",
+    "吸尘器",
+    "吹风机",
+    "微波炉",
+    "抽油烟机",
+    "水泵",
+    "洗碗机",
+    "洗衣机",
+    "烘干机",
+    "烤箱",
+    "烧水壶",
+    "电压力锅",
+    "电取暖器",
+    "电磁炉",
+    "电视",
+    "电风扇",
+    "电饭煲",
+    "空气炸锅",
+    "空调",
+    "跑步机"
+   ],
+   "geometry_only": {
+    "acc_mean": 0.3333333333333333,
+    "acc_std": 0.008171505630757664,
+    "macro_f1_mean": 0.15367330527097808,
+    "macro_f1_std": 0.007035899186794437,
+    "acc_per_repeat": [
+     0.3413,
+     0.3221,
+     0.3365
+    ]
+   },
+   "geom_plus_scalar_lr": {
+    "acc_mean": 0.4230769230769231,
+    "acc_std": 0.007850928662766614,
+    "macro_f1_mean": 0.30904857931282986,
+    "macro_f1_std": 0.018436421272229168,
+    "acc_per_repeat": [
+     0.4231,
+     0.4135,
+     0.4327
+    ]
+   },
+   "cnn_trans_image": {
+    "acc_mean": 0.5128205128205128,
+    "acc_std": 0.018551020677548425,
+    "macro_f1_mean": 0.425499532573758
+   },
+   "cnn_plus_lr_fusion": {
+    "acc": 0.5480769230769231,
+    "macro_f1": 0.4525541302104149
+   }
+  }
+ },
+ "model_size": {
+  "cnn_params": 138126,
+  "cnn_macs": 2786368,
+  "cnn_flops": 5572736,
+  "fp32_kb": 539.6,
+  "latency_ms_cnn_infer": 0.9507,
+  "latency_ms_vi_image": 1.567,
+  "latency_ms_vi_geometry": 0.476,
+  "note": "3 conv + 2 FC；纯 CPU 单线程 batch=1 实测"
+ },
+ "image_normalization": "x=i/I_rms, y=v/V_rms, range +-3.2, log1p count then max-norm",
+ "wall_s": 253.1
+}

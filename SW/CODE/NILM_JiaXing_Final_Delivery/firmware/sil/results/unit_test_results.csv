@@ -1,0 +1,33 @@
+﻿case,status,detail
+feature_inphase_sine,PASS,rc=0 pf=1.0000 q=0.0004 thd=0.0002 h3=0.0001 cond=0.922
+feature_quadrature,PASS,pf=-0.0000 q_over_s=1.0000
+feature_harmonic3,PASS,h3=0.3000 thd=0.3000 h5=0.0001
+feature_dc_offset,PASS,halfwave=0.0000 form=1.9243 zero=0.0156
+feature_halfwave_even,PASS,halfwave=0.6682 form=1.1966
+feature_zero_input,PASS,rc=0 pf=0.0000 vi_major=0.0000
+feature_constant_dc,PASS,rc=0 vi_major=0.1155 zero=0.0000
+feature_short_window,PASS,n=8 finite
+feature_null_guard,PASS,null returns -1 & zeros
+feature_n_zero,PASS,n=0 returns -1
+feature_bad_scale,PASS,invalid calibration must not enter inference
+feature_noise_finite,PASS,noise 6400 samples finite
+feature_index_lookup,PASS,compact21+phase6=27 index map
+feature_phase_harmonic3,PASS,h3_cos=-0.9554 h3_sin=-0.2953 h2_cos=-0.9466 vi_aspect=0.1467
+knn_model_meta,PASS,multi n_proto=765 dim=16 k=5 classes=11 thr=-0.2913 guard_dim=20 guard_thr=-0.4185
+static_memory_under_budget,PASS,"ctx=82736 B (80.80 kB), ws=49920, io=25600"
+knn_predict_invariants,PASS,rc=0 top1=空调 top2=LED照明 conf=1.0000 score=-13.2027 acc=0 sum=1.000000
+knn_predict_all21,PASS,rc=0 top1=洗碗机 conf=0.4035
+knn_guard_decision,PASS,top1=空调 guard_score=-13.8590 guard_thr=-0.4185 g_acc=0 accept=0/0/0
+knn_guard_all21_off,PASS,all21 no guard
+knn_null_guard,PASS,null/unknown returns -1
+analyze_ctx_end_to_end,PASS,rc=0 top1=电饭煲 decision=REJECT base_acc=1 guard_acc=0 score=-0.216 gscore=-2.484 sum=1.0000
+knn_stable_cutoff_tie,PASS,equal distance retains the earliest row and accepts score == threshold
+knn_single_class,PASS,one class has no second index
+knn_invalid_feature,PASS,NaN cannot be imputed as a zero
+knn_invalid_guard,PASS,invalid guard feature rejects the sample
+event_synthetic_pipeline,PASS,ms=2 cu=2 tr=2 vote2=2 vote3=2 hit_on=1 hit_off=1 ovf=0x0
+event_cap_overflow,PASS,all five modes flag truncated output
+event_invalid_time,PASS,nonfinite epoch or sampling interval rejected
+event_max_capacity_zero,PASS,full-cap zero input safe
+event_short_series_safe,PASS,short series returns 0
+event_param_guard,PASS,invalid params return <0

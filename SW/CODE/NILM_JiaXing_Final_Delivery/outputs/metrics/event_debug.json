@@ -1,0 +1,106 @@
+{
+ "generated_by": "scripts/s41_event_debug.py",
+ "log_path": "logs\\event_detection_debug.log",
+ "csv_path": "outputs\\events\\event_debug_events.csv",
+ "rules": {
+  "ms_transient": {
+   "per_session": {
+    "PM_1127_A": {
+     "tp": 46,
+     "fp": 2,
+     "fn": 1,
+     "reason_fp": {
+      "mirror_or_sign_conflict": 1,
+      "small_unmatched_20_25w": 1
+     },
+     "reason_fn": {
+      "postprocess_filtered_raw_t=-5.3000_dp=-993.7": 1
+     }
+    },
+    "PM_1127_B": {
+     "tp": 79,
+     "fp": 4,
+     "fn": 3,
+     "reason_fp": {
+      "truth_gap_expanded_truth_has_event": 3,
+      "no_truth_near_device_event": 1
+     },
+     "reason_fn": {
+      "all_paths_present_merge_or_post": 1,
+      "postprocess_filtered_raw_t=-2.9000_dp=-8.2": 1,
+      "missing_path_mean_shift": 1
+     }
+    }
+   },
+   "tp": 125,
+   "fp": 6,
+   "fn": 4
+  },
+  "vote3": {
+   "per_session": {
+    "PM_1127_A": {
+     "tp": 45,
+     "fp": 1,
+     "fn": 2,
+     "reason_fp": {
+      "mirror_or_sign_conflict": 1
+     },
+     "reason_fn": {
+      "missing_path_cusum": 1,
+      "postprocess_filtered_raw_t=-5.3000_dp=-969.2": 1
+     }
+    },
+    "PM_1127_B": {
+     "tp": 78,
+     "fp": 3,
+     "fn": 4,
+     "reason_fp": {
+      "truth_gap_expanded_truth_has_event": 3
+     },
+     "reason_fn": {
+      "all_paths_present_merge_or_post": 1,
+      "postprocess_filtered_raw_t=-2.9000_dp=-11.7": 1,
+      "missing_path_mean_shift": 1,
+      "missing_path_cusum": 1
+     }
+    }
+   },
+   "tp": 123,
+   "fp": 4,
+   "fn": 6
+  }
+ },
+ "params": {
+  "mean_shift": {
+   "win_s": [
+    3,
+    5,
+    8
+   ],
+   "lag_s": 2,
+   "k_sigma": 4.0,
+   "abs_floor": 8.0,
+   "min_gap_s": 4.0
+  },
+  "transient": {
+   "hp_win_s": 0.8,
+   "env_win_s": 0.2,
+   "k_sigma": 3.0,
+   "min_energy": 1.0,
+   "min_abs_w": 2.0,
+   "min_gap_s": 3.0
+  },
+  "cusum": {
+   "slack_w": 2.0,
+   "h": 2.0,
+   "min_dp_w": 8.0,
+   "min_gap_s": 2.0,
+   "local_backtrack": true,
+   "lookback_s": 15,
+   "wloc": 2,
+   "ref_win_post": 3,
+   "hold_s": 4
+  }
+ },
+ "elapsed_s": 9.1
+}

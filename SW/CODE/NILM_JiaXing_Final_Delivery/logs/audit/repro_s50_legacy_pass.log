@@ -1,0 +1,35 @@
+2026-12-28 14:16:09,873 WARNING [OFF unmatched] session=AM_1127_super idx=6 t=2026-11-27T11:44:08.942378+08:00 dp=-1234.73 label=微波炉 policy=legacy active=[LED照明:22.6W@1795750562, LED照明:21.8W@1795750622, LED照明:22.3W@1795750684, LED照明:20.5W@1795750742, LED照明:23.0W@1795750803, 电视:29.4W@1795750926] meta={'nearest_class': '电视', 'nearest_power_w': 29.42, 'nearest_diff_w': 1205.31, 'nearest_tol_w': 617.36}
+2026-12-28 14:16:09,875 WARNING [OFF unmatched] session=AM_1127_super idx=9 t=2026-11-27T11:48:10.841284+08:00 dp=-159.80 label=抽油烟机 policy=legacy active=[LED照明:22.6W@1795750562, LED照明:21.8W@1795750622, LED照明:22.3W@1795750684, LED照明:20.5W@1795750742, LED照明:23.0W@1795750803, 电磁炉:1218.6W@1795751082] meta={'nearest_class': 'LED照明', 'nearest_power_w': 22.99, 'nearest_diff_w': 136.81, 'nearest_tol_w': 79.9}
+2026-12-28 14:16:09,878 WARNING [OFF unmatched] session=AM_1127_super idx=19 t=2026-11-27T12:02:02.138003+08:00 dp=-529.49 label=吸尘器 policy=legacy active=[LED照明:22.6W@1795750562, LED照明:21.8W@1795750622, LED照明:22.3W@1795750684, LED照明:25.1W@1795751444, 抽油烟机:188.3W@1795751532] meta={'nearest_class': '抽油烟机', 'nearest_power_w': 188.31, 'nearest_diff_w': 341.18, 'nearest_tol_w': 264.75}
+2026-12-28 14:16:09,884 WARNING [OFF unmatched] session=PM_1126_batch1 idx=20 t=2026-11-26T15:57:41.947725+08:00 dp=-294.40 label=洗衣机/水泵 policy=legacy active=[LED照明:38.7W@1795679683, 电压力锅:978.7W@1795677847] meta={'nearest_class': 'LED照明', 'nearest_power_w': 38.69, 'nearest_diff_w': 255.71, 'nearest_tol_w': 147.2}
+2026-12-28 14:16:09,892 WARNING [OFF unmatched] session=PM_1126_batch2 idx=16 t=2026-11-26T17:50:35.191459+08:00 dp=-293.60 label=水泵 policy=legacy active=[] meta={}
+2026-12-28 14:16:09,892 WARNING [OFF unmatched] session=PM_1126_batch2 idx=17 t=2026-11-26T17:51:25.102084+08:00 dp=-8.75 label=台式机 policy=legacy active=[] meta={}
+2026-12-28 14:16:09,895 WARNING [OFF unmatched] session=PM_1127_A idx=12 t=2026-11-27T13:36:12.949989+08:00 dp=-243.03 label=水泵 policy=legacy active=[电磁炉:1197.5W@1795757545, 空气炸锅:1661.1W@1795757398] meta={'nearest_class': '电磁炉', 'nearest_power_w': 1197.5, 'nearest_diff_w': 954.48, 'nearest_tol_w': 598.75}
+2026-12-28 14:16:09,897 WARNING [OFF unmatched] session=PM_1127_A idx=18 t=2026-11-27T13:41:22.749989+08:00 dp=-726.54 label=电压力锅 policy=legacy active=[空气炸锅:1661.1W@1795757398] meta={'nearest_class': '空气炸锅', 'nearest_power_w': 1661.15, 'nearest_diff_w': 934.61, 'nearest_tol_w': 830.57}
+2026-12-28 14:16:09,898 WARNING [OFF unmatched] session=PM_1127_A idx=23 t=2026-11-27T13:47:48.949989+08:00 dp=-24.88 label=跑步机 policy=legacy active=[空气炸锅:1661.1W@1795757398] meta={'nearest_class': '空气炸锅', 'nearest_power_w': 1661.15, 'nearest_diff_w': 1636.27, 'nearest_tol_w': 830.57}
+2026-12-28 14:16:09,900 WARNING [OFF unmatched] session=PM_1127_B idx=1 t=2026-11-27T14:35:21.757109+08:00 dp=-912.47 label=烤箱 policy=legacy active=[空气炸锅:215.1W@1795761288] meta={'nearest_class': '空气炸锅', 'nearest_power_w': 215.09, 'nearest_diff_w': 697.38, 'nearest_tol_w': 456.24}
+2026-12-28 14:16:09,901 WARNING [OFF unmatched] session=PM_1127_B idx=6 t=2026-11-27T14:40:39.056015+08:00 dp=-33.11 label=烘干机 policy=legacy active=[吹风机:1857.9W@1795761612] meta={'nearest_class': '吹风机', 'nearest_power_w': 1857.95, 'nearest_diff_w': 1824.84, 'nearest_tol_w': 928.97}
+2026-12-28 14:16:09,904 WARNING [OFF unmatched] session=PM_1127_B idx=13 t=2026-11-27T14:49:18.253828+08:00 dp=-8.35 label=跑步机 policy=legacy active=[电饭煲:686.9W@1795761659] meta={'nearest_class': '电饭煲', 'nearest_power_w': 686.94, 'nearest_diff_w': 678.58, 'nearest_tol_w': 343.47}
+2026-12-28 14:16:09,912 WARNING [OFF unmatched] session=PM_1127_B idx=22 t=2026-11-27T15:00:04.651640+08:00 dp=-81.36 label=LED照明 policy=legacy active=[水泵:527.6W@1795762623, 洗碗机:11.6W@1795762704, 电取暖器:1865.2W@1795762236] meta={'nearest_class': '洗碗机', 'nearest_power_w': 11.55, 'nearest_diff_w': 69.8, 'nearest_tol_w': 40.68}
+========================================================================================
+[s50_event_energy] events=111 sessions=5 monitored=2.93 h
+  status: {'attributed': 98, 'unknown': 0, 'unmatched_off': 13, 'ignored_unknown': 0}
+  covered buckets: 2 day / 1 week / 1 month / 1 year
+  total_kwh=3.6967 known=3.6967 unknown=0.0000 (0.0%)
+  bus_total_kwh=5.1007 attributed_share=72.5%
+  class summary (avg calendar kWh/day | norm kWh/day | total kWh):
+    电磁炉          total=   0.6301  day=  0.3151  week=  0.630  month=  0.630  year=    0.63  norm_day=  5.1670  events(on/off)=4/4
+    电压力锅         total=   0.6011  day=  0.3006  week=  0.601  month=  0.601  year=    0.60  norm_day=  4.9293  events(on/off)=2/2
+    空气炸锅         total=   0.5906  day=  0.2953  week=  0.591  month=  0.591  year=    0.59  norm_day=  4.8433  events(on/off)=3/3
+    电饭煲          total=   0.4588  day=  0.2294  week=  0.459  month=  0.459  year=    0.46  norm_day=  3.7620  events(on/off)=2/2
+    吹风机          total=   0.4094  day=  0.2047  week=  0.409  month=  0.409  year=    0.41  norm_day=  3.3575  events(on/off)=3/3
+    电取暖器         total=   0.3233  day=  0.1617  week=  0.323  month=  0.323  year=    0.32  norm_day=  2.6511  events(on/off)=1/0
+    水泵           total=   0.1749  day=  0.0874  week=  0.175  month=  0.175  year=    0.17  norm_day=  1.4340  events(on/off)=2/3
+    抽油烟机         total=   0.1249  day=  0.0625  week=  0.125  month=  0.125  year=    0.12  norm_day=  1.0243  events(on/off)=2/3
+    吸尘器          total=   0.1070  day=  0.0535  week=  0.107  month=  0.107  year=    0.11  norm_day=  0.8774  events(on/off)=3/4
+    LED照明        total=   0.0735  day=  0.0367  week=  0.073  month=  0.073  year=    0.07  norm_day=  0.6025  events(on/off)=9/6
+    烤箱           total=   0.0690  day=  0.0345  week=  0.069  month=  0.069  year=    0.07  norm_day=  0.5656  events(on/off)=3/4
+    烧水壶          total=   0.0585  day=  0.0293  week=  0.059  month=  0.059  year=    0.06  norm_day=  0.4798  events(on/off)=2/2
+  synthetic_validation: PASS {'A': 730.0, 'B': 182.25, 'C': 115.583333}
+  -> outputs\disagg_event_energy\legacy_baseline\pass\summary.json
+  -> log: outputs\disagg_event_energy\legacy_baseline\pass\event_energy.log

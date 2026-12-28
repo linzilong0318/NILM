@@ -1,0 +1,266 @@
+2026-12-28 14:16:11,478 WARNING [ON unknown-tracked] session=AM_1126 idx=0 t=2026-11-26T10:13:56.333061+08:00 dp=763.49 active_unknown=1 total_active=1
+2026-12-28 14:16:11,478 WARNING [ON unknown-tracked] session=AM_1126 idx=1 t=2026-11-26T10:19:11.098686+08:00 dp=48.39 active_unknown=2 total_active=2
+2026-12-28 14:16:11,478 WARNING [ON unknown-tracked] session=AM_1126 idx=2 t=2026-11-26T10:20:02.098686+08:00 dp=1457.00 active_unknown=3 total_active=3
+2026-12-28 14:16:11,479 WARNING [OFF unmatched] session=AM_1126 idx=3 t=2026-11-26T10:21:08.498686+08:00 dp=-9.45 label=未知 policy=legacy active=[未知:763.5W@1795659236, 未知:48.4W@1795659551, 未知:1457.0W@1795659602] meta={'nearest_class': '未知', 'nearest_power_w': 48.39, 'nearest_diff_w': 38.93, 'nearest_tol_w': 24.19}
+2026-12-28 14:16:11,480 WARNING [ON unknown-tracked] session=AM_1126 idx=4 t=2026-11-26T10:23:30.898686+08:00 dp=8.17 active_unknown=4 total_active=4
+2026-12-28 14:16:11,481 WARNING [OFF unmatched] session=AM_1126 idx=6 t=2026-11-26T10:24:11.321498+08:00 dp=-6.60 label=未知 policy=legacy active=[未知:763.5W@1795659236, 未知:48.4W@1795659551, 未知:1457.0W@1795659602] meta={'nearest_class': '未知', 'nearest_power_w': 48.39, 'nearest_diff_w': 41.78, 'nearest_tol_w': 24.19}
+2026-12-28 14:16:11,481 WARNING [ON unknown-tracked] session=AM_1126 idx=7 t=2026-11-26T10:24:19.321498+08:00 dp=10.06 active_unknown=4 total_active=4
+2026-12-28 14:16:11,481 WARNING [ON unknown-tracked] session=AM_1126 idx=9 t=2026-11-26T10:24:40.321498+08:00 dp=606.77 active_unknown=4 total_active=4
+2026-12-28 14:16:11,482 WARNING [ON unknown-tracked] session=AM_1126 idx=11 t=2026-11-26T10:25:16.321498+08:00 dp=683.64 active_unknown=4 total_active=4
+2026-12-28 14:16:11,482 WARNING [ON unknown-tracked] session=AM_1126 idx=13 t=2026-11-26T10:25:52.521498+08:00 dp=696.13 active_unknown=4 total_active=4
+2026-12-28 14:16:11,483 WARNING [ON unknown-tracked] session=AM_1126 idx=15 t=2026-11-26T10:26:28.521498+08:00 dp=902.32 active_unknown=4 total_active=4
+2026-12-28 14:16:11,484 WARNING [ON unknown-tracked] session=AM_1126 idx=17 t=2026-11-26T10:27:04.521498+08:00 dp=772.65 active_unknown=4 total_active=4
+2026-12-28 14:16:11,484 WARNING [ON unknown-tracked] session=AM_1126 idx=19 t=2026-11-26T10:27:40.721498+08:00 dp=808.55 active_unknown=4 total_active=4
+2026-12-28 14:16:11,485 WARNING [ON unknown-tracked] session=AM_1126 idx=21 t=2026-11-26T10:28:16.721498+08:00 dp=854.31 active_unknown=4 total_active=4
+2026-12-28 14:16:11,485 WARNING [ON unknown-tracked] session=AM_1126 idx=23 t=2026-11-26T10:28:52.765873+08:00 dp=753.77 active_unknown=4 total_active=4
+2026-12-28 14:16:11,486 WARNING [ON unknown-tracked] session=AM_1126 idx=25 t=2026-11-26T10:29:28.965873+08:00 dp=842.23 active_unknown=4 total_active=4
+2026-12-28 14:16:11,486 WARNING [ON unknown-tracked] session=AM_1126 idx=27 t=2026-11-26T10:30:04.965873+08:00 dp=793.16 active_unknown=4 total_active=4
+2026-12-28 14:16:11,487 WARNING [ON unknown-tracked] session=AM_1126 idx=29 t=2026-11-26T10:30:41.165874+08:00 dp=808.63 active_unknown=4 total_active=4
+2026-12-28 14:16:11,488 WARNING [ON unknown-tracked] session=AM_1126 idx=31 t=2026-11-26T10:31:17.165874+08:00 dp=815.68 active_unknown=4 total_active=4
+2026-12-28 14:16:11,489 WARNING [ON unknown-tracked] session=AM_1126 idx=33 t=2026-11-26T10:31:53.365873+08:00 dp=791.15 active_unknown=4 total_active=4
+2026-12-28 14:16:11,490 WARNING [ON unknown-tracked] session=AM_1126 idx=35 t=2026-11-26T10:32:29.365873+08:00 dp=815.63 active_unknown=4 total_active=4
+2026-12-28 14:16:11,490 WARNING [ON unknown-tracked] session=AM_1126 idx=37 t=2026-11-26T10:33:05.565873+08:00 dp=806.40 active_unknown=4 total_active=4
+2026-12-28 14:16:11,491 WARNING [ON unknown-tracked] session=AM_1126 idx=39 t=2026-11-26T10:33:41.606967+08:00 dp=892.64 active_unknown=4 total_active=4
+2026-12-28 14:16:11,492 WARNING [ON unknown-tracked] session=AM_1126 idx=41 t=2026-11-26T10:34:17.806967+08:00 dp=737.29 active_unknown=4 total_active=4
+2026-12-28 14:16:11,492 WARNING [ON unknown-tracked] session=AM_1126 idx=43 t=2026-11-26T10:34:42.006967+08:00 dp=76.35 active_unknown=4 total_active=4
+2026-12-28 14:16:11,493 WARNING [ON unknown-tracked] session=AM_1126 idx=44 t=2026-11-26T10:34:53.806967+08:00 dp=876.43 active_unknown=5 total_active=5
+2026-12-28 14:16:11,493 WARNING [ON unknown-tracked] session=AM_1126 idx=45 t=2026-11-26T10:35:13.006967+08:00 dp=162.85 active_unknown=6 total_active=6
+2026-12-28 14:16:11,494 WARNING [ON unknown-tracked] session=AM_1126 idx=46 t=2026-11-26T10:35:30.006967+08:00 dp=874.02 active_unknown=7 total_active=7
+2026-12-28 14:16:11,495 WARNING [ON unknown-tracked] session=AM_1126 idx=50 t=2026-11-26T10:36:42.206967+08:00 dp=859.57 active_unknown=5 total_active=5
+2026-12-28 14:16:11,496 WARNING [ON unknown-tracked] session=AM_1126 idx=52 t=2026-11-26T10:37:18.206967+08:00 dp=699.62 active_unknown=5 total_active=5
+2026-12-28 14:16:11,496 WARNING [ON unknown-tracked] session=AM_1126 idx=54 t=2026-11-26T10:37:59.406967+08:00 dp=846.64 active_unknown=5 total_active=5
+2026-12-28 14:16:11,496 WARNING [session end] session=AM_1126 open_unknown_instances=4 open_unknown_power_w=994.4
+2026-12-28 14:16:11,497 WARNING [ON unknown-tracked] session=AM_1127_super idx=0 t=2026-11-27T11:35:08.744565+08:00 dp=18.86 active_unknown=1 total_active=1
+2026-12-28 14:16:11,498 WARNING [ON unknown-tracked] session=AM_1127_super idx=6 t=2026-11-27T11:41:09.443471+08:00 dp=199.27 active_unknown=2 total_active=7
+2026-12-28 14:16:11,500 WARNING [ON unknown-tracked] session=AM_1127_super idx=8 t=2026-11-27T11:41:35.243472+08:00 dp=577.68 active_unknown=2 total_active=7
+2026-12-28 14:16:11,501 WARNING [ON unknown-tracked] session=AM_1127_super idx=11 t=2026-11-27T11:43:11.142378+08:00 dp=991.95 active_unknown=3 total_active=8
+2026-12-28 14:16:11,508 WARNING [ON unknown-tracked] session=AM_1127_super idx=21 t=2026-11-27T11:50:02.241284+08:00 dp=21.77 active_unknown=2 total_active=2
+2026-12-28 14:16:11,509 WARNING [ON unknown-tracked] session=AM_1127_super idx=22 t=2026-11-27T11:50:11.441284+08:00 dp=22.00 active_unknown=3 total_active=3
+2026-12-28 14:16:11,509 WARNING [ON unknown-tracked] session=AM_1127_super idx=23 t=2026-11-27T11:50:28.641284+08:00 dp=25.85 active_unknown=4 total_active=4
+2026-12-28 14:16:11,510 WARNING [ON unknown-tracked] session=AM_1127_super idx=25 t=2026-11-27T11:51:11.441284+08:00 dp=1101.88 active_unknown=5 total_active=6
+2026-12-28 14:16:11,512 WARNING [ON unknown-tracked] session=AM_1127_super idx=31 t=2026-11-27T11:55:01.740190+08:00 dp=35.61 active_unknown=4 total_active=6
+2026-12-28 14:16:11,513 WARNING [ON unknown-tracked] session=AM_1127_super idx=34 t=2026-11-27T11:56:12.740190+08:00 dp=22.22 active_unknown=5 total_active=7
+2026-12-28 14:16:11,515 WARNING [ON unknown-tracked] session=AM_1127_super idx=37 t=2026-11-27T11:56:59.239097+08:00 dp=18.94 active_unknown=4 total_active=6
+2026-12-28 14:16:11,515 WARNING [ON unknown-tracked] session=AM_1127_super idx=38 t=2026-11-27T11:57:12.839097+08:00 dp=923.68 active_unknown=5 total_active=7
+2026-12-28 14:16:11,516 WARNING [OFF unmatched] session=AM_1127_super idx=40 t=2026-11-27T11:57:58.239097+08:00 dp=-8.67 label=未知 policy=legacy active=[抽油烟机:188.3W@1795751532, 未知:577.7W@1795750895, 未知:1101.9W@1795751471, 未知:35.6W@1795751702, 未知:923.7W@1795751833, 电磁炉:1251.6W@1795751652] meta={'nearest_class': '未知', 'nearest_power_w': 35.61, 'nearest_diff_w': 26.94, 'nearest_tol_w': 20.0}
+2026-12-28 14:16:11,517 WARNING [OFF unmatched] session=AM_1127_super idx=42 t=2026-11-27T11:58:58.039096+08:00 dp=-7.00 label=未知 policy=legacy active=[抽油烟机:188.3W@1795751532, 未知:577.7W@1795750895, 未知:1101.9W@1795751471, 未知:35.6W@1795751702, 电磁炉:1251.6W@1795751652] meta={'nearest_class': '未知', 'nearest_power_w': 35.61, 'nearest_diff_w': 28.61, 'nearest_tol_w': 20.0}
+2026-12-28 14:16:11,518 WARNING [OFF unmatched] session=AM_1127_super idx=44 t=2026-11-27T11:59:39.239097+08:00 dp=-18.40 label=电视 policy=legacy active=[抽油烟机:188.3W@1795751532, 未知:577.7W@1795750895, 未知:1101.9W@1795751471, 电磁炉:1251.6W@1795751652] meta={'nearest_class': '抽油烟机', 'nearest_power_w': 188.31, 'nearest_diff_w': 169.91, 'nearest_tol_w': 94.16}
+2026-12-28 14:16:11,518 WARNING [OFF unmatched] session=AM_1127_super idx=48 t=2026-11-27T12:03:12.738003+08:00 dp=-38.81 label=抽油烟机 policy=legacy active=[未知:1101.9W@1795751471] meta={'nearest_class': '未知', 'nearest_power_w': 1101.88, 'nearest_diff_w': 1063.07, 'nearest_tol_w': 550.94}
+2026-12-28 14:16:11,520 WARNING [OFF unmatched] session=AM_1127_super idx=49 t=2026-11-27T12:03:20.738003+08:00 dp=-32.70 label=LED照明 policy=legacy active=[未知:1101.9W@1795751471] meta={'nearest_class': '未知', 'nearest_power_w': 1101.88, 'nearest_diff_w': 1069.17, 'nearest_tol_w': 550.94}
+2026-12-28 14:16:11,520 WARNING [session end] session=AM_1127_super open_unknown_instances=1 open_unknown_power_w=1101.9
+2026-12-28 14:16:11,522 WARNING [OFF unmatched] session=PM_1126_batch1 idx=1 t=2026-11-26T15:14:45.675850+08:00 dp=-67.70 label=未知 policy=legacy active=[电视:30.1W@1795677069] meta={'nearest_class': '电视', 'nearest_power_w': 30.1, 'nearest_diff_w': 37.6, 'nearest_tol_w': 33.85}
+2026-12-28 14:16:11,524 WARNING [OFF unmatched] session=PM_1126_batch1 idx=5 t=2026-11-26T15:19:45.518350+08:00 dp=-7.07 label=未知 policy=legacy active=[LED照明:83.9W@1795677307, 吸尘器:1078.4W@1795677416, 电视:30.1W@1795677069, 电风扇:27.9W@1795677544] meta={'nearest_class': '电风扇', 'nearest_power_w': 27.88, 'nearest_diff_w': 20.81, 'nearest_tol_w': 20.0}
+2026-12-28 14:16:11,526 WARNING [ON unknown-tracked] session=PM_1126_batch1 idx=9 t=2026-11-26T15:23:28.450225+08:00 dp=841.96 active_unknown=1 total_active=4
+2026-12-28 14:16:11,530 WARNING [ON unknown-tracked] session=PM_1126_batch1 idx=14 t=2026-11-26T15:24:48.760850+08:00 dp=959.44 active_unknown=1 total_active=3
+2026-12-28 14:16:11,530 WARNING [OFF unmatched] session=PM_1126_batch1 idx=15 t=2026-11-26T15:25:01.160850+08:00 dp=-8.36 label=电视 policy=legacy active=[LED照明:83.9W@1795677307, 未知:959.4W@1795677889, 电压力锅:978.7W@1795677847] meta={'nearest_class': 'LED照明', 'nearest_power_w': 83.91, 'nearest_diff_w': 75.55, 'nearest_tol_w': 41.96}
+2026-12-28 14:16:11,531 WARNING [ON unknown-tracked] session=PM_1126_batch1 idx=17 t=2026-11-26T15:25:28.960850+08:00 dp=900.64 active_unknown=1 total_active=3
+2026-12-28 14:16:11,532 WARNING [ON unknown-tracked] session=PM_1126_batch1 idx=19 t=2026-11-26T15:26:09.071475+08:00 dp=932.13 active_unknown=1 total_active=3
+2026-12-28 14:16:11,533 WARNING [ON unknown-tracked] session=PM_1126_batch1 idx=21 t=2026-11-26T15:26:49.182100+08:00 dp=769.49 active_unknown=1 total_active=3
+2026-12-28 14:16:11,533 WARNING [OFF unmatched] session=PM_1126_batch1 idx=22 t=2026-11-26T15:27:03.182100+08:00 dp=-7.62 label=未知 policy=legacy active=[LED照明:83.9W@1795677307, 未知:769.5W@1795678009, 电压力锅:978.7W@1795677847] meta={'nearest_class': 'LED照明', 'nearest_power_w': 83.91, 'nearest_diff_w': 76.29, 'nearest_tol_w': 41.96}
+2026-12-28 14:16:11,534 WARNING [ON unknown-tracked] session=PM_1126_batch1 idx=24 t=2026-11-26T15:27:29.382100+08:00 dp=820.51 active_unknown=2 total_active=3
+2026-12-28 14:16:11,534 WARNING [ON unknown-tracked] session=PM_1126_batch1 idx=25 t=2026-11-26T15:27:45.582100+08:00 dp=15.05 active_unknown=3 total_active=4
+2026-12-28 14:16:11,535 WARNING [ON unknown-tracked] session=PM_1126_batch1 idx=27 t=2026-11-26T15:28:09.692725+08:00 dp=848.14 active_unknown=3 total_active=4
+2026-12-28 14:16:11,535 WARNING [ON unknown-tracked] session=PM_1126_batch1 idx=29 t=2026-11-26T15:28:49.892725+08:00 dp=787.31 active_unknown=3 total_active=4
+2026-12-28 14:16:11,535 WARNING [ON unknown-tracked] session=PM_1126_batch1 idx=31 t=2026-11-26T15:29:14.492725+08:00 dp=343.74 active_unknown=3 total_active=4
+2026-12-28 14:16:11,537 WARNING [ON unknown-tracked] session=PM_1126_batch1 idx=32 t=2026-11-26T15:29:30.003350+08:00 dp=954.88 active_unknown=4 total_active=5
+2026-12-28 14:16:11,542 WARNING [ON unknown-tracked] session=PM_1126_batch1 idx=35 t=2026-11-26T15:29:55.603350+08:00 dp=188.11 active_unknown=3 total_active=4
+2026-12-28 14:16:11,543 WARNING [ON unknown-tracked] session=PM_1126_batch1 idx=37 t=2026-11-26T15:30:10.203350+08:00 dp=718.34 active_unknown=3 total_active=4
+2026-12-28 14:16:11,543 WARNING [ON unknown-tracked] session=PM_1126_batch1 idx=38 t=2026-11-26T15:30:26.603350+08:00 dp=582.41 active_unknown=4 total_active=5
+2026-12-28 14:16:11,544 WARNING [ON unknown-tracked] session=PM_1126_batch1 idx=40 t=2026-11-26T15:30:50.313975+08:00 dp=883.80 active_unknown=4 total_active=5
+2026-12-28 14:16:11,544 WARNING [ON unknown-tracked] session=PM_1126_batch1 idx=41 t=2026-11-26T15:31:02.713975+08:00 dp=756.01 active_unknown=5 total_active=6
+2026-12-28 14:16:11,545 WARNING [ON unknown-tracked] session=PM_1126_batch1 idx=43 t=2026-11-26T15:31:30.513975+08:00 dp=1066.64 active_unknown=5 total_active=6
+2026-12-28 14:16:11,546 WARNING [ON unknown-tracked] session=PM_1126_batch1 idx=46 t=2026-11-26T15:32:10.624600+08:00 dp=1233.09 active_unknown=5 total_active=5
+2026-12-28 14:16:11,547 WARNING [ON unknown-tracked] session=PM_1126_batch1 idx=49 t=2026-11-26T15:32:49.024600+08:00 dp=1272.54 active_unknown=4 total_active=4
+2026-12-28 14:16:11,547 WARNING [ON unknown-tracked] session=PM_1126_batch1 idx=52 t=2026-11-26T15:33:24.135225+08:00 dp=824.09 active_unknown=3 total_active=3
+2026-12-28 14:16:11,548 WARNING [ON unknown-tracked] session=PM_1126_batch1 idx=55 t=2026-11-26T15:33:59.135225+08:00 dp=658.19 active_unknown=2 total_active=2
+2026-12-28 14:16:11,548 WARNING [ON unknown-tracked] session=PM_1126_batch1 idx=56 t=2026-11-26T15:34:11.245850+08:00 dp=885.97 active_unknown=3 total_active=3
+2026-12-28 14:16:11,549 WARNING [ON unknown-tracked] session=PM_1126_batch1 idx=59 t=2026-11-26T15:34:51.445850+08:00 dp=1161.39 active_unknown=2 total_active=2
+2026-12-28 14:16:11,549 WARNING [ON unknown-tracked] session=PM_1126_batch1 idx=60 t=2026-11-26T15:35:04.245850+08:00 dp=269.47 active_unknown=3 total_active=3
+2026-12-28 14:16:11,550 WARNING [ON unknown-tracked] session=PM_1126_batch1 idx=63 t=2026-11-26T15:35:44.556475+08:00 dp=722.85 active_unknown=3 total_active=4
+2026-12-28 14:16:11,551 WARNING [ON unknown-tracked] session=PM_1126_batch1 idx=66 t=2026-11-26T15:36:30.956475+08:00 dp=1838.27 active_unknown=3 total_active=5
+2026-12-28 14:16:11,552 WARNING [ON unknown-tracked] session=PM_1126_batch1 idx=69 t=2026-11-26T15:37:07.667100+08:00 dp=1122.47 active_unknown=3 total_active=4
+2026-12-28 14:16:11,552 WARNING [ON unknown-tracked] session=PM_1126_batch1 idx=70 t=2026-11-26T15:37:20.467100+08:00 dp=241.89 active_unknown=4 total_active=5
+2026-12-28 14:16:11,553 WARNING [ON unknown-tracked] session=PM_1126_batch1 idx=72 t=2026-11-26T15:37:48.267100+08:00 dp=1524.84 active_unknown=4 total_active=5
+2026-12-28 14:16:11,554 WARNING [ON unknown-tracked] session=PM_1126_batch1 idx=75 t=2026-11-26T15:38:36.777725+08:00 dp=686.53 active_unknown=5 total_active=6
+2026-12-28 14:16:11,555 WARNING [ON unknown-tracked] session=PM_1126_batch1 idx=77 t=2026-11-26T15:39:14.888350+08:00 dp=780.28 active_unknown=5 total_active=6
+2026-12-28 14:16:11,556 WARNING [ON unknown-tracked] session=PM_1126_batch1 idx=78 t=2026-11-26T15:39:23.688350+08:00 dp=668.05 active_unknown=6 total_active=7
+2026-12-28 14:16:11,556 WARNING [ON unknown-tracked] session=PM_1126_batch1 idx=80 t=2026-11-26T15:39:57.688350+08:00 dp=626.41 active_unknown=6 total_active=7
+2026-12-28 14:16:11,557 WARNING [ON unknown-tracked] session=PM_1126_batch1 idx=82 t=2026-11-26T15:40:24.798975+08:00 dp=639.91 active_unknown=6 total_active=7
+2026-12-28 14:16:11,558 WARNING [ON unknown-tracked] session=PM_1126_batch1 idx=84 t=2026-11-26T15:40:37.998975+08:00 dp=431.79 active_unknown=6 total_active=7
+2026-12-28 14:16:11,558 WARNING [ON unknown-tracked] session=PM_1126_batch1 idx=85 t=2026-11-26T15:40:57.398975+08:00 dp=814.18 active_unknown=7 total_active=8
+2026-12-28 14:16:11,559 WARNING [ON unknown-tracked] session=PM_1126_batch1 idx=87 t=2026-11-26T15:41:27.198975+08:00 dp=1438.45 active_unknown=7 total_active=8
+2026-12-28 14:16:11,560 WARNING [ON unknown-tracked] session=PM_1126_batch1 idx=89 t=2026-11-26T15:41:48.109600+08:00 dp=1252.91 active_unknown=7 total_active=8
+2026-12-28 14:16:11,560 WARNING [ON unknown-tracked] session=PM_1126_batch1 idx=91 t=2026-11-26T15:42:11.709600+08:00 dp=664.11 active_unknown=7 total_active=8
+2026-12-28 14:16:11,561 WARNING [ON unknown-tracked] session=PM_1126_batch1 idx=93 t=2026-11-26T15:42:47.820225+08:00 dp=808.42 active_unknown=7 total_active=8
+2026-12-28 14:16:11,561 WARNING [ON unknown-tracked] session=PM_1126_batch1 idx=95 t=2026-11-26T15:43:24.020225+08:00 dp=802.68 active_unknown=7 total_active=8
+2026-12-28 14:16:11,561 WARNING [ON unknown-tracked] session=PM_1126_batch1 idx=97 t=2026-11-26T15:43:48.820225+08:00 dp=1176.23 active_unknown=7 total_active=8
+2026-12-28 14:16:11,561 WARNING [ON unknown-tracked] session=PM_1126_batch1 idx=99 t=2026-11-26T15:44:24.330850+08:00 dp=680.64 active_unknown=7 total_active=8
+2026-12-28 14:16:11,563 WARNING [ON unknown-tracked] session=PM_1126_batch1 idx=101 t=2026-11-26T15:44:54.330850+08:00 dp=656.03 active_unknown=7 total_active=8
+2026-12-28 14:16:11,564 WARNING [ON unknown-tracked] session=PM_1126_batch1 idx=103 t=2026-11-26T15:45:24.441475+08:00 dp=605.10 active_unknown=7 total_active=8
+2026-12-28 14:16:11,565 WARNING [ON unknown-tracked] session=PM_1126_batch1 idx=107 t=2026-11-26T15:46:24.752100+08:00 dp=699.70 active_unknown=5 total_active=6
+2026-12-28 14:16:11,565 WARNING [ON unknown-tracked] session=PM_1126_batch1 idx=109 t=2026-11-26T15:46:45.552100+08:00 dp=1692.12 active_unknown=5 total_active=6
+2026-12-28 14:16:11,566 WARNING [OFF unmatched] session=PM_1126_batch1 idx=111 t=2026-11-26T15:47:11.752100+08:00 dp=-8.27 label=未知 policy=legacy active=[抽油烟机:325.0W@1795678526, 未知:269.5W@1795678504, 未知:241.9W@1795678640, 未知:1524.8W@1795678668, 未知:1692.1W@1795679206] meta={'nearest_class': '未知', 'nearest_power_w': 241.89, 'nearest_diff_w': 233.61, 'nearest_tol_w': 120.94}
+2026-12-28 14:16:11,567 WARNING [ON unknown-tracked] session=PM_1126_batch1 idx=112 t=2026-11-26T15:47:25.152100+08:00 dp=576.91 active_unknown=5 total_active=6
+2026-12-28 14:16:11,567 WARNING [ON unknown-tracked] session=PM_1126_batch1 idx=114 t=2026-11-26T15:47:55.262725+08:00 dp=646.28 active_unknown=5 total_active=6
+2026-12-28 14:16:11,567 WARNING [ON unknown-tracked] session=PM_1126_batch1 idx=116 t=2026-11-26T15:48:13.062725+08:00 dp=246.75 active_unknown=5 total_active=6
+2026-12-28 14:16:11,569 WARNING [ON unknown-tracked] session=PM_1126_batch1 idx=119 t=2026-11-26T15:48:42.062725+08:00 dp=19.10 active_unknown=6 total_active=7
+2026-12-28 14:16:11,569 WARNING [ON unknown-tracked] session=PM_1126_batch1 idx=120 t=2026-11-26T15:48:55.573350+08:00 dp=552.32 active_unknown=7 total_active=8
+2026-12-28 14:16:11,569 WARNING [OFF unmatched] session=PM_1126_batch1 idx=122 t=2026-11-26T15:49:10.573350+08:00 dp=-59.50 label=未知 policy=legacy active=[抽油烟机:325.0W@1795678526, 未知:269.5W@1795678504, 未知:241.9W@1795678640, 未知:1524.8W@1795678668, 未知:1692.1W@1795679206, 未知:246.8W@1795679293, 未知:19.1W@1795679322] meta={'nearest_class': '未知', 'nearest_power_w': 19.1, 'nearest_diff_w': 40.4, 'nearest_tol_w': 29.75}
+2026-12-28 14:16:11,570 WARNING [ON unknown-tracked] session=PM_1126_batch1 idx=125 t=2026-11-26T15:49:59.973350+08:00 dp=7.87 active_unknown=5 total_active=6
+2026-12-28 14:16:11,573 WARNING [ON unknown-tracked] session=PM_1126_batch1 idx=127 t=2026-11-26T15:50:34.683975+08:00 dp=128.09 active_unknown=6 total_active=6
+2026-12-28 14:16:11,574 WARNING [ON unknown-tracked] session=PM_1126_batch1 idx=129 t=2026-11-26T15:51:17.883975+08:00 dp=115.67 active_unknown=6 total_active=6
+2026-12-28 14:16:11,575 WARNING [ON unknown-tracked] session=PM_1126_batch1 idx=133 t=2026-11-26T15:52:28.194600+08:00 dp=25.90 active_unknown=4 total_active=4
+2026-12-28 14:16:11,577 WARNING [ON unknown-tracked] session=PM_1126_batch1 idx=135 t=2026-11-26T15:53:33.105225+08:00 dp=11.65 active_unknown=4 total_active=4
+2026-12-28 14:16:11,577 WARNING [ON unknown-tracked] session=PM_1126_batch1 idx=136 t=2026-11-26T15:53:50.215850+08:00 dp=567.17 active_unknown=5 total_active=5
+2026-12-28 14:16:11,578 WARNING [ON unknown-tracked] session=PM_1126_batch1 idx=137 t=2026-11-26T15:54:03.015850+08:00 dp=331.30 active_unknown=6 total_active=6
+2026-12-28 14:16:11,578 WARNING [ON unknown-tracked] session=PM_1126_batch1 idx=139 t=2026-11-26T15:54:25.015850+08:00 dp=478.71 active_unknown=6 total_active=6
+2026-12-28 14:16:11,580 WARNING [ON unknown-tracked] session=PM_1126_batch1 idx=142 t=2026-11-26T15:55:14.726475+08:00 dp=25.66 active_unknown=7 total_active=7
+2026-12-28 14:16:11,580 WARNING [ON unknown-tracked] session=PM_1126_batch1 idx=144 t=2026-11-26T15:57:15.037100+08:00 dp=2120.62 active_unknown=7 total_active=7
+2026-12-28 14:16:11,580 WARNING [ON unknown-tracked] session=PM_1126_batch1 idx=147 t=2026-11-26T15:58:06.947725+08:00 dp=32.48 active_unknown=6 total_active=6
+2026-12-28 14:16:11,582 WARNING [OFF unmatched] session=PM_1126_batch1 idx=148 t=2026-11-26T15:58:15.147725+08:00 dp=-161.60 label=未知 policy=legacy active=[未知:1524.8W@1795678668, 未知:25.9W@1795679548, 未知:11.7W@1795679613, 未知:25.7W@1795679715, 未知:2120.6W@1795679835, 未知:32.5W@1795679887] meta={'nearest_class': '未知', 'nearest_power_w': 32.48, 'nearest_diff_w': 129.12, 'nearest_tol_w': 80.8}
+2026-12-28 14:16:11,582 WARNING [session end] session=PM_1126_batch1 open_unknown_instances=5 open_unknown_power_w=2216.3
+2026-12-28 14:16:11,583 WARNING [OFF unmatched] session=PM_1126_batch2 idx=1 t=2026-11-26T17:21:29.936459+08:00 dp=-6.99 label=未知 policy=legacy active=[吹风机:1772.2W@1795684849] meta={'nearest_class': '吹风机', 'nearest_power_w': 1772.19, 'nearest_diff_w': 1765.19, 'nearest_tol_w': 886.09}
+2026-12-28 14:16:11,583 WARNING [ON unknown-tracked] session=PM_1126_batch2 idx=2 t=2026-11-26T17:21:46.336459+08:00 dp=10.34 active_unknown=1 total_active=2
+2026-12-28 14:16:11,585 WARNING [OFF unmatched] session=PM_1126_batch2 idx=5 t=2026-11-26T17:22:49.447084+08:00 dp=-26.16 label=未知 policy=legacy active=[吹风机:1772.2W@1795684849, 水泵:495.5W@1795684941] meta={'nearest_class': '水泵', 'nearest_power_w': 495.52, 'nearest_diff_w': 469.36, 'nearest_tol_w': 247.76}
+2026-12-28 14:16:11,586 WARNING [ON unknown-tracked] session=PM_1126_batch2 idx=7 t=2026-11-26T17:23:19.557709+08:00 dp=60.11 active_unknown=1 total_active=4
+2026-12-28 14:16:11,587 WARNING [ON unknown-tracked] session=PM_1126_batch2 idx=9 t=2026-11-26T17:23:56.157709+08:00 dp=1431.96 active_unknown=2 total_active=6
+2026-12-28 14:16:11,597 WARNING [ON unknown-tracked] session=PM_1126_batch2 idx=12 t=2026-11-26T17:25:03.468334+08:00 dp=9.24 active_unknown=3 total_active=5
+2026-12-28 14:16:11,597 WARNING [ON unknown-tracked] session=PM_1126_batch2 idx=14 t=2026-11-26T17:27:11.689584+08:00 dp=956.77 active_unknown=4 total_active=5
+2026-12-28 14:16:11,598 WARNING [OFF unmatched] session=PM_1126_batch2 idx=15 t=2026-11-26T17:27:19.889584+08:00 dp=-237.92 label=未知 policy=legacy active=[未知:60.1W@1795685000, 未知:1432.0W@1795685036, 未知:9.2W@1795685103, 未知:956.8W@1795685232, 水泵:495.5W@1795684941] meta={'nearest_class': '未知', 'nearest_power_w': 60.11, 'nearest_diff_w': 177.81, 'nearest_tol_w': 118.96}
+2026-12-28 14:16:11,599 WARNING [ON unknown-tracked] session=PM_1126_batch2 idx=18 t=2026-11-26T17:28:28.000209+08:00 dp=6.55 active_unknown=4 total_active=6
+2026-12-28 14:16:11,599 WARNING [ON unknown-tracked] session=PM_1126_batch2 idx=21 t=2026-11-26T17:30:17.510834+08:00 dp=2343.05 active_unknown=4 total_active=5
+2026-12-28 14:16:11,600 WARNING [OFF unmatched] session=PM_1126_batch2 idx=22 t=2026-11-26T17:30:31.710834+08:00 dp=-9.62 label=未知 policy=legacy active=[未知:60.1W@1795685000, 未知:1432.0W@1795685036, 未知:956.8W@1795685232, 未知:2343.1W@1795685418, 水泵:495.5W@1795684941] meta={'nearest_class': '未知', 'nearest_power_w': 60.11, 'nearest_diff_w': 50.49, 'nearest_tol_w': 30.06}
+2026-12-28 14:16:11,600 WARNING [OFF unmatched] session=PM_1126_batch2 idx=23 t=2026-11-26T17:31:12.221459+08:00 dp=-6.77 label=未知 policy=legacy active=[未知:60.1W@1795685000, 未知:1432.0W@1795685036, 未知:956.8W@1795685232, 未知:2343.1W@1795685418, 水泵:495.5W@1795684941] meta={'nearest_class': '未知', 'nearest_power_w': 60.11, 'nearest_diff_w': 53.34, 'nearest_tol_w': 30.06}
+2026-12-28 14:16:11,600 WARNING [OFF unmatched] session=PM_1126_batch2 idx=24 t=2026-11-26T17:31:46.476771+08:00 dp=-9.33 label=未知 policy=legacy active=[未知:60.1W@1795685000, 未知:1432.0W@1795685036, 未知:956.8W@1795685232, 未知:2343.1W@1795685418, 水泵:495.5W@1795684941] meta={'nearest_class': '未知', 'nearest_power_w': 60.11, 'nearest_diff_w': 50.78, 'nearest_tol_w': 30.06}
+2026-12-28 14:16:11,601 WARNING [ON unknown-tracked] session=PM_1126_batch2 idx=25 t=2026-11-26T17:32:44.332084+08:00 dp=6.21 active_unknown=5 total_active=6
+2026-12-28 14:16:11,601 WARNING [ON unknown-tracked] session=PM_1126_batch2 idx=28 t=2026-11-26T17:34:20.353334+08:00 dp=141.51 active_unknown=5 total_active=7
+2026-12-28 14:16:11,601 WARNING [ON unknown-tracked] session=PM_1126_batch2 idx=29 t=2026-11-26T17:34:31.753334+08:00 dp=125.59 active_unknown=6 total_active=8
+2026-12-28 14:16:11,602 WARNING [ON unknown-tracked] session=PM_1126_batch2 idx=30 t=2026-11-26T17:34:51.553334+08:00 dp=136.86 active_unknown=7 total_active=9
+2026-12-28 14:16:11,602 WARNING [ON unknown-tracked] session=PM_1126_batch2 idx=31 t=2026-11-26T17:35:20.153334+08:00 dp=274.64 active_unknown=8 total_active=10
+2026-12-28 14:16:11,603 WARNING [ON unknown-tracked] session=PM_1126_batch2 idx=32 t=2026-11-26T17:35:32.263959+08:00 dp=213.64 active_unknown=9 total_active=11
+2026-12-28 14:16:11,608 WARNING [ON unknown-tracked] session=PM_1126_batch2 idx=36 t=2026-11-26T17:38:04.885209+08:00 dp=58.45 active_unknown=8 total_active=9
+2026-12-28 14:16:11,609 WARNING [OFF unmatched] session=PM_1126_batch2 idx=39 t=2026-11-26T17:38:48.685209+08:00 dp=-24.53 label=未知 policy=legacy active=[未知:956.8W@1795685232, 未知:2343.1W@1795685418, 未知:141.5W@1795685660, 未知:125.6W@1795685672, 未知:136.9W@1795685692, 未知:213.6W@1795685732, 水泵:495.5W@1795684941] meta={'nearest_class': '未知', 'nearest_power_w': 125.59, 'nearest_diff_w': 101.06, 'nearest_tol_w': 62.79}
+2026-12-28 14:16:11,610 WARNING [ON unknown-tracked] session=PM_1126_batch2 idx=41 t=2026-11-26T17:39:27.195834+08:00 dp=96.57 active_unknown=7 total_active=7
+2026-12-28 14:16:11,610 WARNING [ON unknown-tracked] session=PM_1126_batch2 idx=42 t=2026-11-26T17:39:42.995834+08:00 dp=1211.61 active_unknown=8 total_active=8
+2026-12-28 14:16:11,610 WARNING [ON unknown-tracked] session=PM_1126_batch2 idx=43 t=2026-11-26T17:40:29.306459+08:00 dp=46.66 active_unknown=9 total_active=9
+2026-12-28 14:16:11,611 WARNING [OFF unmatched] session=PM_1126_batch2 idx=44 t=2026-11-26T17:40:33.906459+08:00 dp=-21.85 label=未知 policy=legacy active=[未知:956.8W@1795685232, 未知:2343.1W@1795685418, 未知:141.5W@1795685660, 未知:125.6W@1795685672, 未知:136.9W@1795685692, 未知:213.6W@1795685732, 未知:96.6W@1795685967, 未知:1211.6W@1795685983, ...(+1)] meta={'nearest_class': '未知', 'nearest_power_w': 46.66, 'nearest_diff_w': 24.81, 'nearest_tol_w': 23.33}
+2026-12-28 14:16:11,611 WARNING [OFF unmatched] session=PM_1126_batch2 idx=45 t=2026-11-26T17:40:55.506459+08:00 dp=-10.35 label=未知 policy=legacy active=[未知:956.8W@1795685232, 未知:2343.1W@1795685418, 未知:141.5W@1795685660, 未知:125.6W@1795685672, 未知:136.9W@1795685692, 未知:213.6W@1795685732, 未知:96.6W@1795685967, 未知:1211.6W@1795685983, ...(+1)] meta={'nearest_class': '未知', 'nearest_power_w': 46.66, 'nearest_diff_w': 36.31, 'nearest_tol_w': 23.33}
+2026-12-28 14:16:11,612 WARNING [OFF unmatched] session=PM_1126_batch2 idx=46 t=2026-11-26T17:41:40.417084+08:00 dp=-16.29 label=LED照明 policy=legacy active=[未知:956.8W@1795685232, 未知:2343.1W@1795685418, 未知:141.5W@1795685660, 未知:125.6W@1795685672, 未知:136.9W@1795685692, 未知:213.6W@1795685732, 未知:96.6W@1795685967, 未知:1211.6W@1795685983, ...(+1)] meta={'nearest_class': '未知', 'nearest_power_w': 46.66, 'nearest_diff_w': 30.37, 'nearest_tol_w': 23.33}
+2026-12-28 14:16:11,612 WARNING [ON unknown-tracked] session=PM_1126_batch2 idx=48 t=2026-11-26T17:42:12.617084+08:00 dp=16.53 active_unknown=10 total_active=11
+2026-12-28 14:16:11,613 WARNING [ON unknown-tracked] session=PM_1126_batch2 idx=52 t=2026-11-26T17:42:56.327709+08:00 dp=34.63 active_unknown=9 total_active=11
+2026-12-28 14:16:11,615 WARNING [ON unknown-tracked] session=PM_1126_batch2 idx=56 t=2026-11-26T17:44:26.838334+08:00 dp=61.22 active_unknown=8 total_active=9
+2026-12-28 14:16:11,616 WARNING [ON unknown-tracked] session=PM_1126_batch2 idx=57 t=2026-11-26T17:44:35.438334+08:00 dp=1307.51 active_unknown=9 total_active=10
+2026-12-28 14:16:11,616 WARNING [ON unknown-tracked] session=PM_1126_batch2 idx=58 t=2026-11-26T17:45:23.748959+08:00 dp=8.04 active_unknown=10 total_active=11
+2026-12-28 14:16:11,616 WARNING [ON unknown-tracked] session=PM_1126_batch2 idx=60 t=2026-11-26T17:45:47.548959+08:00 dp=9.60 active_unknown=10 total_active=11
+2026-12-28 14:16:11,617 WARNING [ON unknown-tracked] session=PM_1126_batch2 idx=62 t=2026-11-26T17:47:26.059584+08:00 dp=14.70 active_unknown=10 total_active=11
+2026-12-28 14:16:11,618 WARNING [ON unknown-tracked] session=PM_1126_batch2 idx=64 t=2026-11-26T17:47:57.570209+08:00 dp=13.94 active_unknown=10 total_active=11
+2026-12-28 14:16:11,618 WARNING [ON unknown-tracked] session=PM_1126_batch2 idx=66 t=2026-11-26T17:48:14.370209+08:00 dp=8.60 active_unknown=10 total_active=11
+2026-12-28 14:16:11,619 WARNING [ON unknown-tracked] session=PM_1126_batch2 idx=68 t=2026-11-26T17:49:08.080834+08:00 dp=15.26 active_unknown=10 total_active=11
+2026-12-28 14:16:11,620 WARNING [ON unknown-tracked] session=PM_1126_batch2 idx=72 t=2026-11-26T17:49:57.280834+08:00 dp=24.78 active_unknown=9 total_active=9
+2026-12-28 14:16:11,624 WARNING [ON unknown-tracked] session=PM_1126_batch2 idx=76 t=2026-11-26T17:52:45.612709+08:00 dp=18.93 active_unknown=7 total_active=7
+2026-12-28 14:16:11,625 WARNING [ON unknown-tracked] session=PM_1126_batch2 idx=77 t=2026-11-26T17:52:59.012709+08:00 dp=15.30 active_unknown=8 total_active=8
+2026-12-28 14:16:11,625 WARNING [OFF unmatched] session=PM_1126_batch2 idx=78 t=2026-11-26T17:53:16.012709+08:00 dp=-41.40 label=未知 policy=legacy active=[未知:956.8W@1795685232, 未知:2343.1W@1795685418, 未知:141.5W@1795685660, 未知:125.6W@1795685672, 未知:136.9W@1795685692, 未知:96.6W@1795685967, 未知:18.9W@1795686766, 未知:15.3W@1795686779] meta={'nearest_class': '未知', 'nearest_power_w': 18.93, 'nearest_diff_w': 22.46, 'nearest_tol_w': 20.7}
+2026-12-28 14:16:11,626 WARNING [session end] session=PM_1126_batch2 open_unknown_instances=8 open_unknown_power_w=3834.6
+2026-12-28 14:16:11,626 WARNING [ON unknown-tracked] session=PM_1127_A idx=0 t=2026-11-27T13:20:52.349989+08:00 dp=76.54 active_unknown=1 total_active=1
+2026-12-28 14:16:11,627 WARNING [ON unknown-tracked] session=PM_1127_A idx=4 t=2026-11-27T13:23:59.149989+08:00 dp=24.96 active_unknown=2 total_active=5
+2026-12-28 14:16:11,628 WARNING [ON unknown-tracked] session=PM_1127_A idx=5 t=2026-11-27T13:24:26.149989+08:00 dp=14.17 active_unknown=3 total_active=6
+2026-12-28 14:16:11,628 WARNING [ON unknown-tracked] session=PM_1127_A idx=6 t=2026-11-27T13:24:30.549989+08:00 dp=15.74 active_unknown=4 total_active=7
+2026-12-28 14:16:11,630 WARNING [ON unknown-tracked] session=PM_1127_A idx=11 t=2026-11-27T13:26:28.749989+08:00 dp=8.60 active_unknown=2 total_active=6
+2026-12-28 14:16:11,631 WARNING [ON unknown-tracked] session=PM_1127_A idx=12 t=2026-11-27T13:27:07.549989+08:00 dp=12.91 active_unknown=3 total_active=7
+2026-12-28 14:16:11,634 WARNING [OFF unmatched] session=PM_1127_A idx=20 t=2026-11-27T13:31:29.549989+08:00 dp=-33.20 label=电风扇 policy=legacy active=[未知:76.5W@1795756852, 未知:8.6W@1795757189] meta={'nearest_class': '未知', 'nearest_power_w': 8.6, 'nearest_diff_w': 24.6, 'nearest_tol_w': 20.0}
+2026-12-28 14:16:11,635 WARNING [OFF unmatched] session=PM_1127_A idx=24 t=2026-11-27T13:33:52.549989+08:00 dp=-37.37 label=未知 policy=legacy active=[吹风机:612.1W@1795757623, 未知:76.5W@1795756852, 未知:8.6W@1795757189] meta={'nearest_class': '未知', 'nearest_power_w': 8.6, 'nearest_diff_w': 28.77, 'nearest_tol_w': 20.0}
+2026-12-28 14:16:11,636 WARNING [ON unknown-tracked] session=PM_1127_A idx=25 t=2026-11-27T13:34:12.349989+08:00 dp=1724.31 active_unknown=3 total_active=4
+2026-12-28 14:16:11,636 WARNING [OFF unmatched] session=PM_1127_A idx=27 t=2026-11-27T13:36:12.949989+08:00 dp=-243.03 label=水泵 policy=legacy active=[未知:76.5W@1795756852, 未知:8.6W@1795757189, 未知:1724.3W@1795757652] meta={'nearest_class': '未知', 'nearest_power_w': 76.54, 'nearest_diff_w': 166.49, 'nearest_tol_w': 121.51}
+2026-12-28 14:16:11,636 WARNING [ON unknown-tracked] session=PM_1127_A idx=30 t=2026-11-27T13:38:16.749989+08:00 dp=1006.37 active_unknown=4 total_active=4
+2026-12-28 14:16:11,640 WARNING [ON unknown-tracked] session=PM_1127_A idx=32 t=2026-11-27T13:39:28.349989+08:00 dp=831.94 active_unknown=5 total_active=6
+2026-12-28 14:16:11,642 WARNING [ON unknown-tracked] session=PM_1127_A idx=34 t=2026-11-27T13:40:08.549989+08:00 dp=867.78 active_unknown=5 total_active=6
+2026-12-28 14:16:11,644 WARNING [ON unknown-tracked] session=PM_1127_A idx=37 t=2026-11-27T13:40:48.749989+08:00 dp=911.39 active_unknown=4 total_active=5
+2026-12-28 14:16:11,646 WARNING [OFF unmatched] session=PM_1127_A idx=40 t=2026-11-27T13:41:53.549989+08:00 dp=-6.50 label=未知 policy=legacy active=[未知:76.5W@1795756852, 未知:1724.3W@1795757652, 未知:831.9W@1795757968] meta={'nearest_class': '未知', 'nearest_power_w': 76.54, 'nearest_diff_w': 70.03, 'nearest_tol_w': 38.27}
+2026-12-28 14:16:11,646 WARNING [OFF unmatched] session=PM_1127_A idx=42 t=2026-11-27T13:42:40.949989+08:00 dp=-25.07 label=未知 policy=legacy active=[未知:76.5W@1795756852, 未知:1724.3W@1795757652, 未知:831.9W@1795757968, 洗碗机:463.1W@1795758140] meta={'nearest_class': '未知', 'nearest_power_w': 76.54, 'nearest_diff_w': 51.46, 'nearest_tol_w': 38.27}
+2026-12-28 14:16:11,647 WARNING [OFF unmatched] session=PM_1127_A idx=43 t=2026-11-27T13:42:55.749989+08:00 dp=-18.92 label=未知 policy=legacy active=[未知:76.5W@1795756852, 未知:1724.3W@1795757652, 未知:831.9W@1795757968, 洗碗机:463.1W@1795758140] meta={'nearest_class': '未知', 'nearest_power_w': 76.54, 'nearest_diff_w': 57.62, 'nearest_tol_w': 38.27}
+2026-12-28 14:16:11,647 WARNING [ON unknown-tracked] session=PM_1127_A idx=44 t=2026-11-27T13:43:02.949989+08:00 dp=14.40 active_unknown=4 total_active=5
+2026-12-28 14:16:11,647 WARNING [ON unknown-tracked] session=PM_1127_A idx=45 t=2026-11-27T13:43:21.749989+08:00 dp=1570.41 active_unknown=5 total_active=6
+2026-12-28 14:16:11,648 WARNING [ON unknown-tracked] session=PM_1127_A idx=49 t=2026-11-27T13:44:26.749989+08:00 dp=8.47 active_unknown=4 total_active=6
+2026-12-28 14:16:11,648 WARNING [ON unknown-tracked] session=PM_1127_A idx=51 t=2026-11-27T13:44:41.949989+08:00 dp=16.92 active_unknown=4 total_active=6
+2026-12-28 14:16:11,649 WARNING [ON unknown-tracked] session=PM_1127_A idx=52 t=2026-11-27T13:44:59.149989+08:00 dp=14.18 active_unknown=5 total_active=7
+2026-12-28 14:16:11,650 WARNING [ON unknown-tracked] session=PM_1127_A idx=54 t=2026-11-27T13:45:18.149989+08:00 dp=11.40 active_unknown=6 total_active=7
+2026-12-28 14:16:11,651 WARNING [ON unknown-tracked] session=PM_1127_A idx=56 t=2026-11-27T13:45:41.549989+08:00 dp=12.62 active_unknown=6 total_active=7
+2026-12-28 14:16:11,651 WARNING [ON unknown-tracked] session=PM_1127_A idx=57 t=2026-11-27T13:45:48.349989+08:00 dp=7.77 active_unknown=7 total_active=8
+2026-12-28 14:16:11,652 WARNING [ON unknown-tracked] session=PM_1127_A idx=60 t=2026-11-27T13:46:31.349989+08:00 dp=22.71 active_unknown=6 total_active=7
+2026-12-28 14:16:11,653 WARNING [ON unknown-tracked] session=PM_1127_A idx=62 t=2026-11-27T13:47:09.749989+08:00 dp=2354.27 active_unknown=7 total_active=7
+2026-12-28 14:16:11,657 WARNING [ON unknown-tracked] session=PM_1127_A idx=65 t=2026-11-27T13:47:43.149989+08:00 dp=68.00 active_unknown=6 total_active=6
+2026-12-28 14:16:11,658 WARNING [ON unknown-tracked] session=PM_1127_A idx=68 t=2026-11-27T13:48:11.949989+08:00 dp=41.61 active_unknown=6 total_active=7
+2026-12-28 14:16:11,661 WARNING [ON unknown-tracked] session=PM_1127_A idx=72 t=2026-11-27T13:49:26.949989+08:00 dp=11.75 active_unknown=5 total_active=7
+2026-12-28 14:16:11,661 WARNING [ON unknown-tracked] session=PM_1127_A idx=74 t=2026-11-27T13:50:34.349989+08:00 dp=1017.67 active_unknown=5 total_active=7
+2026-12-28 14:16:11,662 WARNING [session end] session=PM_1127_A open_unknown_instances=4 open_unknown_power_w=137.7
+2026-12-28 14:16:11,663 WARNING [ON unknown-tracked] session=PM_1127_B idx=0 t=2026-11-27T14:31:24.757109+08:00 dp=978.21 active_unknown=1 total_active=1
+2026-12-28 14:16:11,663 WARNING [ON unknown-tracked] session=PM_1127_B idx=2 t=2026-11-27T14:32:03.957109+08:00 dp=79.54 active_unknown=1 total_active=1
+2026-12-28 14:16:11,664 WARNING [ON unknown-tracked] session=PM_1127_B idx=3 t=2026-11-27T14:32:22.557109+08:00 dp=1389.67 active_unknown=2 total_active=2
+2026-12-28 14:16:11,665 WARNING [OFF unmatched] session=PM_1127_B idx=5 t=2026-11-27T14:33:14.557109+08:00 dp=-863.11 label=未知 policy=legacy active=[未知:79.5W@1795761124] meta={'nearest_class': '未知', 'nearest_power_w': 79.54, 'nearest_diff_w': 783.57, 'nearest_tol_w': 431.55}
+2026-12-28 14:16:11,665 WARNING [ON unknown-tracked] session=PM_1127_B idx=6 t=2026-11-27T14:33:18.757109+08:00 dp=734.42 active_unknown=2 total_active=2
+2026-12-28 14:16:11,665 WARNING [ON unknown-tracked] session=PM_1127_B idx=8 t=2026-11-27T14:34:11.357109+08:00 dp=795.81 active_unknown=2 total_active=2
+2026-12-28 14:16:11,665 WARNING [ON unknown-tracked] session=PM_1127_B idx=9 t=2026-11-27T14:34:28.157109+08:00 dp=965.18 active_unknown=3 total_active=3
+2026-12-28 14:16:11,666 WARNING [ON unknown-tracked] session=PM_1127_B idx=12 t=2026-11-27T14:34:59.957109+08:00 dp=860.28 active_unknown=3 total_active=4
+2026-12-28 14:16:11,666 WARNING [ON unknown-tracked] session=PM_1127_B idx=13 t=2026-11-27T14:35:16.757109+08:00 dp=1282.71 active_unknown=4 total_active=5
+2026-12-28 14:16:11,667 WARNING [OFF unmatched] session=PM_1127_B idx=15 t=2026-11-27T14:35:44.557109+08:00 dp=-15.70 label=未知 policy=legacy active=[未知:79.5W@1795761124, 未知:795.8W@1795761251, 未知:1282.7W@1795761317, 空气炸锅:215.1W@1795761288] meta={'nearest_class': '未知', 'nearest_power_w': 79.54, 'nearest_diff_w': 63.84, 'nearest_tol_w': 39.77}
+2026-12-28 14:16:11,668 WARNING [ON unknown-tracked] session=PM_1127_B idx=16 t=2026-11-27T14:36:09.456015+08:00 dp=10.71 active_unknown=4 total_active=5
+2026-12-28 14:16:11,669 WARNING [ON unknown-tracked] session=PM_1127_B idx=19 t=2026-11-27T14:37:02.456015+08:00 dp=1196.29 active_unknown=4 total_active=4
+2026-12-28 14:16:11,669 WARNING [OFF unmatched] session=PM_1127_B idx=21 t=2026-11-27T14:37:36.656015+08:00 dp=-18.91 label=未知 policy=legacy active=[吸尘器:933.0W@1795761448, 未知:79.5W@1795761124, 未知:795.8W@1795761251, 未知:1282.7W@1795761317, 未知:1196.3W@1795761422] meta={'nearest_class': '未知', 'nearest_power_w': 79.54, 'nearest_diff_w': 60.62, 'nearest_tol_w': 39.77}
+2026-12-28 14:16:11,670 WARNING [OFF unmatched] session=PM_1127_B idx=22 t=2026-11-27T14:38:11.856015+08:00 dp=-18.51 label=未知 policy=legacy active=[吸尘器:933.0W@1795761448, 未知:79.5W@1795761124, 未知:795.8W@1795761251, 未知:1282.7W@1795761317, 未知:1196.3W@1795761422] meta={'nearest_class': '未知', 'nearest_power_w': 79.54, 'nearest_diff_w': 61.03, 'nearest_tol_w': 39.77}
+2026-12-28 14:16:11,674 WARNING [ON unknown-tracked] session=PM_1127_B idx=24 t=2026-11-27T14:38:30.656015+08:00 dp=462.55 active_unknown=5 total_active=5
+2026-12-28 14:16:11,674 WARNING [OFF unmatched] session=PM_1127_B idx=25 t=2026-11-27T14:38:42.456015+08:00 dp=-34.81 label=未知 policy=legacy active=[未知:79.5W@1795761124, 未知:795.8W@1795761251, 未知:1282.7W@1795761317, 未知:1196.3W@1795761422, 未知:462.5W@1795761511] meta={'nearest_class': '未知', 'nearest_power_w': 79.54, 'nearest_diff_w': 44.73, 'nearest_tol_w': 39.77}
+2026-12-28 14:16:11,675 WARNING [ON unknown-tracked] session=PM_1127_B idx=26 t=2026-11-27T14:39:19.256015+08:00 dp=955.59 active_unknown=6 total_active=6
+2026-12-28 14:16:11,675 WARNING [OFF unmatched] session=PM_1127_B idx=27 t=2026-11-27T14:39:45.456015+08:00 dp=-23.02 label=未知 policy=legacy active=[未知:79.5W@1795761124, 未知:795.8W@1795761251, 未知:1282.7W@1795761317, 未知:1196.3W@1795761422, 未知:462.5W@1795761511, 未知:955.6W@1795761559] meta={'nearest_class': '未知', 'nearest_power_w': 79.54, 'nearest_diff_w': 56.52, 'nearest_tol_w': 39.77}
+2026-12-28 14:16:11,676 WARNING [OFF unmatched] session=PM_1127_B idx=28 t=2026-11-27T14:39:58.456015+08:00 dp=-11.40 label=未知 policy=legacy active=[未知:79.5W@1795761124, 未知:795.8W@1795761251, 未知:1282.7W@1795761317, 未知:1196.3W@1795761422, 未知:462.5W@1795761511, 未知:955.6W@1795761559] meta={'nearest_class': '未知', 'nearest_power_w': 79.54, 'nearest_diff_w': 68.14, 'nearest_tol_w': 39.77}
+2026-12-28 14:16:11,676 WARNING [ON unknown-tracked] session=PM_1127_B idx=30 t=2026-11-27T14:40:28.256015+08:00 dp=23.82 active_unknown=7 total_active=8
+2026-12-28 14:16:11,678 WARNING [ON unknown-tracked] session=PM_1127_B idx=34 t=2026-11-27T14:41:29.954922+08:00 dp=905.58 active_unknown=7 total_active=8
+2026-12-28 14:16:11,678 WARNING [OFF unmatched] session=PM_1127_B idx=37 t=2026-11-27T14:42:14.554922+08:00 dp=-13.53 label=未知 policy=legacy active=[未知:79.5W@1795761124, 未知:795.8W@1795761251, 未知:1282.7W@1795761317, 未知:1196.3W@1795761422, 未知:955.6W@1795761559, 未知:905.6W@1795761690, 烘干机:314.1W@1795761723, 电饭煲:686.9W@1795761659] meta={'nearest_class': '未知', 'nearest_power_w': 79.54, 'nearest_diff_w': 66.01, 'nearest_tol_w': 39.77}
+2026-12-28 14:16:11,678 WARNING [OFF unmatched] session=PM_1127_B idx=38 t=2026-11-27T14:42:23.554922+08:00 dp=-17.17 label=未知 policy=legacy active=[未知:79.5W@1795761124, 未知:795.8W@1795761251, 未知:1282.7W@1795761317, 未知:1196.3W@1795761422, 未知:955.6W@1795761559, 未知:905.6W@1795761690, 烘干机:314.1W@1795761723, 电饭煲:686.9W@1795761659] meta={'nearest_class': '未知', 'nearest_power_w': 79.54, 'nearest_diff_w': 62.37, 'nearest_tol_w': 39.77}
+2026-12-28 14:16:11,678 WARNING [ON unknown-tracked] session=PM_1127_B idx=39 t=2026-11-27T14:42:35.554922+08:00 dp=232.72 active_unknown=7 total_active=9
+2026-12-28 14:16:11,680 WARNING [ON unknown-tracked] session=PM_1127_B idx=41 t=2026-11-27T14:43:04.754921+08:00 dp=733.54 active_unknown=8 total_active=9
+2026-12-28 14:16:11,681 WARNING [ON unknown-tracked] session=PM_1127_B idx=43 t=2026-11-27T14:43:44.954922+08:00 dp=961.69 active_unknown=8 total_active=9
+2026-12-28 14:16:11,682 WARNING [ON unknown-tracked] session=PM_1127_B idx=46 t=2026-11-27T14:44:25.154922+08:00 dp=770.58 active_unknown=7 total_active=8
+2026-12-28 14:16:11,683 WARNING [ON unknown-tracked] session=PM_1127_B idx=49 t=2026-11-27T14:45:20.154922+08:00 dp=1503.34 active_unknown=7 total_active=9
+2026-12-28 14:16:11,684 WARNING [ON unknown-tracked] session=PM_1127_B idx=51 t=2026-11-27T14:45:45.754921+08:00 dp=911.19 active_unknown=7 total_active=9
+2026-12-28 14:16:11,685 WARNING [ON unknown-tracked] session=PM_1127_B idx=53 t=2026-11-27T14:46:26.053828+08:00 dp=995.17 active_unknown=7 total_active=9
+2026-12-28 14:16:11,686 WARNING [ON unknown-tracked] session=PM_1127_B idx=56 t=2026-11-27T14:47:06.253828+08:00 dp=696.63 active_unknown=6 total_active=8
+2026-12-28 14:16:11,686 WARNING [ON unknown-tracked] session=PM_1127_B idx=58 t=2026-11-27T14:47:46.653828+08:00 dp=817.12 active_unknown=7 total_active=8
+2026-12-28 14:16:11,688 WARNING [ON unknown-tracked] session=PM_1127_B idx=60 t=2026-11-27T14:48:26.853828+08:00 dp=966.75 active_unknown=7 total_active=8
+2026-12-28 14:16:11,688 WARNING [ON unknown-tracked] session=PM_1127_B idx=62 t=2026-11-27T14:49:07.053828+08:00 dp=928.46 active_unknown=7 total_active=8
+2026-12-28 14:16:11,688 WARNING [OFF unmatched] session=PM_1127_B idx=63 t=2026-11-27T14:49:18.253828+08:00 dp=-8.35 label=跑步机 policy=legacy active=[未知:79.5W@1795761124, 未知:232.7W@1795761756, 未知:961.7W@1795761825, 未知:995.2W@1795761986, 未知:696.6W@1795762026, 未知:966.7W@1795762107, 未知:928.5W@1795762147, 电饭煲:686.9W@1795761659] meta={'nearest_class': '未知', 'nearest_power_w': 79.54, 'nearest_diff_w': 71.18, 'nearest_tol_w': 39.77}
+2026-12-28 14:16:11,690 WARNING [ON unknown-tracked] session=PM_1127_B idx=66 t=2026-11-27T14:49:47.253828+08:00 dp=781.73 active_unknown=7 total_active=9
+2026-12-28 14:16:11,691 WARNING [ON unknown-tracked] session=PM_1127_B idx=70 t=2026-11-27T14:50:50.352734+08:00 dp=565.89 active_unknown=7 total_active=9
+2026-12-28 14:16:11,693 WARNING [ON unknown-tracked] session=PM_1127_B idx=73 t=2026-11-27T14:51:26.352734+08:00 dp=991.08 active_unknown=7 total_active=8
+2026-12-28 14:16:11,693 WARNING [ON unknown-tracked] session=PM_1127_B idx=76 t=2026-11-27T14:52:01.352734+08:00 dp=1359.40 active_unknown=6 total_active=7
+2026-12-28 14:16:11,694 WARNING [ON unknown-tracked] session=PM_1127_B idx=78 t=2026-11-27T14:52:38.552734+08:00 dp=850.09 active_unknown=6 total_active=7
+2026-12-28 14:16:11,694 WARNING [ON unknown-tracked] session=PM_1127_B idx=80 t=2026-11-27T14:53:14.752734+08:00 dp=664.70 active_unknown=6 total_active=7
+2026-12-28 14:16:11,694 WARNING [ON unknown-tracked] session=PM_1127_B idx=82 t=2026-11-27T14:53:50.752734+08:00 dp=880.92 active_unknown=6 total_active=7
+2026-12-28 14:16:11,696 WARNING [ON unknown-tracked] session=PM_1127_B idx=84 t=2026-11-27T14:54:15.552734+08:00 dp=931.99 active_unknown=6 total_active=7
+2026-12-28 14:16:11,696 WARNING [ON unknown-tracked] session=PM_1127_B idx=87 t=2026-11-27T14:54:55.952734+08:00 dp=704.08 active_unknown=6 total_active=8
+2026-12-28 14:16:11,697 WARNING [OFF unmatched] session=PM_1127_B idx=89 t=2026-11-27T14:56:17.651640+08:00 dp=-8.55 label=未知 policy=legacy active=[未知:232.7W@1795761756, 未知:966.7W@1795762107, 未知:565.9W@1795762250, 未知:664.7W@1795762395, 未知:932.0W@1795762456, 烤箱:684.4W@1795762467, 电取暖器:1865.2W@1795762236] meta={'nearest_class': '未知', 'nearest_power_w': 232.72, 'nearest_diff_w': 224.17, 'nearest_tol_w': 116.36}
+2026-12-28 14:16:11,698 WARNING [OFF unmatched] session=PM_1127_B idx=91 t=2026-11-27T14:57:24.651640+08:00 dp=-29.45 label=未知 policy=legacy active=[未知:232.7W@1795761756, 未知:966.7W@1795762107, 未知:565.9W@1795762250, 未知:664.7W@1795762395, 未知:932.0W@1795762456, 水泵:527.6W@1795762623, 烤箱:684.4W@1795762467, 电取暖器:1865.2W@1795762236] meta={'nearest_class': '未知', 'nearest_power_w': 232.72, 'nearest_diff_w': 203.27, 'nearest_tol_w': 116.36}
+2026-12-28 14:16:11,699 WARNING [ON unknown-tracked] session=PM_1127_B idx=94 t=2026-11-27T14:58:42.651640+08:00 dp=26.22 active_unknown=5 total_active=9
+2026-12-28 14:16:11,700 WARNING [OFF unmatched] session=PM_1127_B idx=97 t=2026-11-27T15:00:04.651640+08:00 dp=-81.36 label=LED照明 policy=legacy active=[未知:565.9W@1795762250, 未知:664.7W@1795762395, 未知:932.0W@1795762456, 未知:26.2W@1795762723, 水泵:527.6W@1795762623, 烤箱:684.4W@1795762467, 电取暖器:1865.2W@1795762236] meta={'nearest_class': '未知', 'nearest_power_w': 26.22, 'nearest_diff_w': 55.14, 'nearest_tol_w': 40.68}
+2026-12-28 14:16:11,702 WARNING [session end] session=PM_1127_B open_unknown_instances=4 open_unknown_power_w=2188.8
+========================================================================================
+[s50_event_energy] events=509 sessions=6 monitored=3.35 h
+  status: {'attributed': 103, 'unknown': 362, 'unmatched_off': 44, 'ignored_unknown': 0}
+  covered buckets: 2 day / 1 week / 1 month / 1 year
+  total_kwh=8.9050 known=1.6700 unknown=7.2350 (81.2%)
+  bus_total_kwh=5.5464 attributed_share=160.6%
+  class summary (avg calendar kWh/day | norm kWh/day | total kWh):
+    未知           total=   7.2350  day=  3.6175  week=  7.235  month=  7.235  year=    7.24  norm_day= 51.7884  events(on/off)=194/203
+    电取暖器         total=   0.3233  day=  0.1617  week=  0.323  month=  0.323  year=    0.32  norm_day=  2.3142  events(on/off)=1/0
+    吹风机          total=   0.2173  day=  0.1087  week=  0.217  month=  0.217  year=    0.22  norm_day=  1.5556  events(on/off)=3/3
+    电磁炉          total=   0.1859  day=  0.0930  week=  0.186  month=  0.186  year=    0.19  norm_day=  1.3308  events(on/off)=4/4
+    水泵           total=   0.1749  day=  0.0874  week=  0.175  month=  0.175  year=    0.17  norm_day=  1.2518  events(on/off)=2/2
+    电饭煲          total=   0.1560  day=  0.0780  week=  0.156  month=  0.156  year=    0.16  norm_day=  1.1167  events(on/off)=2/2
+    抽油烟机         total=   0.1085  day=  0.0543  week=  0.109  month=  0.109  year=    0.11  norm_day=  0.7769  events(on/off)=2/3
+    吸尘器          total=   0.1070  day=  0.0535  week=  0.107  month=  0.107  year=    0.11  norm_day=  0.7659  events(on/off)=3/3
+    烤箱           total=   0.1037  day=  0.0519  week=  0.104  month=  0.104  year=    0.10  norm_day=  0.7424  events(on/off)=3/2
+    电压力锅         total=   0.0809  day=  0.0404  week=  0.081  month=  0.081  year=    0.08  norm_day=  0.5788  events(on/off)=2/2
+    烧水壶          total=   0.0585  day=  0.0293  week=  0.059  month=  0.059  year=    0.06  norm_day=  0.4188  events(on/off)=2/2
+    空气炸锅         total=   0.0429  day=  0.0214  week=  0.043  month=  0.043  year=    0.04  norm_day=  0.3070  events(on/off)=3/3
+  synthetic_validation: PASS {'A': 730.0, 'B': 182.25, 'C': 115.583333}
+  -> outputs\disagg_event_energy\legacy_baseline\all_detected\summary.json
+  -> log: outputs\disagg_event_energy\legacy_baseline\all_detected\event_energy.log

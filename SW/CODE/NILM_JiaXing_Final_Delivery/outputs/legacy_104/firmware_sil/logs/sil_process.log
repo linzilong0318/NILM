@@ -1,0 +1,17 @@
+[2026-12-27 08:45:49] ================================================================================
+[2026-12-27 08:45:49] NILM C 算法软件在环（SIL）测试开始
+[2026-12-27 08:45:49] package=F:\Project\NILM\Code\NILM_JiaXing_Final_Delivery
+[2026-12-27 08:45:50] python=3.12.14 platform=Windows-11-10.0.26300-SP0
+[2026-12-27 08:45:50] ================================================================================
+[2026-12-27 08:45:57] STAGE build: PASS | cmd=mingw32-make.EXE clean all rc=0 cli=F:\Project\NILM\Code\NILM_JiaXing_Final_Delivery\firmware\build\nilm_cli.exe test=F:\Project\NILM\Code\NILM_JiaXing_Final_Delivery\firmware\build\test_nilm.exe gcc=gcc (x86_64-posix-seh-rev0, Built by MinGW-W64 project) 8.1.0 | elapsed=6.989s
+[2026-12-27 08:46:02] STAGE vectors: PASS | rc=0 manifest=ok | elapsed=5.245s
+[2026-12-27 08:46:02] STAGE unit: PASS | cases=24 pass=24 fail=0 SUMMARY|total=24|pass=24|fail=0 | elapsed=0.330s
+[2026-12-27 08:46:05] STAGE feature: PASS | clips=58 points=6032 fail_points=0 max_abs_err=2.968e-06 worst_feature=sc_flat tol=abs 0.0001+rel 1e-05 | elapsed=2.670s
+[2026-12-27 08:46:09] STAGE pred_clips: PASS | pairs=116 fail=0 all21_test top1=0.9524 multiload_test top1=1.0 cpu_ms median all21=14.000 multiload=13.000 | elapsed=4.426s
+[2026-12-27 08:46:09] STAGE pred_split: PASS | all21 n=320 acc=0.9875 agree=1.0; multiload n=188 acc=1.0 agree=1.0 | elapsed=0.196s
+[2026-12-27 08:46:10] STAGE events: PASS | cases=10 parity_fail=0 metric_mismatch=0 std vote2 P=0.9542 R=0.969 FDR=0.0458 | vote3 P=0.9685 R=0.9535 FDR=0.0315 targets_met=True event_opt_match=True | elapsed=0.795s
+[2026-12-27 08:46:12] STAGE edge: PASS | checks=25 fail=0 | elapsed=1.342s
+[2026-12-27 08:46:12] ================================================================================
+[2026-12-27 08:46:12] SIL VERDICT: PASS  elapsed=22.12s
+[2026-12-27 08:46:12] criteria: {"build_strict_ok": true, "unit_tests_ok": true, "feature_parity_104d_ok": true, "raw_clip_prediction_ok": true, "test_split_prediction_ok": true, "event_detection_ok": true, "edge_cases_ok": true}
+[2026-12-27 08:46:12] summary -> F:\Project\NILM\Code\NILM_JiaXing_Final_Delivery\firmware\sil\results\sil_summary.json

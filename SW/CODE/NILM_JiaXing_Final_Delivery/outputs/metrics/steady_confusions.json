@@ -1,0 +1,342 @@
+{
+ "P1_random": {
+  "model": "rf:full",
+  "macro_f1": 0.9951,
+  "scope": "seen_only",
+  "top_confusions": [
+   {
+    "true": "冰箱",
+    "pred": "电饭煲",
+    "n": 1,
+    "rate_of_true": 0.0105,
+    "rate_of_pred": 0.0071,
+    "sym_n": 1
+   },
+   {
+    "true": "微波炉",
+    "pred": "空调",
+    "n": 1,
+    "rate_of_true": 0.0182,
+    "rate_of_pred": 0.004,
+    "sym_n": 1
+   },
+   {
+    "true": "水泵",
+    "pred": "洗衣机",
+    "n": 1,
+    "rate_of_true": 0.0167,
+    "rate_of_pred": 0.0043,
+    "sym_n": 1
+   },
+   {
+    "true": "水泵",
+    "pred": "空调",
+    "n": 1,
+    "rate_of_true": 0.0167,
+    "rate_of_pred": 0.004,
+    "sym_n": 1
+   },
+   {
+    "true": "洗碗机",
+    "pred": "电饭煲",
+    "n": 1,
+    "rate_of_true": 0.0167,
+    "rate_of_pred": 0.0071,
+    "sym_n": 1
+   },
+   {
+    "true": "烧水壶",
+    "pred": "电饭煲",
+    "n": 1,
+    "rate_of_true": 0.0167,
+    "rate_of_pred": 0.0071,
+    "sym_n": 1
+   },
+   {
+    "true": "电视",
+    "pred": "电取暖器",
+    "n": 1,
+    "rate_of_true": 0.005,
+    "rate_of_pred": 0.0099,
+    "sym_n": 1
+   },
+   {
+    "true": "电风扇",
+    "pred": "跑步机",
+    "n": 1,
+    "rate_of_true": 0.0312,
+    "rate_of_pred": 0.0164,
+    "sym_n": 1
+   },
+   {
+    "true": "电饭煲",
+    "pred": "LED照明",
+    "n": 1,
+    "rate_of_true": 0.0072,
+    "rate_of_pred": 0.004,
+    "sym_n": 1
+   }
+  ]
+ },
+ "P2_group": {
+  "model": "gnb:fisher30",
+  "macro_f1": 0.3875,
+  "scope": "seen_only",
+  "top_confusions": [
+   {
+    "true": "空调",
+    "pred": "电视",
+    "n": 18,
+    "rate_of_true": 0.0837,
+    "rate_of_pred": 0.0829,
+    "sym_n": 18
+   },
+   {
+    "true": "电饭煲",
+    "pred": "电取暖器",
+    "n": 10,
+    "rate_of_true": 0.2439,
+    "rate_of_pred": 0.2222,
+    "sym_n": 19
+   },
+   {
+    "true": "洗衣机",
+    "pred": "电饭煲",
+    "n": 4,
+    "rate_of_true": 0.0179,
+    "rate_of_pred": 0.087,
+    "sym_n": 4
+   },
+   {
+    "true": "冰箱",
+    "pred": "电饭煲",
+    "n": 1,
+    "rate_of_true": 0.0105,
+    "rate_of_pred": 0.0217,
+    "sym_n": 1
+   },
+   {
+    "true": "抽油烟机",
+    "pred": "电饭煲",
+    "n": 1,
+    "rate_of_true": 0.005,
+    "rate_of_pred": 0.0217,
+    "sym_n": 1
+   },
+   {
+    "true": "电视",
+    "pred": "电取暖器",
+    "n": 1,
+    "rate_of_true": 0.005,
+    "rate_of_pred": 0.0222,
+    "sym_n": 1
+   },
+   {
+    "true": "电风扇",
+    "pred": "电饭煲",
+    "n": 1,
+    "rate_of_true": 0.0323,
+    "rate_of_pred": 0.0217,
+    "sym_n": 1
+   },
+   {
+    "true": "电饭煲",
+    "pred": "空调",
+    "n": 1,
+    "rate_of_true": 0.0244,
+    "rate_of_pred": 0.0051,
+    "sym_n": 1
+   }
+  ]
+ },
+ "P3_session": {
+  "model": "knn:fisher30",
+  "macro_f1": 0.3402,
+  "scope": "seen_only",
+  "top_confusions": [
+   {
+    "true": "电取暖器",
+    "pred": "电饭煲",
+    "n": 44,
+    "rate_of_true": 0.4444,
+    "rate_of_pred": 0.4536,
+    "sym_n": 78
+   },
+   {
+    "true": "空调",
+    "pred": "吸尘器",
+    "n": 34,
+    "rate_of_true": 0.136,
+    "rate_of_pred": 0.3238,
+    "sym_n": 34
+   },
+   {
+    "true": "空调",
+    "pred": "LED照明",
+    "n": 18,
+    "rate_of_true": 0.072,
+    "rate_of_pred": 0.0672,
+    "sym_n": 18
+   },
+   {
+    "true": "电取暖器",
+    "pred": "吹风机",
+    "n": 10,
+    "rate_of_true": 0.101,
+    "rate_of_pred": 0.1176,
+    "sym_n": 10
+   },
+   {
+    "true": "洗衣机",
+    "pred": "吹风机",
+    "n": 8,
+    "rate_of_true": 0.0343,
+    "rate_of_pred": 0.0941,
+    "sym_n": 8
+   },
+   {
+    "true": "电饭煲",
+    "pred": "吹风机",
+    "n": 5,
+    "rate_of_true": 0.0556,
+    "rate_of_pred": 0.0588,
+    "sym_n": 7
+   },
+   {
+    "true": "洗衣机",
+    "pred": "抽油烟机",
+    "n": 3,
+    "rate_of_true": 0.0129,
+    "rate_of_pred": 0.0145,
+    "sym_n": 3
+   },
+   {
+    "true": "抽油烟机",
+    "pred": "吹风机",
+    "n": 1,
+    "rate_of_true": 0.0049,
+    "rate_of_pred": 0.0118,
+    "sym_n": 1
+   },
+   {
+    "true": "电风扇",
+    "pred": "电视",
+    "n": 1,
+    "rate_of_true": 0.0312,
+    "rate_of_pred": 0.005,
+    "sym_n": 1
+   },
+   {
+    "true": "空调",
+    "pred": "电视",
+    "n": 1,
+    "rate_of_true": 0.004,
+    "rate_of_pred": 0.005,
+    "sym_n": 1
+   }
+  ]
+ },
+ "P4_event": {
+  "model": "cnn1d",
+  "variant": "waveform",
+  "macro_f1": 0.6348,
+  "top_confusions": [
+   {
+    "true": "烤箱",
+    "pred": "烧水壶",
+    "n": 5,
+    "rate_of_true": 0.625,
+    "rate_of_pred": 0.3571,
+    "sym_n": 5
+   },
+   {
+    "true": "LED照明",
+    "pred": "抽油烟机",
+    "n": 4,
+    "rate_of_true": 0.1481,
+    "rate_of_pred": 0.2353,
+    "sym_n": 5
+   },
+   {
+    "true": "水泵",
+    "pred": "洗衣机",
+    "n": 4,
+    "rate_of_true": 0.2857,
+    "rate_of_pred": 0.1905,
+    "sym_n": 5
+   },
+   {
+    "true": "烘干机",
+    "pred": "洗衣机",
+    "n": 3,
+    "rate_of_true": 0.2,
+    "rate_of_pred": 0.1429,
+    "sym_n": 3
+   },
+   {
+    "true": "电饭煲",
+    "pred": "吹风机",
+    "n": 3,
+    "rate_of_true": 0.2727,
+    "rate_of_pred": 0.1765,
+    "sym_n": 3
+   },
+   {
+    "true": "烧水壶",
+    "pred": "吹风机",
+    "n": 2,
+    "rate_of_true": 0.3333,
+    "rate_of_pred": 0.1176,
+    "sym_n": 3
+   },
+   {
+    "true": "洗碗机",
+    "pred": "空调",
+    "n": 2,
+    "rate_of_true": 0.1333,
+    "rate_of_pred": 0.2857,
+    "sym_n": 2
+   },
+   {
+    "true": "烘干机",
+    "pred": "吹风机",
+    "n": 2,
+    "rate_of_true": 0.1333,
+    "rate_of_pred": 0.1176,
+    "sym_n": 2
+   },
+   {
+    "true": "烤箱",
+    "pred": "洗碗机",
+    "n": 2,
+    "rate_of_true": 0.25,
+    "rate_of_pred": 0.1333,
+    "sym_n": 2
+   },
+   {
+    "true": "电压力锅",
+    "pred": "电饭煲",
+    "n": 2,
+    "rate_of_true": 0.1538,
+    "rate_of_pred": 0.1538,
+    "sym_n": 2
+   },
+   {
+    "true": "电磁炉",
+    "pred": "抽油烟机",
+    "n": 2,
+    "rate_of_true": 0.1429,
+    "rate_of_pred": 0.1176,
+    "sym_n": 2
+   },
+   {
+    "true": "电视",
+    "pred": "抽油烟机",
+    "n": 2,
+    "rate_of_true": 0.2222,
+    "rate_of_pred": 0.1176,
+    "sym_n": 2
+   }
+  ]
+ }
+}

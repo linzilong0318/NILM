@@ -1,0 +1,726 @@
+[2026-12-28 14:17:38] toolchain_dir=C:\ST\STM32CubeIDE_1.16.0\STM32CubeIDE\plugins\com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.12.3.rel1.win32_1.0.200.202406191623\tools\bin
+[2026-12-28 14:17:38] $ C:\ST\STM32CubeIDE_1.16.0\STM32CubeIDE\plugins\com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.12.3.rel1.win32_1.0.200.202406191623\tools\bin\arm-none-eabi-gcc.exe --version
+[2026-12-28 14:17:38] arm-none-eabi-gcc.exe (GNU Tools for STM32 12.3.rel1.20240612-1315) 12.3.1 20230626
+Copyright (C) 2022 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+[2026-12-28 14:17:38] [rc] 0  elapsed=0.38s
+[2026-12-28 14:17:39] $ C:\ST\STM32CubeIDE_1.16.0\STM32CubeIDE\plugins\com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.12.3.rel1.win32_1.0.200.202406191623\tools\bin\arm-none-eabi-gcc.exe -mcpu=cortex-m4 -mthumb -mfpu=fpv4-sp-d16 -mfloat-abi=hard -std=c99 -Os -Wall -Wextra -Werror -pedantic -ffunction-sections -fdata-sections -fno-common -fstack-usage -Iinclude -Itarget -c src/nilm_context.c -o F:\Project\NILM\Code\NILM_JiaXing_Final_Delivery\firmware\target\build\obj\nilm_context.o
+[2026-12-28 14:17:39] [rc] 0  elapsed=1.19s
+[2026-12-28 14:17:41] $ C:\ST\STM32CubeIDE_1.16.0\STM32CubeIDE\plugins\com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.12.3.rel1.win32_1.0.200.202406191623\tools\bin\arm-none-eabi-gcc.exe -mcpu=cortex-m4 -mthumb -mfpu=fpv4-sp-d16 -mfloat-abi=hard -std=c99 -Os -Wall -Wextra -Werror -pedantic -ffunction-sections -fdata-sections -fno-common -fstack-usage -Iinclude -Itarget -c src/nilm_features.c -o F:\Project\NILM\Code\NILM_JiaXing_Final_Delivery\firmware\target\build\obj\nilm_features.o
+[2026-12-28 14:17:41] [rc] 0  elapsed=1.39s
+[2026-12-28 14:17:42] $ C:\ST\STM32CubeIDE_1.16.0\STM32CubeIDE\plugins\com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.12.3.rel1.win32_1.0.200.202406191623\tools\bin\arm-none-eabi-gcc.exe -mcpu=cortex-m4 -mthumb -mfpu=fpv4-sp-d16 -mfloat-abi=hard -std=c99 -Os -Wall -Wextra -Werror -pedantic -ffunction-sections -fdata-sections -fno-common -fstack-usage -Iinclude -Itarget -c src/nilm_knn.c -o F:\Project\NILM\Code\NILM_JiaXing_Final_Delivery\firmware\target\build\obj\nilm_knn.o
+[2026-12-28 14:17:42] [rc] 0  elapsed=1.28s
+[2026-12-28 14:17:44] $ C:\ST\STM32CubeIDE_1.16.0\STM32CubeIDE\plugins\com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.12.3.rel1.win32_1.0.200.202406191623\tools\bin\arm-none-eabi-gcc.exe -mcpu=cortex-m4 -mthumb -mfpu=fpv4-sp-d16 -mfloat-abi=hard -std=c99 -Os -Wall -Wextra -Werror -pedantic -ffunction-sections -fdata-sections -fno-common -fstack-usage -Iinclude -Itarget -c src/nilm_events.c -o F:\Project\NILM\Code\NILM_JiaXing_Final_Delivery\firmware\target\build\obj\nilm_events.o
+[2026-12-28 14:17:44] [rc] 0  elapsed=2.02s
+[2026-12-28 14:17:46] $ C:\ST\STM32CubeIDE_1.16.0\STM32CubeIDE\plugins\com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.12.3.rel1.win32_1.0.200.202406191623\tools\bin\arm-none-eabi-gcc.exe -mcpu=cortex-m4 -mthumb -mfpu=fpv4-sp-d16 -mfloat-abi=hard -std=c99 -Os -Wall -Wextra -Werror -pedantic -ffunction-sections -fdata-sections -fno-common -fstack-usage -Iinclude -Itarget -c src/nilm_model_data.c -o F:\Project\NILM\Code\NILM_JiaXing_Final_Delivery\firmware\target\build\obj\nilm_model_data.o
+[2026-12-28 14:17:46] [rc] 0  elapsed=1.70s
+[2026-12-28 14:17:48] $ C:\ST\STM32CubeIDE_1.16.0\STM32CubeIDE\plugins\com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.12.3.rel1.win32_1.0.200.202406191623\tools\bin\arm-none-eabi-gcc.exe -mcpu=cortex-m4 -mthumb -mfpu=fpv4-sp-d16 -mfloat-abi=hard -std=c99 -Os -Wall -Wextra -Werror -pedantic -ffunction-sections -fdata-sections -fno-common -fstack-usage -Iinclude -Itarget -c tests/footprint_main.c -o F:\Project\NILM\Code\NILM_JiaXing_Final_Delivery\firmware\target\build\obj\footprint_main.o
+[2026-12-28 14:17:48] [rc] 0  elapsed=1.82s
+[2026-12-28 14:17:49] $ C:\ST\STM32CubeIDE_1.16.0\STM32CubeIDE\plugins\com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.12.3.rel1.win32_1.0.200.202406191623\tools\bin\arm-none-eabi-gcc.exe -mcpu=cortex-m4 -mthumb -mfpu=fpv4-sp-d16 -mfloat-abi=hard -c target/startup_n32g455.S -o F:\Project\NILM\Code\NILM_JiaXing_Final_Delivery\firmware\target\build\obj\startup_n32g455.o
+[2026-12-28 14:17:49] [rc] 0  elapsed=1.63s
+[2026-12-28 14:17:51] $ C:\ST\STM32CubeIDE_1.16.0\STM32CubeIDE\plugins\com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.12.3.rel1.win32_1.0.200.202406191623\tools\bin\arm-none-eabi-gcc.exe -mcpu=cortex-m4 -mthumb -mfpu=fpv4-sp-d16 -mfloat-abi=hard --specs=nano.specs --specs=nosys.specs -nostartfiles -Wl,--gc-sections -Wl,-e,Reset_Handler -Wl,--print-memory-usage -Wl,-Map=F:\Project\NILM\Code\NILM_JiaXing_Final_Delivery\firmware\target\build\out\nilm_n32g455_budget_400k100k.map -TF:\Project\NILM\Code\NILM_JiaXing_Final_Delivery\firmware\target\n32g455_budget_400k100k.ld F:\Project\NILM\Code\NILM_JiaXing_Final_Delivery\firmware\target\build\obj\nilm_context.o F:\Project\NILM\Code\NILM_JiaXing_Final_Delivery\firmware\target\build\obj\nilm_features.o F:\Project\NILM\Code\NILM_JiaXing_Final_Delivery\firmware\target\build\obj\nilm_knn.o F:\Project\NILM\Code\NILM_JiaXing_Final_Delivery\firmware\target\build\obj\nilm_events.o F:\Project\NILM\Code\NILM_JiaXing_Final_Delivery\firmware\target\build\obj\nilm_model_data.o F:\Project\NILM\Code\NILM_JiaXing_Final_Delivery\firmware\target\build\obj\footprint_main.o F:\Project\NILM\Code\NILM_JiaXing_Final_Delivery\firmware\target\build\obj\startup_n32g455.o -o F:\Project\NILM\Code\NILM_JiaXing_Final_Delivery\firmware\target\build\out\nilm_n32g455_budget_400k100k.elf -lm
+[2026-12-28 14:17:51] Memory region         Used Size  Region Size  %age Used
+           FLASH:      236968 B       400 KB     57.85%
+             RAM:       91032 B       100 KB     88.90%
+[2026-12-28 14:17:51] [rc] 0  elapsed=1.45s
+[2026-12-28 14:17:51] $ C:\ST\STM32CubeIDE_1.16.0\STM32CubeIDE\plugins\com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.12.3.rel1.win32_1.0.200.202406191623\tools\bin\arm-none-eabi-size.exe F:\Project\NILM\Code\NILM_JiaXing_Final_Delivery\firmware\target\build\out\nilm_n32g455_budget_400k100k.elf
+[2026-12-28 14:17:51] text	   data	    bss	    dec	    hex	filename
+ 236872	     96	  90936	 327904	  500e0	F:\Project\NILM\Code\NILM_JiaXing_Final_Delivery\firmware\target\build\out\nilm_n32g455_budget_400k100k.elf
+[2026-12-28 14:17:51] [rc] 0  elapsed=0.37s
+[2026-12-28 14:17:51] $ C:\ST\STM32CubeIDE_1.16.0\STM32CubeIDE\plugins\com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.12.3.rel1.win32_1.0.200.202406191623\tools\bin\arm-none-eabi-readelf.exe -S -W F:\Project\NILM\Code\NILM_JiaXing_Final_Delivery\firmware\target\build\out\nilm_n32g455_budget_400k100k.elf
+[2026-12-28 14:17:51] There are 13 section headers, starting at offset 0x3d97c:
+
+Section Headers:
+  [Nr] Name              Type            Addr     Off    Size   ES Flg Lk Inf Al
+  [ 0]                   NULL            00000000 000000 000000 00      0   0  0
+  [ 1] .isr_vector       PROGBITS        08000000 001000 000040 00   A  0   0  1
+  [ 2] .text             PROGBITS        08000040 001040 0066f8 00  AX  0   0  8
+  [ 3] .rodata           PROGBITS        08006738 007738 033610 00   A  0   0  8
+  [ 4] .data             PROGBITS        20000000 03b000 000060 00  WA  0   0  8
+  [ 5] .bss              NOBITS          20000060 03b060 014334 00  WA  0   0  8
+  [ 6] .stack_reserve    NOBITS          20014394 03b394 002004 00  WA  0   0  1
+  [ 7] .ARM.attributes   ARM_ATTRIBUTES  00000000 03b060 000032 00      0   0  1
+  [ 8] .comment          PROGBITS        00000000 03b092 000043 01  MS  0   0  1
+  [ 9] .debug_frame      PROGBITS        00000000 03b0d8 000770 00      0   0  4
+  [10] .symtab           SYMTAB          00000000 03b848 001600 10     11 251  4
+  [11] .strtab           STRTAB          00000000 03ce48 000abf 00      0   0  1
+  [12] .shstrtab         STRTAB          00000000 03d907 000075 00      0   0  1
+Key to Flags:
+  W (write), A (alloc), X (execute), M (merge), S (strings), I (info),
+  L (link order), O (extra OS processing required), G (group), T (TLS),
+  C (compressed), x (unknown), o (OS specific), E (exclude),
+  D (mbind), y (purecode), p (processor specific)
+[2026-12-28 14:17:51] [rc] 0  elapsed=0.30s
+[2026-12-28 14:17:52] $ C:\ST\STM32CubeIDE_1.16.0\STM32CubeIDE\plugins\com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.12.3.rel1.win32_1.0.200.202406191623\tools\bin\arm-none-eabi-nm.exe -S --size-sort F:\Project\NILM\Code\NILM_JiaXing_Final_Delivery\firmware\target\build\out\nilm_n32g455_budget_400k100k.elf
+[2026-12-28 14:17:52] 20000010 00000004 D _impure_ptr
+08004810 00000004 T atan2
+080047b4 00000004 W BusFault_Handler
+080047b4 00000004 W DebugMon_Handler
+080047b4 00000004 T Default_Handler
+20014390 00000004 B g_footprint_sink
+080047b4 00000004 W HardFault_Handler
+080047b4 00000004 W MemManage_Handler
+080047b4 00000004 W NMI_Handler
+080047b4 00000004 W PendSV_Handler
+080047b4 00000004 W SVC_Handler
+080047b4 00000004 W SysTick_Handler
+080047b4 00000004 W UsageFault_Handler
+20000008 00000008 d one
+20000000 00000008 d tiny
+0800672c 0000000c T __errno
+08000878 00000010 T __aeabi_cdcmpeq
+08000878 00000010 T __aeabi_cdcmple
+08005bc8 00000010 T fabs
+08039d38 00000010 r init_jk
+080066f4 00000010 T memset
+08004a40 00000010 T nan
+0802d7c0 00000010 r nilm_model_all21_sel
+08039aec 00000010 r nilm_model_multiload_sel
+08000888 00000012 T __aeabi_dcmpeq
+080008c4 00000012 T __aeabi_dcmpge
+080008d8 00000012 T __aeabi_dcmpgt
+080008b0 00000012 T __aeabi_dcmple
+0800089c 00000012 T __aeabi_dcmplt
+08015b90 00000014 r nilm_model_guard_multiload_sel
+08039b18 00000018 r CSWTCH.8
+08039b00 00000018 r CSWTCH.9
+080002c4 0000001e T __aeabi_ui2d
+080002c4 0000001e T __floatunsidf
+08002290 0000001e T nilm_knn_predict_guarded
+08000868 00000020 T __aeabi_cdrcmple
+08039cd8 00000020 r atanhi
+08039cb8 00000020 r atanlo
+080002e4 00000022 T __aeabi_i2d
+080002e4 00000022 T __floatsidf
+0800240c 00000024 t median_inplace_f32
+08006704 00000026 T strncpy
+080008ec 0000002c T __aeabi_dcmpun
+080008ec 0000002c T __unorddf2
+08015ac4 0000002c r nilm_model_guard_multiload_classes
+08039a40 0000002c r nilm_model_multiload_classes
+080023dc 00000030 t median_sorted_f32
+08015ba4 00000030 R nilm_model_all21
+08006884 00000030 R nilm_model_guard_multiload
+0802d7d0 00000030 R nilm_model_multiload
+08000a08 00000034 T nilm_context_footprint
+080047b8 0000003e T Reset_Handler
+08000000 00000040 R g_pfnVectors
+08002858 00000040 t median_window_at.constprop.0
+0802d780 00000040 r nilm_model_all21_mean
+0802d740 00000040 r nilm_model_all21_scale
+08039aac 00000040 r nilm_model_multiload_mean
+08039a6c 00000040 r nilm_model_multiload_scale
+08039cf8 00000040 r PIo2
+0800230c 00000040 t sort_f32_asc
+08000308 00000042 T __aeabi_f2d
+08000308 00000042 T __extendsfdf2
+20000014 0000004c D _impure_data
+08000918 0000004e T __aeabi_d2iz
+08000918 0000004e T __fixdfsi
+08015b40 00000050 r nilm_model_guard_multiload_mean
+08015af0 00000050 r nilm_model_guard_multiload_scale
+08004af8 00000054 T __fpclassifyd
+08004a50 00000054 T fmax
+08004aa4 00000054 T fmin
+0802d6ec 00000054 r nilm_model_all21_classes
+08002494 00000058 t median_p5_range
+08004894 00000058 T sqrt
+0800035c 0000005a T __aeabi_l2d
+0800035c 0000005a T __floatdidf
+080022ae 0000005e t sift_f32
+08002430 00000064 t median_p1_range
+0800034c 0000006a T __aeabi_ul2d
+0800034c 0000006a T __floatundidf
+0800221c 00000074 t nilm_knn_predict_guarded.part.0
+080007ec 0000007a T __cmpdf2
+080007ec 0000007a T __eqdf2
+080007ec 0000007a T __nedf2
+08004818 0000007c T log10
+08039b30 00000080 r npio2_hw
+080007e4 00000082 T __ledf2
+080007e4 00000082 T __ltdf2
+080007dc 0000008a T __gedf2
+080007dc 0000008a T __gtdf2
+0800234c 0000008e t tr_env_at
+08000968 0000009e T __aeabi_d2f
+08000968 0000009e T __truncdfsf2
+080048f0 000000a8 T cos
+08004998 000000a8 T sin
+08004700 000000b4 T main
+08002898 000000b4 t tr_sift_peaks.constprop.0
+08004d00 000000f8 T ceil
+08004df8 000000f8 T floor
+080065f8 000000fc T scalbn
+08039bb0 00000108 r two_over_pi
+08005388 00000114 T __ieee754_log10
+08002e40 00000166 t refine_5hz.constprop.0
+08005080 00000174 T __kernel_sin
+080051f8 0000018c T __ieee754_atan2
+08004ef0 0000018c T __kernel_cos
+08004b4c 000001b4 T __ieee754_sqrt
+0800060c 000001d0 T __aeabi_ddiv
+0800060c 000001d0 T __divdf3
+080003b8 00000254 T __aeabi_dmul
+080003b8 00000254 T __muldf3
+0800004c 00000276 T __adddf3
+0800004c 00000276 T __aeabi_dadd
+08000048 0000027a T __aeabi_dsub
+08000048 0000027a T __subdf3
+080068b4 000002fd r nilm_model_guard_multiload_plab
+0802d800 000002fd r nilm_model_multiload_plab
+08005898 00000330 T atan
+08006288 0000036c T __ieee754_log
+080024ec 0000036c t postprocess.constprop.0
+080054a0 000003f8 T __ieee754_rem_pio2
+08002950 000004f0 t detect_transient.constprop.0
+08001c90 0000058c T nilm_knn_predict
+08015bd4 000005d5 r nilm_model_all21_plab
+080037d0 00000622 t detect_cusum.part.0.constprop.0
+08005bd8 000006ae T __kernel_rem_pio2
+08002fa8 00000826 t detect_ms.constprop.0
+08003df8 00000908 T nilm_events_detect
+08000a40 00001250 T nilm_compact_extract_i16
+0802db00 0000bf40 r nilm_model_multiload_proto
+08006bb4 0000ef10 r nilm_model_guard_multiload_proto
+20000060 00014330 B g_nilm_ctx
+080161ac 00017540 r nilm_model_all21_proto
+[2026-12-28 14:17:52] [rc] 0  elapsed=0.74s
+[2026-12-28 14:17:52] $ C:\ST\STM32CubeIDE_1.16.0\STM32CubeIDE\plugins\com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.12.3.rel1.win32_1.0.200.202406191623\tools\bin\arm-none-eabi-nm.exe -u F:\Project\NILM\Code\NILM_JiaXing_Final_Delivery\firmware\target\build\out\nilm_n32g455_budget_400k100k.elf
+[2026-12-28 14:17:52] [rc] 0  elapsed=0.29s
+[2026-12-28 14:17:54] $ C:\ST\STM32CubeIDE_1.16.0\STM32CubeIDE\plugins\com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.12.3.rel1.win32_1.0.200.202406191623\tools\bin\arm-none-eabi-gcc.exe -mcpu=cortex-m4 -mthumb -mfpu=fpv4-sp-d16 -mfloat-abi=hard --specs=nano.specs --specs=nosys.specs -nostartfiles -Wl,--gc-sections -Wl,-e,Reset_Handler -Wl,--print-memory-usage -Wl,-Map=F:\Project\NILM\Code\NILM_JiaXing_Final_Delivery\firmware\target\build\out\nilm_n32g455_full_512k144k.map -TF:\Project\NILM\Code\NILM_JiaXing_Final_Delivery\firmware\target\n32g455_512k144k.ld F:\Project\NILM\Code\NILM_JiaXing_Final_Delivery\firmware\target\build\obj\nilm_context.o F:\Project\NILM\Code\NILM_JiaXing_Final_Delivery\firmware\target\build\obj\nilm_features.o F:\Project\NILM\Code\NILM_JiaXing_Final_Delivery\firmware\target\build\obj\nilm_knn.o F:\Project\NILM\Code\NILM_JiaXing_Final_Delivery\firmware\target\build\obj\nilm_events.o F:\Project\NILM\Code\NILM_JiaXing_Final_Delivery\firmware\target\build\obj\nilm_model_data.o F:\Project\NILM\Code\NILM_JiaXing_Final_Delivery\firmware\target\build\obj\footprint_main.o F:\Project\NILM\Code\NILM_JiaXing_Final_Delivery\firmware\target\build\obj\startup_n32g455.o -o F:\Project\NILM\Code\NILM_JiaXing_Final_Delivery\firmware\target\build\out\nilm_n32g455_full_512k144k.elf -lm
+[2026-12-28 14:17:54] Memory region         Used Size  Region Size  %age Used
+           FLASH:      236968 B       512 KB     45.20%
+             RAM:       91032 B       144 KB     61.74%
+[2026-12-28 14:17:54] [rc] 0  elapsed=1.42s
+[2026-12-28 14:17:54] $ C:\ST\STM32CubeIDE_1.16.0\STM32CubeIDE\plugins\com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.12.3.rel1.win32_1.0.200.202406191623\tools\bin\arm-none-eabi-size.exe F:\Project\NILM\Code\NILM_JiaXing_Final_Delivery\firmware\target\build\out\nilm_n32g455_full_512k144k.elf
+[2026-12-28 14:17:54] text	   data	    bss	    dec	    hex	filename
+ 236872	     96	  90936	 327904	  500e0	F:\Project\NILM\Code\NILM_JiaXing_Final_Delivery\firmware\target\build\out\nilm_n32g455_full_512k144k.elf
+[2026-12-28 14:17:54] [rc] 0  elapsed=0.46s
+[2026-12-28 14:17:55] $ C:\ST\STM32CubeIDE_1.16.0\STM32CubeIDE\plugins\com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.12.3.rel1.win32_1.0.200.202406191623\tools\bin\arm-none-eabi-readelf.exe -S -W F:\Project\NILM\Code\NILM_JiaXing_Final_Delivery\firmware\target\build\out\nilm_n32g455_full_512k144k.elf
+[2026-12-28 14:17:55] There are 13 section headers, starting at offset 0x3d97c:
+
+Section Headers:
+  [Nr] Name              Type            Addr     Off    Size   ES Flg Lk Inf Al
+  [ 0]                   NULL            00000000 000000 000000 00      0   0  0
+  [ 1] .isr_vector       PROGBITS        08000000 001000 000040 00   A  0   0  1
+  [ 2] .text             PROGBITS        08000040 001040 0066f8 00  AX  0   0  8
+  [ 3] .rodata           PROGBITS        08006738 007738 033610 00   A  0   0  8
+  [ 4] .data             PROGBITS        20000000 03b000 000060 00  WA  0   0  8
+  [ 5] .bss              NOBITS          20000060 03b060 014334 00  WA  0   0  8
+  [ 6] .stack_reserve    NOBITS          20014394 03b394 002004 00  WA  0   0  1
+  [ 7] .ARM.attributes   ARM_ATTRIBUTES  00000000 03b060 000032 00      0   0  1
+  [ 8] .comment          PROGBITS        00000000 03b092 000043 01  MS  0   0  1
+  [ 9] .debug_frame      PROGBITS        00000000 03b0d8 000770 00      0   0  4
+  [10] .symtab           SYMTAB          00000000 03b848 001600 10     11 251  4
+  [11] .strtab           STRTAB          00000000 03ce48 000abf 00      0   0  1
+  [12] .shstrtab         STRTAB          00000000 03d907 000075 00      0   0  1
+Key to Flags:
+  W (write), A (alloc), X (execute), M (merge), S (strings), I (info),
+  L (link order), O (extra OS processing required), G (group), T (TLS),
+  C (compressed), x (unknown), o (OS specific), E (exclude),
+  D (mbind), y (purecode), p (processor specific)
+[2026-12-28 14:17:55] [rc] 0  elapsed=0.45s
+[2026-12-28 14:17:55] $ C:\ST\STM32CubeIDE_1.16.0\STM32CubeIDE\plugins\com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.12.3.rel1.win32_1.0.200.202406191623\tools\bin\arm-none-eabi-nm.exe -S --size-sort F:\Project\NILM\Code\NILM_JiaXing_Final_Delivery\firmware\target\build\out\nilm_n32g455_full_512k144k.elf
+[2026-12-28 14:17:55] 20000010 00000004 D _impure_ptr
+08004810 00000004 T atan2
+080047b4 00000004 W BusFault_Handler
+080047b4 00000004 W DebugMon_Handler
+080047b4 00000004 T Default_Handler
+20014390 00000004 B g_footprint_sink
+080047b4 00000004 W HardFault_Handler
+080047b4 00000004 W MemManage_Handler
+080047b4 00000004 W NMI_Handler
+080047b4 00000004 W PendSV_Handler
+080047b4 00000004 W SVC_Handler
+080047b4 00000004 W SysTick_Handler
+080047b4 00000004 W UsageFault_Handler
+20000008 00000008 d one
+20000000 00000008 d tiny
+0800672c 0000000c T __errno
+08000878 00000010 T __aeabi_cdcmpeq
+08000878 00000010 T __aeabi_cdcmple
+08005bc8 00000010 T fabs
+08039d38 00000010 r init_jk
+080066f4 00000010 T memset
+08004a40 00000010 T nan
+0802d7c0 00000010 r nilm_model_all21_sel
+08039aec 00000010 r nilm_model_multiload_sel
+08000888 00000012 T __aeabi_dcmpeq
+080008c4 00000012 T __aeabi_dcmpge
+080008d8 00000012 T __aeabi_dcmpgt
+080008b0 00000012 T __aeabi_dcmple
+0800089c 00000012 T __aeabi_dcmplt
+08015b90 00000014 r nilm_model_guard_multiload_sel
+08039b18 00000018 r CSWTCH.8
+08039b00 00000018 r CSWTCH.9
+080002c4 0000001e T __aeabi_ui2d
+080002c4 0000001e T __floatunsidf
+08002290 0000001e T nilm_knn_predict_guarded
+08000868 00000020 T __aeabi_cdrcmple
+08039cd8 00000020 r atanhi
+08039cb8 00000020 r atanlo
+080002e4 00000022 T __aeabi_i2d
+080002e4 00000022 T __floatsidf
+0800240c 00000024 t median_inplace_f32
+08006704 00000026 T strncpy
+080008ec 0000002c T __aeabi_dcmpun
+080008ec 0000002c T __unorddf2
+08015ac4 0000002c r nilm_model_guard_multiload_classes
+08039a40 0000002c r nilm_model_multiload_classes
+080023dc 00000030 t median_sorted_f32
+08015ba4 00000030 R nilm_model_all21
+08006884 00000030 R nilm_model_guard_multiload
+0802d7d0 00000030 R nilm_model_multiload
+08000a08 00000034 T nilm_context_footprint
+080047b8 0000003e T Reset_Handler
+08000000 00000040 R g_pfnVectors
+08002858 00000040 t median_window_at.constprop.0
+0802d780 00000040 r nilm_model_all21_mean
+0802d740 00000040 r nilm_model_all21_scale
+08039aac 00000040 r nilm_model_multiload_mean
+08039a6c 00000040 r nilm_model_multiload_scale
+08039cf8 00000040 r PIo2
+0800230c 00000040 t sort_f32_asc
+08000308 00000042 T __aeabi_f2d
+08000308 00000042 T __extendsfdf2
+20000014 0000004c D _impure_data
+08000918 0000004e T __aeabi_d2iz
+08000918 0000004e T __fixdfsi
+08015b40 00000050 r nilm_model_guard_multiload_mean
+08015af0 00000050 r nilm_model_guard_multiload_scale
+08004af8 00000054 T __fpclassifyd
+08004a50 00000054 T fmax
+08004aa4 00000054 T fmin
+0802d6ec 00000054 r nilm_model_all21_classes
+08002494 00000058 t median_p5_range
+08004894 00000058 T sqrt
+0800035c 0000005a T __aeabi_l2d
+0800035c 0000005a T __floatdidf
+080022ae 0000005e t sift_f32
+08002430 00000064 t median_p1_range
+0800034c 0000006a T __aeabi_ul2d
+0800034c 0000006a T __floatundidf
+0800221c 00000074 t nilm_knn_predict_guarded.part.0
+080007ec 0000007a T __cmpdf2
+080007ec 0000007a T __eqdf2
+080007ec 0000007a T __nedf2
+08004818 0000007c T log10
+08039b30 00000080 r npio2_hw
+080007e4 00000082 T __ledf2
+080007e4 00000082 T __ltdf2
+080007dc 0000008a T __gedf2
+080007dc 0000008a T __gtdf2
+0800234c 0000008e t tr_env_at
+08000968 0000009e T __aeabi_d2f
+08000968 0000009e T __truncdfsf2
+080048f0 000000a8 T cos
+08004998 000000a8 T sin
+08004700 000000b4 T main
+08002898 000000b4 t tr_sift_peaks.constprop.0
+08004d00 000000f8 T ceil
+08004df8 000000f8 T floor
+080065f8 000000fc T scalbn
+08039bb0 00000108 r two_over_pi
+08005388 00000114 T __ieee754_log10
+08002e40 00000166 t refine_5hz.constprop.0
+08005080 00000174 T __kernel_sin
+080051f8 0000018c T __ieee754_atan2
+08004ef0 0000018c T __kernel_cos
+08004b4c 000001b4 T __ieee754_sqrt
+0800060c 000001d0 T __aeabi_ddiv
+0800060c 000001d0 T __divdf3
+080003b8 00000254 T __aeabi_dmul
+080003b8 00000254 T __muldf3
+0800004c 00000276 T __adddf3
+0800004c 00000276 T __aeabi_dadd
+08000048 0000027a T __aeabi_dsub
+08000048 0000027a T __subdf3
+080068b4 000002fd r nilm_model_guard_multiload_plab
+0802d800 000002fd r nilm_model_multiload_plab
+08005898 00000330 T atan
+08006288 0000036c T __ieee754_log
+080024ec 0000036c t postprocess.constprop.0
+080054a0 000003f8 T __ieee754_rem_pio2
+08002950 000004f0 t detect_transient.constprop.0
+08001c90 0000058c T nilm_knn_predict
+08015bd4 000005d5 r nilm_model_all21_plab
+080037d0 00000622 t detect_cusum.part.0.constprop.0
+08005bd8 000006ae T __kernel_rem_pio2
+08002fa8 00000826 t detect_ms.constprop.0
+08003df8 00000908 T nilm_events_detect
+08000a40 00001250 T nilm_compact_extract_i16
+0802db00 0000bf40 r nilm_model_multiload_proto
+08006bb4 0000ef10 r nilm_model_guard_multiload_proto
+20000060 00014330 B g_nilm_ctx
+080161ac 00017540 r nilm_model_all21_proto
+[2026-12-28 14:17:55] [rc] 0  elapsed=0.21s
+[2026-12-28 14:17:55] $ C:\ST\STM32CubeIDE_1.16.0\STM32CubeIDE\plugins\com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.12.3.rel1.win32_1.0.200.202406191623\tools\bin\arm-none-eabi-nm.exe -u F:\Project\NILM\Code\NILM_JiaXing_Final_Delivery\firmware\target\build\out\nilm_n32g455_full_512k144k.elf
+[2026-12-28 14:17:55] [rc] 0  elapsed=0.43s
+$ C:\Users\dychint\AppData\Local\Temp\nilm_repro_venv_jx\Scripts\python.exe -X utf8 F:\Project\NILM\Code\NILM_JiaXing_Final_Delivery\firmware\target\build_target.py --out-json F:\Project\NILM\Code\NILM_JiaXing_Final_Delivery\firmware\sil\results\target_mcu_build.json
+[cwd] F:\Project\NILM\Code\NILM_JiaXing_Final_Delivery
+[rc] 0  [elapsed_s] 18.401
+[stdout]
+[2026-12-28 14:17:38] toolchain_dir=C:\ST\STM32CubeIDE_1.16.0\STM32CubeIDE\plugins\com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.12.3.rel1.win32_1.0.200.202406191623\tools\bin
+[2026-12-28 14:17:38] $ C:\ST\STM32CubeIDE_1.16.0\STM32CubeIDE\plugins\com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.12.3.rel1.win32_1.0.200.202406191623\tools\bin\arm-none-eabi-gcc.exe --version
+[2026-12-28 14:17:38] arm-none-eabi-gcc.exe (GNU Tools for STM32 12.3.rel1.20240612-1315) 12.3.1 20230626
+Copyright (C) 2022 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+[2026-12-28 14:17:38] [rc] 0  elapsed=0.38s
+[2026-12-28 14:17:39] $ C:\ST\STM32CubeIDE_1.16.0\STM32CubeIDE\plugins\com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.12.3.rel1.win32_1.0.200.202406191623\tools\bin\arm-none-eabi-gcc.exe -mcpu=cortex-m4 -mthumb -mfpu=fpv4-sp-d16 -mfloat-abi=hard -std=c99 -Os -Wall -Wextra -Werror -pedantic -ffunction-sections -fdata-sections -fno-common -fstack-usage -Iinclude -Itarget -c src/nilm_context.c -o F:\Project\NILM\Code\NILM_JiaXing_Final_Delivery\firmware\target\build\obj\nilm_context.o
+[2026-12-28 14:17:39] [rc] 0  elapsed=1.19s
+[2026-12-28 14:17:41] $ C:\ST\STM32CubeIDE_1.16.0\STM32CubeIDE\plugins\com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.12.3.rel1.win32_1.0.200.202406191623\tools\bin\arm-none-eabi-gcc.exe -mcpu=cortex-m4 -mthumb -mfpu=fpv4-sp-d16 -mfloat-abi=hard -std=c99 -Os -Wall -Wextra -Werror -pedantic -ffunction-sections -fdata-sections -fno-common -fstack-usage -Iinclude -Itarget -c src/nilm_features.c -o F:\Project\NILM\Code\NILM_JiaXing_Final_Delivery\firmware\target\build\obj\nilm_features.o
+[2026-12-28 14:17:41] [rc] 0  elapsed=1.39s
+[2026-12-28 14:17:42] $ C:\ST\STM32CubeIDE_1.16.0\STM32CubeIDE\plugins\com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.12.3.rel1.win32_1.0.200.202406191623\tools\bin\arm-none-eabi-gcc.exe -mcpu=cortex-m4 -mthumb -mfpu=fpv4-sp-d16 -mfloat-abi=hard -std=c99 -Os -Wall -Wextra -Werror -pedantic -ffunction-sections -fdata-sections -fno-common -fstack-usage -Iinclude -Itarget -c src/nilm_knn.c -o F:\Project\NILM\Code\NILM_JiaXing_Final_Delivery\firmware\target\build\obj\nilm_knn.o
+[2026-12-28 14:17:42] [rc] 0  elapsed=1.28s
+[2026-12-28 14:17:44] $ C:\ST\STM32CubeIDE_1.16.0\STM32CubeIDE\plugins\com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.12.3.rel1.win32_1.0.200.202406191623\tools\bin\arm-none-eabi-gcc.exe -mcpu=cortex-m4 -mthumb -mfpu=fpv4-sp-d16 -mfloat-abi=hard -std=c99 -Os -Wall -Wextra -Werror -pedantic -ffunction-sections -fdata-sections -fno-common -fstack-usage -Iinclude -Itarget -c src/nilm_events.c -o F:\Project\NILM\Code\NILM_JiaXing_Final_Delivery\firmware\target\build\obj\nilm_events.o
+[2026-12-28 14:17:44] [rc] 0  elapsed=2.02s
+[2026-12-28 14:17:46] $ C:\ST\STM32CubeIDE_1.16.0\STM32CubeIDE\plugins\com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.12.3.rel1.win32_1.0.200.202406191623\tools\bin\arm-none-eabi-gcc.exe -mcpu=cortex-m4 -mthumb -mfpu=fpv4-sp-d16 -mfloat-abi=hard -std=c99 -Os -Wall -Wextra -Werror -pedantic -ffunction-sections -fdata-sections -fno-common -fstack-usage -Iinclude -Itarget -c src/nilm_model_data.c -o F:\Project\NILM\Code\NILM_JiaXing_Final_Delivery\firmware\target\build\obj\nilm_model_data.o
+[2026-12-28 14:17:46] [rc] 0  elapsed=1.70s
+[2026-12-28 14:17:48] $ C:\ST\STM32CubeIDE_1.16.0\STM32CubeIDE\plugins\com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.12.3.rel1.win32_1.0.200.202406191623\tools\bin\arm-none-eabi-gcc.exe -mcpu=cortex-m4 -mthumb -mfpu=fpv4-sp-d16 -mfloat-abi=hard -std=c99 -Os -Wall -Wextra -Werror -pedantic -ffunction-sections -fdata-sections -fno-common -fstack-usage -Iinclude -Itarget -c tests/footprint_main.c -o F:\Project\NILM\Code\NILM_JiaXing_Final_Delivery\firmware\target\build\obj\footprint_main.o
+[2026-12-28 14:17:48] [rc] 0  elapsed=1.82s
+[2026-12-28 14:17:49] $ C:\ST\STM32CubeIDE_1.16.0\STM32CubeIDE\plugins\com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.12.3.rel1.win32_1.0.200.202406191623\tools\bin\arm-none-eabi-gcc.exe -mcpu=cortex-m4 -mthumb -mfpu=fpv4-sp-d16 -mfloat-abi=hard -c target/startup_n32g455.S -o F:\Project\NILM\Code\NILM_JiaXing_Final_Delivery\firmware\target\build\obj\startup_n32g455.o
+[2026-12-28 14:17:49] [rc] 0  elapsed=1.63s
+[2026-12-28 14:17:51] $ C:\ST\STM32CubeIDE_1.16.0\STM32CubeIDE\plugins\com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.12.3.rel1.win32_1.0.200.202406191623\tools\bin\arm-none-eabi-gcc.exe -mcpu=cortex-m4 -mthumb -mfpu=fpv4-sp-d16 -mfloat-abi=hard --specs=nano.specs --specs=nosys.specs -nostartfiles -Wl,--gc-sections -Wl,-e,Reset_Handler -Wl,--print-memory-usage -Wl,-Map=F:\Project\NILM\Code\NILM_JiaXing_Final_Delivery\firmware\target\build\out\nilm_n32g455_budget_400k100k.map -TF:\Project\NILM\Code\NILM_JiaXing_Final_Delivery\firmware\target\n32g455_budget_400k100k.ld F:\Project\NILM\Code\NILM_JiaXing_Final_Delivery\firmware\target\build\obj\nilm_context.o F:\Project\NILM\Code\NILM_JiaXing_Final_Delivery\firmware\target\build\obj\nilm_features.o F:\Project\NILM\Code\NILM_JiaXing_Final_Delivery\firmware\target\build\obj\nilm_knn.o F:\Project\NILM\Code\NILM_JiaXing_Final_Delivery\firmware\target\build\obj\nilm_events.o F:\Project\NILM\Code\NILM_JiaXing_Final_Delivery\firmware\target\build\obj\nilm_model_data.o F:\Project\NILM\Code\NILM_JiaXing_Final_Delivery\firmware\target\build\obj\footprint_main.o F:\Project\NILM\Code\NILM_JiaXing_Final_Delivery\firmware\target\build\obj\startup_n32g455.o -o F:\Project\NILM\Code\NILM_JiaXing_Final_Delivery\firmware\target\build\out\nilm_n32g455_budget_400k100k.elf -lm
+[2026-12-28 14:17:51] Memory region         Used Size  Region Size  %age Used
+           FLASH:      236968 B       400 KB     57.85%
+             RAM:       91032 B       100 KB     88.90%
+[2026-12-28 14:17:51] [rc] 0  elapsed=1.45s
+[2026-12-28 14:17:51] $ C:\ST\STM32CubeIDE_1.16.0\STM32CubeIDE\plugins\com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.12.3.rel1.win32_1.0.200.202406191623\tools\bin\arm-none-eabi-size.exe F:\Project\NILM\Code\NILM_JiaXing_Final_Delivery\firmware\target\build\out\nilm_n32g455_budget_400k100k.elf
+[2026-12-28 14:17:51] text	   data	    bss	    dec	    hex	filename
+ 236872	     96	  90936	 327904	  500e0	F:\Project\NILM\Code\NILM_JiaXing_Final_Delivery\firmware\target\build\out\nilm_n32g455_budget_400k100k.elf
+[2026-12-28 14:17:51] [rc] 0  elapsed=0.37s
+[2026-12-28 14:17:51] $ C:\ST\STM32CubeIDE_1.16.0\STM32CubeIDE\plugins\com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.12.3.rel1.win32_1.0.200.202406191623\tools\bin\arm-none-eabi-readelf.exe -S -W F:\Project\NILM\Code\NILM_JiaXing_Final_Delivery\firmware\target\build\out\nilm_n32g455_budget_400k100k.elf
+[2026-12-28 14:17:51] There are 13 section headers, starting at offset 0x3d97c:
+
+Section Headers:
+  [Nr] Name              Type            Addr     Off    Size   ES Flg Lk Inf Al
+  [ 0]                   NULL            00000000 000000 000000 00      0   0  0
+  [ 1] .isr_vector       PROGBITS        08000000 001000 000040 00   A  0   0  1
+  [ 2] .text             PROGBITS        08000040 001040 0066f8 00  AX  0   0  8
+  [ 3] .rodata           PROGBITS        08006738 007738 033610 00   A  0   0  8
+  [ 4] .data             PROGBITS        20000000 03b000 000060 00  WA  0   0  8
+  [ 5] .bss              NOBITS          20000060 03b060 014334 00  WA  0   0  8
+  [ 6] .stack_reserve    NOBITS          20014394 03b394 002004 00  WA  0   0  1
+  [ 7] .ARM.attributes   ARM_ATTRIBUTES  00000000 03b060 000032 00      0   0  1
+  [ 8] .comment          PROGBITS        00000000 03b092 000043 01  MS  0   0  1
+  [ 9] .debug_frame      PROGBITS        00000000 03b0d8 000770 00      0   0  4
+  [10] .symtab           SYMTAB          00000000 03b848 001600 10     11 251  4
+  [11] .strtab           STRTAB          00000000 03ce48 000abf 00      0   0  1
+  [12] .shstrtab         STRTAB          00000000 03d907 000075 00      0   0  1
+Key to Flags:
+  W (write), A (alloc), X (execute), M (merge), S (strings), I (info),
+  L (link order), O (extra OS processing required), G (group), T (TLS),
+  C (compressed), x (unknown), o (OS specific), E (exclude),
+  D (mbind), y (purecode), p (processor specific)
+[2026-12-28 14:17:51] [rc] 0  elapsed=0.30s
+[2026-12-28 14:17:52] $ C:\ST\STM32CubeIDE_1.16.0\STM32CubeIDE\plugins\com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.12.3.rel1.win32_1.0.200.202406191623\tools\bin\arm-none-eabi-nm.exe -S --size-sort F:\Project\NILM\Code\NILM_JiaXing_Final_Delivery\firmware\target\build\out\nilm_n32g455_budget_400k100k.elf
+[2026-12-28 14:17:52] 20000010 00000004 D _impure_ptr
+08004810 00000004 T atan2
+080047b4 00000004 W BusFault_Handler
+080047b4 00000004 W DebugMon_Handler
+080047b4 00000004 T Default_Handler
+20014390 00000004 B g_footprint_sink
+080047b4 00000004 W HardFault_Handler
+080047b4 00000004 W MemManage_Handler
+080047b4 00000004 W NMI_Handler
+080047b4 00000004 W PendSV_Handler
+080047b4 00000004 W SVC_Handler
+080047b4 00000004 W SysTick_Handler
+080047b4 00000004 W UsageFault_Handler
+20000008 00000008 d one
+20000000 00000008 d tiny
+0800672c 0000000c T __errno
+08000878 00000010 T __aeabi_cdcmpeq
+08000878 00000010 T __aeabi_cdcmple
+08005bc8 00000010 T fabs
+08039d38 00000010 r init_jk
+080066f4 00000010 T memset
+08004a40 00000010 T nan
+0802d7c0 00000010 r nilm_model_all21_sel
+08039aec 00000010 r nilm_model_multiload_sel
+08000888 00000012 T __aeabi_dcmpeq
+080008c4 00000012 T __aeabi_dcmpge
+080008d8 00000012 T __aeabi_dcmpgt
+080008b0 00000012 T __aeabi_dcmple
+0800089c 00000012 T __aeabi_dcmplt
+08015b90 00000014 r nilm_model_guard_multiload_sel
+08039b18 00000018 r CSWTCH.8
+08039b00 00000018 r CSWTCH.9
+080002c4 0000001e T __aeabi_ui2d
+080002c4 0000001e T __floatunsidf
+08002290 0000001e T nilm_knn_predict_guarded
+08000868 00000020 T __aeabi_cdrcmple
+08039cd8 00000020 r atanhi
+08039cb8 00000020 r atanlo
+080002e4 00000022 T __aeabi_i2d
+080002e4 00000022 T __floatsidf
+0800240c 00000024 t median_inplace_f32
+08006704 00000026 T strncpy
+080008ec 0000002c T __aeabi_dcmpun
+080008ec 0000002c T __unorddf2
+08015ac4 0000002c r nilm_model_guard_multiload_classes
+08039a40 0000002c r nilm_model_multiload_classes
+080023dc 00000030 t median_sorted_f32
+08015ba4 00000030 R nilm_model_all21
+08006884 00000030 R nilm_model_guard_multiload
+0802d7d0 00000030 R nilm_model_multiload
+08000a08 00000034 T nilm_context_footprint
+080047b8 0000003e T Reset_Handler
+08000000 00000040 R g_pfnVectors
+08002858 00000040 t median_window_at.constprop.0
+0802d780 00000040 r nilm_model_all21_mean
+0802d740 00000040 r nilm_model_all21_scale
+08039aac 00000040 r nilm_model_multiload_mean
+08039a6c 00000040 r nilm_model_multiload_scale
+08039cf8 00000040 r PIo2
+0800230c 00000040 t sort_f32_asc
+08000308 00000042 T __aeabi_f2d
+08000308 00000042 T __extendsfdf2
+20000014 0000004c D _impure_data
+08000918 0000004e T __aeabi_d2iz
+08000918 0000004e T __fixdfsi
+08015b40 00000050 r nilm_model_guard_multiload_mean
+08015af0 00000050 r nilm_model_guard_multiload_scale
+08004af8 00000054 T __fpclassifyd
+08004a50 00000054 T fmax
+08004aa4 00000054 T fmin
+0802d6ec 00000054 r nilm_model_all21_classes
+08002494 00000058 t median_p5_range
+08004894 00000058 T sqrt
+0800035c 0000005a T __aeabi_l2d
+0800035c 0000005a T __floatdidf
+080022ae 0000005e t sift_f32
+08002430 00000064 t median_p1_range
+0800034c 0000006a T __aeabi_ul2d
+0800034c 0000006a T __floatundidf
+0800221c 00000074 t nilm_knn_predict_guarded.part.0
+080007ec 0000007a T __cmpdf2
+080007ec 0000007a T __eqdf2
+080007ec 0000007a T __nedf2
+08004818 0000007c T log10
+08039b30 00000080 r npio2_hw
+080007e4 00000082 T __ledf2
+080007e4 00000082 T __ltdf2
+080007dc 0000008a T __gedf2
+080007dc 0000008a T __gtdf2
+0800234c 0000008e t tr_env_at
+08000968 0000009e T __aeabi_d2f
+08000968 0000009e T __truncdfsf2
+080048f0 000000a8 T cos
+08004998 000000a8 T sin
+08004700 000000b4 T main
+08002898 000000b4 t tr_sift_peaks.constprop.0
+08004d00 000000f8 T ceil
+08004df8 000000f8 T floor
+080065f8 000000fc T scalbn
+08039bb0 00000108 r two_over_pi
+08005388 00000114 T __ieee754_log10
+08002e40 00000166 t refine_5hz.constprop.0
+08005080 00000174 T __kernel_sin
+080051f8 0000018c T __ieee754_atan2
+08004ef0 0000018c T __kernel_cos
+08004b4c 000001b4 T __ieee754_sqrt
+0800060c 000001d0 T __aeabi_ddiv
+0800060c 000001d0 T __divdf3
+080003b8 00000254 T __aeabi_dmul
+080003b8 00000254 T __muldf3
+0800004c 00000276 T __adddf3
+0800004c 00000276 T __aeabi_dadd
+08000048 0000027a T __aeabi_dsub
+08000048 0000027a T __subdf3
+080068b4 000002fd r nilm_model_guard_multiload_plab
+0802d800 000002fd r nilm_model_multiload_plab
+08005898 00000330 T atan
+08006288 0000036c T __ieee754_log
+080024ec 0000036c t postprocess.constprop.0
+080054a0 000003f8 T __ieee754_rem_pio2
+08002950 000004f0 t detect_transient.constprop.0
+08001c90 0000058c T nilm_knn_predict
+08015bd4 000005d5 r nilm_model_all21_plab
+080037d0 00000622 t detect_cusum.part.0.constprop.0
+08005bd8 000006ae T __kernel_rem_pio2
+08002fa8 00000826 t detect_ms.constprop.0
+08003df8 00000908 T nilm_events_detect
+08000a40 00001250 T nilm_compact_extract_i16
+0802db00 0000bf40 r nilm_model_multiload_proto
+08006bb4 0000ef10 r nilm_model_guard_multiload_proto
+20000060 00014330 B g_nilm_ctx
+080161ac 00017540 r nilm_model_all21_proto
+[2026-12-28 14:17:52] [rc] 0  elapsed=0.74s
+[2026-12-28 14:17:52] $ C:\ST\STM32CubeIDE_1.16.0\STM32CubeIDE\plugins\com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.12.3.rel1.win32_1.0.200.202406191623\tools\bin\arm-none-eabi-nm.exe -u F:\Project\NILM\Code\NILM_JiaXing_Final_Delivery\firmware\target\build\out\nilm_n32g455_budget_400k100k.elf
+[2026-12-28 14:17:52] [rc] 0  elapsed=0.29s
+[2026-12-28 14:17:54] $ C:\ST\STM32CubeIDE_1.16.0\STM32CubeIDE\plugins\com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.12.3.rel1.win32_1.0.200.202406191623\tools\bin\arm-none-eabi-gcc.exe -mcpu=cortex-m4 -mthumb -mfpu=fpv4-sp-d16 -mfloat-abi=hard --specs=nano.specs --specs=nosys.specs -nostartfiles -Wl,--gc-sections -Wl,-e,Reset_Handler -Wl,--print-memory-usage -Wl,-Map=F:\Project\NILM\Code\NILM_JiaXing_Final_Delivery\firmware\target\build\out\nilm_n32g455_full_512k144k.map -TF:\Project\NILM\Code\NILM_JiaXing_Final_Delivery\firmware\target\n32g455_512k144k.ld F:\Project\NILM\Code\NILM_JiaXing_Final_Delivery\firmware\target\build\obj\nilm_context.o F:\Project\NILM\Code\NILM_JiaXing_Final_Delivery\firmware\target\build\obj\nilm_features.o F:\Project\NILM\Code\NILM_JiaXing_Final_Delivery\firmware\target\build\obj\nilm_knn.o F:\Project\NILM\Code\NILM_JiaXing_Final_Delivery\firmware\target\build\obj\nilm_events.o F:\Project\NILM\Code\NILM_JiaXing_Final_Delivery\firmware\target\build\obj\nilm_model_data.o F:\Project\NILM\Code\NILM_JiaXing_Final_Delivery\firmware\target\build\obj\footprint_main.o F:\Project\NILM\Code\NILM_JiaXing_Final_Delivery\firmware\target\build\obj\startup_n32g455.o -o F:\Project\NILM\Code\NILM_JiaXing_Final_Delivery\firmware\target\build\out\nilm_n32g455_full_512k144k.elf -lm
+[2026-12-28 14:17:54] Memory region         Used Size  Region Size  %age Used
+           FLASH:      236968 B       512 KB     45.20%
+             RAM:       91032 B       144 KB     61.74%
+[2026-12-28 14:17:54] [rc] 0  elapsed=1.42s
+[2026-12-28 14:17:54] $ C:\ST\STM32CubeIDE_1.16.0\STM32CubeIDE\plugins\com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.12.3.rel1.win32_1.0.200.202406191623\tools\bin\arm-none-eabi-size.exe F:\Project\NILM\Code\NILM_JiaXing_Final_Delivery\firmware\target\build\out\nilm_n32g455_full_512k144k.elf
+[2026-12-28 14:17:54] text	   data	    bss	    dec	    hex	filename
+ 236872	     96	  90936	 327904	  500e0	F:\Project\NILM\Code\NILM_JiaXing_Final_Delivery\firmware\target\build\out\nilm_n32g455_full_512k144k.elf
+[2026-12-28 14:17:54] [rc] 0  elapsed=0.46s
+[2026-12-28 14:17:55] $ C:\ST\STM32CubeIDE_1.16.0\STM32CubeIDE\plugins\com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.12.3.rel1.win32_1.0.200.202406191623\tools\bin\arm-none-eabi-readelf.exe -S -W F:\Project\NILM\Code\NILM_JiaXing_Final_Delivery\firmware\target\build\out\nilm_n32g455_full_512k144k.elf
+[2026-12-28 14:17:55] There are 13 section headers, starting at offset 0x3d97c:
+
+Section Headers:
+  [Nr] Name              Type            Addr     Off    Size   ES Flg Lk Inf Al
+  [ 0]                   NULL            00000000 000000 000000 00      0   0  0
+  [ 1] .isr_vector       PROGBITS        08000000 001000 000040 00   A  0   0  1
+  [ 2] .text             PROGBITS        08000040 001040 0066f8 00  AX  0   0  8
+  [ 3] .rodata           PROGBITS        08006738 007738 033610 00   A  0   0  8
+  [ 4] .data             PROGBITS        20000000 03b000 000060 00  WA  0   0  8
+  [ 5] .bss              NOBITS          20000060 03b060 014334 00  WA  0   0  8
+  [ 6] .stack_reserve    NOBITS          20014394 03b394 002004 00  WA  0   0  1
+  [ 7] .ARM.attributes   ARM_ATTRIBUTES  00000000 03b060 000032 00      0   0  1
+  [ 8] .comment          PROGBITS        00000000 03b092 000043 01  MS  0   0  1
+  [ 9] .debug_frame      PROGBITS        00000000 03b0d8 000770 00      0   0  4
+  [10] .symtab           SYMTAB          00000000 03b848 001600 10     11 251  4
+  [11] .strtab           STRTAB          00000000 03ce48 000abf 00      0   0  1
+  [12] .shstrtab         STRTAB          00000000 03d907 000075 00      0   0  1
+Key to Flags:
+  W (write), A (alloc), X (execute), M (merge), S (strings), I (info),
+  L (link order), O (extra OS processing required), G (group), T (TLS),
+  C (compressed), x (unknown), o (OS specific), E (exclude),
+  D (mbind), y (purecode), p (processor specific)
+[2026-12-28 14:17:55] [rc] 0  elapsed=0.45s
+[2026-12-28 14:17:55] $ C:\ST\STM32CubeIDE_1.16.0\STM32CubeIDE\plugins\com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.12.3.rel1.win32_1.0.200.202406191623\tools\bin\arm-none-eabi-nm.exe -S --size-sort F:\Project\NILM\Code\NILM_JiaXing_Final_Delivery\firmware\target\build\out\nilm_n32g455_full_512k144k.elf
+[2026-12-28 14:17:55] 20000010 00000004 D _impure_ptr
+08004810 00000004 T atan2
+080047b4 00000004 W BusFault_Handler
+080047b4 00000004 W DebugMon_Handler
+080047b4 00000004 T Default_Handler
+20014390 00000004 B g_footprint_sink
+080047b4 00000004 W HardFault_Handler
+080047b4 00000004 W MemManage_Handler
+080047b4 00000004 W NMI_Handler
+080047b4 00000004 W PendSV_Handler
+080047b4 00000004 W SVC_Handler
+080047b4 00000004 W SysTick_Handler
+080047b4 00000004 W UsageFault_Handler
+20000008 00000008 d one
+20000000 00000008 d tiny
+0800672c 0000000c T __errno
+08000878 00000010 T __aeabi_cdcmpeq
+08000878 00000010 T __aeabi_cdcmple
+08005bc8 00000010 T fabs
+08039d38 00000010 r init_jk
+080066f4 00000010 T memset
+08004a40 00000010 T nan
+0802d7c0 00000010 r nilm_model_all21_sel
+08039aec 00000010 r nilm_model_multiload_sel
+08000888 00000012 T __aeabi_dcmpeq
+080008c4 00000012 T __aeabi_dcmpge
+080008d8 00000012 T __aeabi_dcmpgt
+080008b0 00000012 T __aeabi_dcmple
+0800089c 00000012 T __aeabi_dcmplt
+08015b90 00000014 r nilm_model_guard_multiload_sel
+08039b18 00000018 r CSWTCH.8
+08039b00 00000018 r CSWTCH.9
+080002c4 0000001e T __aeabi_ui2d
+080002c4 0000001e T __floatunsidf
+08002290 0000001e T nilm_knn_predict_guarded
+08000868 00000020 T __aeabi_cdrcmple
+08039cd8 00000020 r atanhi
+08039cb8 00000020 r atanlo
+080002e4 00000022 T __aeabi_i2d
+080002e4 00000022 T __floatsidf
+0800240c 00000024 t median_inplace_f32
+08006704 00000026 T strncpy
+080008ec 0000002c T __aeabi_dcmpun
+080008ec 0000002c T __unorddf2
+08015ac4 0000002c r nilm_model_guard_multiload_classes
+08039a40 0000002c r nilm_model_multiload_classes
+080023dc 00000030 t median_sorted_f32
+08015ba4 00000030 R nilm_model_all21
+08006884 00000030 R nilm_model_guard_multiload
+0802d7d0 00000030 R nilm_model_multiload
+08000a08 00000034 T nilm_context_footprint
+080047b8 0000003e T Reset_Handler
+08000000 00000040 R g_pfnVectors
+08002858 00000040 t median_window_at.constprop.0
+0802d780 00000040 r nilm_model_all21_mean
+0802d740 00000040 r nilm_model_all21_scale
+08039aac 00000040 r nilm_model_multiload_mean
+08039a6c 00000040 r nilm_model_multiload_scale
+08039cf8 00000040 r PIo2
+0800230c 00000040 t sort_f32_asc
+08000308 00000042 T __aeabi_f2d
+08000308 00000042 T __extendsfdf2
+20000014 0000004c D _impure_data
+08000918 0000004e T __aeabi_d2iz
+08000918 0000004e T __fixdfsi
+08015b40 00000050 r nilm_model_guard_multiload_mean
+08015af0 00000050 r nilm_model_guard_multiload_scale
+08004af8 00000054 T __fpclassifyd
+08004a50 00000054 T fmax
+08004aa4 00000054 T fmin
+0802d6ec 00000054 r nilm_model_all21_classes
+08002494 00000058 t median_p5_range
+08004894 00000058 T sqrt
+0800035c 0000005a T __aeabi_l2d
+0800035c 0000005a T __floatdidf
+080022ae 0000005e t sift_f32
+08002430 00000064 t median_p1_range
+0800034c 0000006a T __aeabi_ul2d
+0800034c 0000006a T __floatundidf
+0800221c 00000074 t nilm_knn_predict_guarded.part.0
+080007ec 0000007a T __cmpdf2
+080007ec 0000007a T __eqdf2
+080007ec 0000007a T __nedf2
+08004818 0000007c T log10
+08039b30 00000080 r npio2_hw
+080007e4 00000082 T __ledf2
+080007e4 00000082 T __ltdf2
+080007dc 0000008a T __gedf2
+080007dc 0000008a T __gtdf2
+0800234c 0000008e t tr_env_at
+08000968 0000009e T __aeabi_d2f
+08000968 0000009e T __truncdfsf2
+080048f0 000000a8 T cos
+08004998 000000a8 T sin
+08004700 000000b4 T main
+08002898 000000b4 t tr_sift_peaks.constprop.0
+08004d00 000000f8 T ceil
+08004df8 000000f8 T floor
+080065f8 000000fc T scalbn
+08039bb0 00000108 r two_over_pi
+08005388 00000114 T __ieee754_log10
+08002e40 00000166 t refine_5hz.constprop.0
+08005080 00000174 T __kernel_sin
+080051f8 0000018c T __ieee754_atan2
+08004ef0 0000018c T __kernel_cos
+08004b4c 000001b4 T __ieee754_sqrt
+0800060c 000001d0 T __aeabi_ddiv
+0800060c 000001d0 T __divdf3
+080003b8 00000254 T __aeabi_dmul
+080003b8 00000254 T __muldf3
+0800004c 00000276 T __adddf3
+0800004c 00000276 T __aeabi_dadd
+08000048 0000027a T __aeabi_dsub
+08000048 0000027a T __subdf3
+080068b4 000002fd r nilm_model_guard_multiload_plab
+0802d800 000002fd r nilm_model_multiload_plab
+08005898 00000330 T atan
+08006288 0000036c T __ieee754_log
+080024ec 0000036c t postprocess.constprop.0
+080054a0 000003f8 T __ieee754_rem_pio2
+08002950 000004f0 t detect_transient.constprop.0
+08001c90 0000058c T nilm_knn_predict
+08015bd4 000005d5 r nilm_model_all21_plab
+080037d0 00000622 t detect_cusum.part.0.constprop.0
+08005bd8 000006ae T __kernel_rem_pio2
+08002fa8 00000826 t detect_ms.constprop.0
+08003df8 00000908 T nilm_events_detect
+08000a40 00001250 T nilm_compact_extract_i16
+0802db00 0000bf40 r nilm_model_multiload_proto
+08006bb4 0000ef10 r nilm_model_guard_multiload_proto
+20000060 00014330 B g_nilm_ctx
+080161ac 00017540 r nilm_model_all21_proto
+[2026-12-28 14:17:55] [rc] 0  elapsed=0.21s
+[2026-12-28 14:17:55] $ C:\ST\STM32CubeIDE_1.16.0\STM32CubeIDE\plugins\com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.12.3.rel1.win32_1.0.200.202406191623\tools\bin\arm-none-eabi-nm.exe -u F:\Project\NILM\Code\NILM_JiaXing_Final_Delivery\firmware\target\build\out\nilm_n32g455_full_512k144k.elf
+[2026-12-28 14:17:55] [rc] 0  elapsed=0.43s
+[2026-12-28 14:17:55] target build summary -> F:\Project\NILM\Code\NILM_JiaXing_Final_Delivery\firmware\sil\results\target_mcu_build.json
+
+==============================================================================
+SUMMARY gcc=arm-none-eabi-gcc.exe (GNU Tools for STM32 12.3.rel1.20240612-1315) 12.3.1 20230626 | Flash=236968B (231.41kB) | RAM(incl. 8KB stack)=91032B (88.90kB) | budget_400k100k_fits=True full_512k144k_fits=True

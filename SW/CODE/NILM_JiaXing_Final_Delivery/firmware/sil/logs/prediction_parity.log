@@ -1,0 +1,16 @@
+raw clip prediction parity (compact16 + phase20 guard) @ 2026-12-28 14:17:18
+processed 10/58 clips
+processed 20/58 clips
+processed 30/58 clips
+processed 40/58 clips
+processed 50/58 clips
+processed 58/58 clips
+SUMMARY pairs=116 fail=0 all21_test top1=1.0 multiload_test top1=1.0 out_scope_reject=1.0 max_score_diff=5.10e-07 cpu_ms median=0.00
+  all21_overall: {'n': 58, 'top1_accuracy': 1.0, 'base_accept_rate': 1.0, 'guard_accept_rate': None, 'accept_rate': 1.0, 'accepted_n': 58, 'rejected_n': 0, 'accepted_accuracy': 1.0, 'accepted_correct': 58, 'open_set_accuracy': 1.0}
+  all21_all21_test: {'n': 42, 'top1_accuracy': 1.0, 'base_accept_rate': 1.0, 'guard_accept_rate': None, 'accept_rate': 1.0, 'accepted_n': 42, 'rejected_n': 0, 'accepted_accuracy': 1.0, 'accepted_correct': 42, 'open_set_accuracy': 1.0}
+  all21_multiload_test: {'n': 16, 'top1_accuracy': 1.0, 'base_accept_rate': 1.0, 'guard_accept_rate': None, 'accept_rate': 1.0, 'accepted_n': 16, 'rejected_n': 0, 'accepted_accuracy': 1.0, 'accepted_correct': 16, 'open_set_accuracy': 1.0}
+  multiload_overall: {'n': 58, 'top1_accuracy': 0.5862, 'base_accept_rate': 0.7241, 'guard_accept_rate': 0.4655, 'accept_rate': 0.431, 'accepted_n': 25, 'rejected_n': 33, 'accepted_accuracy': 1.0, 'accepted_correct': 25, 'open_set_accuracy': 1.0}
+  multiload_all21_test: {'n': 42, 'top1_accuracy': 0.4286, 'base_accept_rate': 0.6667, 'guard_accept_rate': 0.2619, 'accept_rate': 0.2619, 'accepted_n': 11, 'rejected_n': 31, 'accepted_accuracy': 1.0, 'accepted_correct': 11, 'open_set_accuracy': 1.0}
+  multiload_multiload_test: {'n': 16, 'top1_accuracy': 1.0, 'base_accept_rate': 0.875, 'guard_accept_rate': 1.0, 'accept_rate': 0.875, 'accepted_n': 14, 'rejected_n': 2, 'accepted_accuracy': 1.0, 'accepted_correct': 14, 'open_set_accuracy': 1.0}
+  multiload_in_scope: {'n': 38, 'accept_and_correct': 0.6579, 'accept_rate': 0.6579, 'accepted_accuracy': 1.0}
+  multiload_out_of_scope: {'n': 20, 'reject_rate': 1.0}

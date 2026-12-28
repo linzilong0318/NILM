@@ -1,0 +1,1161 @@
+{
+ "generated_by": "firmware/tests/run_sil.py",
+ "verdict": "PASS",
+ "criteria": {
+  "build_strict_ok": true,
+  "unit_tests_ok": true,
+  "feature_parity_104d_ok": true,
+  "raw_clip_prediction_ok": true,
+  "test_split_prediction_ok": true,
+  "event_detection_ok": true,
+  "edge_cases_ok": true
+ },
+ "elapsed_s": 22.12,
+ "environment": {
+  "generated_at": "2026-12-27 08:46:12",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "machine": "AMD64",
+  "python": "3.12.14",
+  "gcc": "gcc (x86_64-posix-seh-rev0, Built by MinGW-W64 project) 8.1.0",
+  "build_cmd": "mingw32-make.EXE clean all",
+  "c_standard": "C99",
+  "c_flags": "-std=c99 -O2 -Wall -Wextra -Werror -pedantic",
+  "exe": "firmware/build/nilm_cli.exe",
+  "test_exe": "firmware/build/test_nilm.exe"
+ },
+ "stages": [
+  {
+   "stage": "build",
+   "ok": true,
+   "detail": "cmd=mingw32-make.EXE clean all rc=0 cli=F:\\Project\\NILM\\Code\\NILM_JiaXing_Final_Delivery\\firmware\\build\\nilm_cli.exe test=F:\\Project\\NILM\\Code\\NILM_JiaXing_Final_Delivery\\firmware\\build\\test_nilm.exe gcc=gcc (x86_64-posix-seh-rev0, Built by MinGW-W64 project) 8.1.0",
+   "elapsed_s": 6.989,
+   "log": "logs/build.log"
+  },
+  {
+   "stage": "vectors",
+   "ok": true,
+   "detail": "rc=0 manifest=ok",
+   "elapsed_s": 5.245,
+   "log": "logs/generate_vectors.log"
+  },
+  {
+   "stage": "unit",
+   "ok": true,
+   "detail": "cases=24 pass=24 fail=0 SUMMARY|total=24|pass=24|fail=0",
+   "elapsed_s": 0.33,
+   "log": "logs/c_unit_tests.log"
+  },
+  {
+   "stage": "feature",
+   "ok": true,
+   "detail": "clips=58 points=6032 fail_points=0 max_abs_err=2.968e-06 worst_feature=sc_flat tol=abs 0.0001+rel 1e-05",
+   "elapsed_s": 2.67,
+   "log": "logs/feature_parity.log"
+  },
+  {
+   "stage": "pred_clips",
+   "ok": true,
+   "detail": "pairs=116 fail=0 all21_test top1=0.9524 multiload_test top1=1.0 cpu_ms median all21=14.000 multiload=13.000",
+   "elapsed_s": 4.426,
+   "log": "logs/prediction_parity.log"
+  },
+  {
+   "stage": "pred_split",
+   "ok": true,
+   "detail": "all21 n=320 acc=0.9875 agree=1.0; multiload n=188 acc=1.0 agree=1.0",
+   "elapsed_s": 0.196,
+   "log": "logs/prediction_parity_testsplit.log"
+  },
+  {
+   "stage": "events",
+   "ok": true,
+   "detail": "cases=10 parity_fail=0 metric_mismatch=0 std vote2 P=0.9542 R=0.969 FDR=0.0458 | vote3 P=0.9685 R=0.9535 FDR=0.0315 targets_met=True event_opt_match=True",
+   "elapsed_s": 0.795,
+   "log": "logs/event_parity.log"
+  },
+  {
+   "stage": "edge",
+   "ok": true,
+   "detail": "checks=25 fail=0",
+   "elapsed_s": 1.342,
+   "log": "logs/edge_cases.log"
+  }
+ ],
+ "vectors": {
+  "steady_raw_clips": 58,
+  "steady_feature_test_all21": {
+   "csv": "test_all21.csv",
+   "n_test": 320,
+   "n_classes_test": 21,
+   "sha256": "445b6392a9ecb5f9b031e292e9f13fca6b48b67c2f035f46533e5aaa7f4b0405"
+  },
+  "steady_feature_test_multiload": {
+   "csv": "test_multiload.csv",
+   "n_test": 188,
+   "n_classes_test": 8,
+   "sha256": "3b086e98a674ab16f4bbb385212d3084b704e423e8d4df8fa221f7086d750848"
+  },
+  "event_sessions": {
+   "PM_1127_A": {
+    "n_1hz": 1824,
+    "n_5hz": 9120,
+    "counts": {
+     "ms": 104,
+     "cusum": 127,
+     "transient": 216,
+     "vote2": 48,
+     "vote3": 46
+    }
+   },
+   "PM_1127_B": {
+    "n_1hz": 1790,
+    "n_5hz": 8952,
+    "counts": {
+     "ms": 145,
+     "cusum": 190,
+     "transient": 270,
+     "vote2": 83,
+     "vote3": 81
+    }
+   }
+  },
+  "edge_cases": 7
+ },
+ "unit": {
+  "total": 24,
+  "pass": 24,
+  "fail": 0,
+  "summary": "SUMMARY|total=24|pass=24|fail=0"
+ },
+ "feature_parity": {
+  "n_clips": 58,
+  "n_points": 6032,
+  "fail_points": 0,
+  "max_abs_err": 2.9675054765976316e-06,
+  "worst_feature": "sc_flat",
+  "worst_feature_max_abs_err": 2.967505e-06,
+  "tolerance": "|c-py| <= 0.0001 + 1e-05*|py|",
+  "clip_max": [
+   {
+    "clip_stem": "clip_001_ch3",
+    "true_class": "LED照明",
+    "rc": 0,
+    "max_abs_err": 5.613133974291529e-08,
+    "n_feature_fail": 0,
+    "elapsed_s": 0.10303592681884766
+   },
+   {
+    "clip_stem": "clip_002_ch3",
+    "true_class": "LED照明",
+    "rc": 0,
+    "max_abs_err": 6.89405836862278e-08,
+    "n_feature_fail": 0,
+    "elapsed_s": 0.04281425476074219
+   },
+   {
+    "clip_stem": "clip_003_ch6",
+    "true_class": "冰箱",
+    "rc": 0,
+    "max_abs_err": 2.778371147038605e-07,
+    "n_feature_fail": 0,
+    "elapsed_s": 0.04531598091125488
+   },
+   {
+    "clip_stem": "clip_004_ch6",
+    "true_class": "冰箱",
+    "rc": 0,
+    "max_abs_err": 3.3514692210356856e-07,
+    "n_feature_fail": 0,
+    "elapsed_s": 0.04447340965270996
+   },
+   {
+    "clip_stem": "clip_005_ch1",
+    "true_class": "吸尘器",
+    "rc": 0,
+    "max_abs_err": 5.943259550333924e-07,
+    "n_feature_fail": 0,
+    "elapsed_s": 0.03946208953857422
+   },
+   {
+    "clip_stem": "clip_006_ch1",
+    "true_class": "吸尘器",
+    "rc": 0,
+    "max_abs_err": 5.116417402528661e-07,
+    "n_feature_fail": 0,
+    "elapsed_s": 0.042764902114868164
+   },
+   {
+    "clip_stem": "clip_007_ch4",
+    "true_class": "吹风机",
+    "rc": 0,
+    "max_abs_err": 1.841197986435228e-06,
+    "n_feature_fail": 0,
+    "elapsed_s": 0.033394813537597656
+   },
+   {
+    "clip_stem": "clip_008_ch4",
+    "true_class": "吹风机",
+    "rc": 0,
+    "max_abs_err": 6.969292381947545e-07,
+    "n_feature_fail": 0,
+    "elapsed_s": 0.03408670425415039
+   },
+   {
+    "clip_stem": "clip_009_ch6",
+    "true_class": "微波炉",
+    "rc": 0,
+    "max_abs_err": 1.338310301968182e-06,
+    "n_feature_fail": 0,
+    "elapsed_s": 0.03685903549194336
+   },
+   {
+    "clip_stem": "clip_010_ch6",
+    "true_class": "微波炉",
+    "rc": 0,
+    "max_abs_err": 3.942109642329772e-07,
+    "n_feature_fail": 0,
+    "elapsed_s": 0.03423810005187988
+   },
+   {
+    "clip_stem": "clip_011_ch2",
+    "true_class": "抽油烟机",
+    "rc": 0,
+    "max_abs_err": 3.637775004006194e-07,
+    "n_feature_fail": 0,
+    "elapsed_s": 0.03507280349731445
+   },
+   {
+    "clip_stem": "clip_012_ch2",
+    "true_class": "抽油烟机",
+    "rc": 0,
+    "max_abs_err": 1.3421048189465878e-07,
+    "n_feature_fail": 0,
+    "elapsed_s": 0.034761905670166016
+   },
+   {
+    "clip_stem": "clip_013_ch4",
+    "true_class": "水泵",
+    "rc": 0,
+    "max_abs_err": 1.1510669389869221e-07,
+    "n_feature_fail": 0,
+    "elapsed_s": 0.03422856330871582
+   },
+   {
+    "clip_stem": "clip_014_ch4",
+    "true_class": "水泵",
+    "rc": 0,
+    "max_abs_err": 5.842957423174422e-07,
+    "n_feature_fail": 0,
+    "elapsed_s": 0.03225231170654297
+   },
+   {
+    "clip_stem": "clip_015_ch6",
+    "true_class": "洗碗机",
+    "rc": 0,
+    "max_abs_err": 6.7919675247885e-07,
+    "n_feature_fail": 0,
+    "elapsed_s": 0.036170244216918945
+   },
+   {
+    "clip_stem": "clip_016_ch6",
+    "true_class": "洗碗机",
+    "rc": 0,
+    "max_abs_err": 3.889804600643032e-08,
+    "n_feature_fail": 0,
+    "elapsed_s": 0.03576993942260742
+   },
+   {
+    "clip_stem": "clip_017_ch4",
+    "true_class": "洗衣机",
+    "rc": 0,
+    "max_abs_err": 6.444640917591116e-07,
+    "n_feature_fail": 0,
+    "elapsed_s": 0.036148786544799805
+   },
+   {
+    "clip_stem": "clip_018_ch4",
+    "true_class": "洗衣机",
+    "rc": 0,
+    "max_abs_err": 3.2768260926907544e-07,
+    "n_feature_fail": 0,
+    "elapsed_s": 0.03335118293762207
+   },
+   {
+    "clip_stem": "clip_019_ch4",
+    "true_class": "烘干机",
+    "rc": 0,
+    "max_abs_err": 1.1806921554613492e-06,
+    "n_feature_fail": 0,
+    "elapsed_s": 0.036408185958862305
+   },
+   {
+    "clip_stem": "clip_020_ch4",
+    "true_class": "烘干机",
+    "rc": 0,
+    "max_abs_err": 5.075351802719119e-07,
+    "n_feature_fail": 0,
+    "elapsed_s": 0.0341794490814209
+   },
+   {
+    "clip_stem": "clip_021_ch6",
+    "true_class": "烤箱",
+    "rc": 0,
+    "max_abs_err": 1.1284324430843595e-06,
+    "n_feature_fail": 0,
+    "elapsed_s": 0.037195682525634766
+   },
+   {
+    "clip_stem": "clip_022_ch6",
+    "true_class": "烤箱",
+    "rc": 0,
+    "max_abs_err": 1.8187781424816585e-06,
+    "n_feature_fail": 0,
+    "elapsed_s": 0.03454756736755371
+   },
+   {
+    "clip_stem": "clip_023_ch6",
+    "true_class": "烧水壶",
+    "rc": 0,
+    "max_abs_err": 3.3970378532366396e-07,
+    "n_feature_fail": 0,
+    "elapsed_s": 0.03329038619995117
+   },
+   {
+    "clip_stem": "clip_024_ch6",
+    "true_class": "烧水壶",
+    "rc": 0,
+    "max_abs_err": 2.0394835836823333e-07,
+    "n_feature_fail": 0,
+    "elapsed_s": 0.03364920616149902
+   },
+   {
+    "clip_stem": "clip_025_ch6",
+    "true_class": "电压力锅",
+    "rc": 0,
+    "max_abs_err": 1.0600937853100234e-06,
+    "n_feature_fail": 0,
+    "elapsed_s": 0.03475761413574219
+   },
+   {
+    "clip_stem": "clip_026_ch6",
+    "true_class": "电压力锅",
+    "rc": 0,
+    "max_abs_err": 7.564946903626524e-07,
+    "n_feature_fail": 0,
+    "elapsed_s": 0.03502655029296875
+   },
+   {
+    "clip_stem": "clip_027_ch1",
+    "true_class": "电取暖器",
+    "rc": 0,
+    "max_abs_err": 3.47389523674968e-07,
+    "n_feature_fail": 0,
+    "elapsed_s": 0.03267168998718262
+   },
+   {
+    "clip_stem": "clip_028_ch1",
+    "true_class": "电取暖器",
+    "rc": 0,
+    "max_abs_err": 9.533951013662723e-07,
+    "n_feature_fail": 0,
+    "elapsed_s": 0.035123586654663086
+   },
+   {
+    "clip_stem": "clip_029_ch2",
+    "true_class": "电磁炉",
+    "rc": 0,
+    "max_abs_err": 2.3715090131382066e-06,
+    "n_feature_fail": 0,
+    "elapsed_s": 0.03390002250671387
+   },
+   {
+    "clip_stem": "clip_030_ch2",
+    "true_class": "电磁炉",
+    "rc": 0,
+    "max_abs_err": 2.2175792586121013e-06,
+    "n_feature_fail": 0,
+    "elapsed_s": 0.03626132011413574
+   },
+   {
+    "clip_stem": "clip_031_ch1",
+    "true_class": "电视",
+    "rc": 0,
+    "max_abs_err": 1.3943565746465936e-07,
+    "n_feature_fail": 0,
+    "elapsed_s": 0.034845590591430664
+   },
+   {
+    "clip_stem": "clip_032_ch1",
+    "true_class": "电视",
+    "rc": 0,
+    "max_abs_err": 4.497915745416137e-08,
+    "n_feature_fail": 0,
+    "elapsed_s": 0.033416032791137695
+   },
+   {
+    "clip_stem": "clip_033_ch1",
+    "true_class": "电风扇",
+    "rc": 0,
+    "max_abs_err": 2.98363113104827e-08,
+    "n_feature_fail": 0,
+    "elapsed_s": 0.03710365295410156
+   },
+   {
+    "clip_stem": "clip_034_ch1",
+    "true_class": "电风扇",
+    "rc": 0,
+    "max_abs_err": 1.5057582347655085e-07,
+    "n_feature_fail": 0,
+    "elapsed_s": 0.0342710018157959
+   },
+   {
+    "clip_stem": "clip_035_ch6",
+    "true_class": "电饭煲",
+    "rc": 0,
+    "max_abs_err": 1.0753137347219166e-07,
+    "n_feature_fail": 0,
+    "elapsed_s": 0.0320279598236084
+   },
+   {
+    "clip_stem": "clip_036_ch6",
+    "true_class": "电饭煲",
+    "rc": 0,
+    "max_abs_err": 2.702636521356716e-06,
+    "n_feature_fail": 0,
+    "elapsed_s": 0.0340268611907959
+   },
+   {
+    "clip_stem": "clip_037_ch2",
+    "true_class": "空气炸锅",
+    "rc": 0,
+    "max_abs_err": 1.2925962095677868e-06,
+    "n_feature_fail": 0,
+    "elapsed_s": 0.036196231842041016
+   },
+   {
+    "clip_stem": "clip_038_ch2",
+    "true_class": "空气炸锅",
+    "rc": 0,
+    "max_abs_err": 7.72250843522615e-07,
+    "n_feature_fail": 0,
+    "elapsed_s": 0.03720903396606445
+   },
+   {
+    "clip_stem": "clip_039_ch5",
+    "true_class": "空调",
+    "rc": 0,
+    "max_abs_err": 6.861139802694094e-07,
+    "n_feature_fail": 0,
+    "elapsed_s": 0.03780198097229004
+   },
+   {
+    "clip_stem": "clip_040_ch5",
+    "true_class": "空调",
+    "rc": 0,
+    "max_abs_err": 1.7953309761065128e-07,
+    "n_feature_fail": 0,
+    "elapsed_s": 0.03386116027832031
+   },
+   {
+    "clip_stem": "clip_041_ch1",
+    "true_class": "跑步机",
+    "rc": 0,
+    "max_abs_err": 7.06297801356115e-08,
+    "n_feature_fail": 0,
+    "elapsed_s": 0.035989999771118164
+   },
+   {
+    "clip_stem": "clip_042_ch1",
+    "true_class": "跑步机",
+    "rc": 0,
+    "max_abs_err": 1.494731389772852e-07,
+    "n_feature_fail": 0,
+    "elapsed_s": 0.03689432144165039
+   },
+   {
+    "clip_stem": "clip_043_ch3",
+    "true_class": "LED照明",
+    "rc": 0,
+    "max_abs_err": 2.198615186022046e-07,
+    "n_feature_fail": 0,
+    "elapsed_s": 0.03590559959411621
+   },
+   {
+    "clip_stem": "clip_044_ch3",
+    "true_class": "LED照明",
+    "rc": 0,
+    "max_abs_err": 2.3399519138989078e-07,
+    "n_feature_fail": 0,
+    "elapsed_s": 0.03418111801147461
+   },
+   {
+    "clip_stem": "clip_045_ch6",
+    "true_class": "冰箱",
+    "rc": 0,
+    "max_abs_err": 2.473595746010915e-07,
+    "n_feature_fail": 0,
+    "elapsed_s": 0.036260128021240234
+   },
+   {
+    "clip_stem": "clip_046_ch6",
+    "true_class": "冰箱",
+    "rc": 0,
+    "max_abs_err": 4.4722136177677285e-07,
+    "n_feature_fail": 0,
+    "elapsed_s": 0.03831768035888672
+   },
+   {
+    "clip_stem": "clip_047_ch2",
+    "true_class": "抽油烟机",
+    "rc": 0,
+    "max_abs_err": 8.677023227710023e-08,
+    "n_feature_fail": 0,
+    "elapsed_s": 0.03276538848876953
+   },
+   {
+    "clip_stem": "clip_048_ch2",
+    "true_class": "抽油烟机",
+    "rc": 0,
+    "max_abs_err": 4.0068597734199685e-07,
+    "n_feature_fail": 0,
+    "elapsed_s": 0.034456729888916016
+   },
+   {
+    "clip_stem": "clip_049_ch4",
+    "true_class": "洗衣机",
+    "rc": 0,
+    "max_abs_err": 5.507895189382772e-07,
+    "n_feature_fail": 0,
+    "elapsed_s": 0.03343987464904785
+   },
+   {
+    "clip_stem": "clip_050_ch4",
+    "true_class": "洗衣机",
+    "rc": 0,
+    "max_abs_err": 4.1277679513340715e-07,
+    "n_feature_fail": 0,
+    "elapsed_s": 0.03197312355041504
+   },
+   {
+    "clip_stem": "clip_051_ch1",
+    "true_class": "电取暖器",
+    "rc": 0,
+    "max_abs_err": 2.9675054765976316e-06,
+    "n_feature_fail": 0,
+    "elapsed_s": 0.03332805633544922
+   },
+   {
+    "clip_stem": "clip_052_ch1",
+    "true_class": "电取暖器",
+    "rc": 0,
+    "max_abs_err": 2.507694093656365e-06,
+    "n_feature_fail": 0,
+    "elapsed_s": 0.03606367111206055
+   },
+   {
+    "clip_stem": "clip_053_ch1",
+    "true_class": "电视",
+    "rc": 0,
+    "max_abs_err": 1.2086047268544675e-07,
+    "n_feature_fail": 0,
+    "elapsed_s": 0.033026695251464844
+   },
+   {
+    "clip_stem": "clip_054_ch1",
+    "true_class": "电视",
+    "rc": 0,
+    "max_abs_err": 6.456336060223222e-08,
+    "n_feature_fail": 0,
+    "elapsed_s": 0.033417463302612305
+   },
+   {
+    "clip_stem": "clip_055_ch6",
+    "true_class": "电饭煲",
+    "rc": 0,
+    "max_abs_err": 4.7626470092709816e-07,
+    "n_feature_fail": 0,
+    "elapsed_s": 0.03670048713684082
+   },
+   {
+    "clip_stem": "clip_056_ch6",
+    "true_class": "电饭煲",
+    "rc": 0,
+    "max_abs_err": 4.3623081918964246e-07,
+    "n_feature_fail": 0,
+    "elapsed_s": 0.03430676460266113
+   },
+   {
+    "clip_stem": "clip_057_ch5",
+    "true_class": "空调",
+    "rc": 0,
+    "max_abs_err": 8.143717189490474e-08,
+    "n_feature_fail": 0,
+    "elapsed_s": 0.03734755516052246
+   },
+   {
+    "clip_stem": "clip_058_ch5",
+    "true_class": "空调",
+    "rc": 0,
+    "max_abs_err": 1.7858637202383676e-07,
+    "n_feature_fail": 0,
+    "elapsed_s": 0.03332018852233887
+   }
+  ],
+  "top_error_features": [
+   {
+    "feature": "sc_flat",
+    "n_points": 58,
+    "max_abs_err": "2.967505e-06",
+    "mean_abs_err": "6.490698e-07",
+    "n_fail": 0,
+    "worst_clip": "clip_051_ch1"
+   },
+   {
+    "feature": "logQ",
+    "n_points": 58,
+    "max_abs_err": "2.081528e-10",
+    "mean_abs_err": "1.379913e-11",
+    "n_fail": 0,
+    "worst_clip": "clip_022_ch6"
+   },
+   {
+    "feature": "sc_skew",
+    "n_points": 58,
+    "max_abs_err": "2.009415e-10",
+    "mean_abs_err": "3.698410e-11",
+    "n_fail": 0,
+    "worst_clip": "clip_028_ch1"
+   },
+   {
+    "feature": "odd_even",
+    "n_points": 58,
+    "max_abs_err": "1.028866e-11",
+    "mean_abs_err": "5.170749e-13",
+    "n_fail": 0,
+    "worst_clip": "clip_043_ch3"
+   },
+   {
+    "feature": "dp_ratio",
+    "n_points": 58,
+    "max_abs_err": "8.412826e-12",
+    "mean_abs_err": "1.719973e-12",
+    "n_fail": 0,
+    "worst_clip": "clip_009_ch6"
+   },
+   {
+    "feature": "env_p95_rel",
+    "n_points": 58,
+    "max_abs_err": "3.510303e-12",
+    "mean_abs_err": "8.739523e-13",
+    "n_fail": 0,
+    "worst_clip": "clip_033_ch1"
+   },
+   {
+    "feature": "q_over_s",
+    "n_points": 58,
+    "max_abs_err": "1.741844e-12",
+    "mean_abs_err": "1.441119e-13",
+    "n_fail": 0,
+    "worst_clip": "clip_022_ch6"
+   },
+   {
+    "feature": "vi_minor",
+    "n_points": 58,
+    "max_abs_err": "1.573948e-12",
+    "mean_abs_err": "1.122622e-13",
+    "n_fail": 0,
+    "worst_clip": "clip_036_ch6"
+   },
+   {
+    "feature": "h14_cos",
+    "n_points": 58,
+    "max_abs_err": "1.235789e-12",
+    "mean_abs_err": "1.901932e-13",
+    "n_fail": 0,
+    "worst_clip": "clip_029_ch2"
+   },
+   {
+    "feature": "vi_aspect",
+    "n_points": 58,
+    "max_abs_err": "1.112868e-12",
+    "mean_abs_err": "7.934396e-14",
+    "n_fail": 0,
+    "worst_clip": "clip_036_ch6"
+   }
+  ]
+ },
+ "prediction_raw_clips": {
+  "n_pairs": 116,
+  "fail": 0,
+  "summary": {
+   "all21_overall": {
+    "n": 58,
+    "top1_accuracy": 0.9655,
+    "accept_rate": 1.0,
+    "accepted_n": 58,
+    "rejected_n": 0,
+    "accepted_accuracy": 0.9655,
+    "accepted_correct": 56,
+    "open_set_accuracy": 0.9655
+   },
+   "all21_all21_test": {
+    "n": 42,
+    "top1_accuracy": 0.9524,
+    "accept_rate": 1.0,
+    "accepted_n": 42,
+    "rejected_n": 0,
+    "accepted_accuracy": 0.9524,
+    "accepted_correct": 40,
+    "open_set_accuracy": 0.9524
+   },
+   "all21_multiload_test": {
+    "n": 16,
+    "top1_accuracy": 1.0,
+    "accept_rate": 1.0,
+    "accepted_n": 16,
+    "rejected_n": 0,
+    "accepted_accuracy": 1.0,
+    "accepted_correct": 16,
+    "open_set_accuracy": 1.0
+   },
+   "multiload_overall": {
+    "n": 58,
+    "top1_accuracy": 0.6034,
+    "accept_rate": 0.431,
+    "accepted_n": 25,
+    "rejected_n": 33,
+    "accepted_accuracy": 1.0,
+    "accepted_correct": 25,
+    "open_set_accuracy": 1.0
+   },
+   "multiload_all21_test": {
+    "n": 42,
+    "top1_accuracy": 0.4524,
+    "accept_rate": 0.2619,
+    "accepted_n": 11,
+    "rejected_n": 31,
+    "accepted_accuracy": 1.0,
+    "accepted_correct": 11,
+    "open_set_accuracy": 1.0
+   },
+   "multiload_multiload_test": {
+    "n": 16,
+    "top1_accuracy": 1.0,
+    "accept_rate": 0.875,
+    "accepted_n": 14,
+    "rejected_n": 2,
+    "accepted_accuracy": 1.0,
+    "accepted_correct": 14,
+    "open_set_accuracy": 1.0
+   },
+   "multiload_in_scope": {
+    "n": 38,
+    "accept_and_correct": 0.6579,
+    "accept_rate": 0.6579
+   },
+   "multiload_out_of_scope": {
+    "n": 20,
+    "reject_rate": 1.0
+   }
+  },
+  "cpu_ms_median": {
+   "all21": 14.0,
+   "multiload": 13.0
+  },
+  "cpu_ms_mean": {
+   "all21": 13.689655172413794,
+   "multiload": 13.362068965517242
+  },
+  "cpu_ms_max": {
+   "all21": 18.0,
+   "multiload": 16.0
+  },
+  "wall_ms_median": {
+   "all21": 35.68387031555176,
+   "multiload": 35.410523414611816
+  }
+ },
+ "prediction_test_split": {
+  "all21": {
+   "dataset": "steady_all21",
+   "model": "steady_all21",
+   "n_test": 320,
+   "c_rows": 320,
+   "py_rows": 320,
+   "fail": 0,
+   "c_accuracy": 0.9875,
+   "py_accuracy": 0.9875,
+   "c_accept_rate": 1.0,
+   "c_accepted_accuracy": 0.9875,
+   "top1_agreement": 1.0,
+   "decision_agreement": 1.0,
+   "max_score_diff": 2.742805982336449e-13,
+   "max_conf_diff": 5.055955654142963e-13,
+   "exec_elapsed_s": 0.06820344924926758
+  },
+  "multiload": {
+   "dataset": "steady_multiload",
+   "model": "steady_multiload",
+   "n_test": 188,
+   "c_rows": 188,
+   "py_rows": 188,
+   "fail": 0,
+   "c_accuracy": 1.0,
+   "py_accuracy": 1.0,
+   "c_accept_rate": 0.8777,
+   "c_accepted_accuracy": 1.0,
+   "top1_agreement": 1.0,
+   "decision_agreement": 1.0,
+   "max_score_diff": 1.9013263186096196e-13,
+   "max_conf_diff": 6.072919944699606e-14,
+   "exec_elapsed_s": 0.04842782020568848
+  }
+ },
+ "events": {
+  "parity_fail": 0,
+  "metric_mismatch": 0,
+  "targets_met_standard_vote2_vote3": true,
+  "event_opt_json_match": true,
+  "merged": {
+   "standard": {
+    "ms": {
+     "n_truth": 129,
+     "tp": 127,
+     "fp": 122,
+     "fn": 2,
+     "P": 0.51,
+     "R": 0.9845,
+     "F1": 0.672,
+     "FDR": 0.49,
+     "R_within_3s": 0.9535
+    },
+    "cusum": {
+     "n_truth": 129,
+     "tp": 127,
+     "fp": 190,
+     "fn": 2,
+     "P": 0.4006,
+     "R": 0.9845,
+     "F1": 0.5695,
+     "FDR": 0.5994,
+     "R_within_3s": 0.9302
+    },
+    "transient": {
+     "n_truth": 129,
+     "tp": 129,
+     "fp": 357,
+     "fn": 0,
+     "P": 0.2654,
+     "R": 1.0,
+     "F1": 0.4195,
+     "FDR": 0.7346,
+     "R_within_3s": 0.9922
+    },
+    "vote2": {
+     "n_truth": 129,
+     "tp": 125,
+     "fp": 6,
+     "fn": 4,
+     "P": 0.9542,
+     "R": 0.969,
+     "F1": 0.9615,
+     "FDR": 0.0458,
+     "R_within_3s": 0.907
+    },
+    "vote3": {
+     "n_truth": 129,
+     "tp": 123,
+     "fp": 4,
+     "fn": 6,
+     "P": 0.9685,
+     "R": 0.9535,
+     "F1": 0.9609,
+     "FDR": 0.0315,
+     "R_within_3s": 0.8992
+    }
+   },
+   "expanded": {
+    "ms": {
+     "n_truth": 143,
+     "tp": 136,
+     "fp": 113,
+     "fn": 7,
+     "P": 0.5462,
+     "R": 0.951,
+     "F1": 0.6939,
+     "FDR": 0.4538,
+     "R_within_3s": 0.9161
+    },
+    "cusum": {
+     "n_truth": 143,
+     "tp": 140,
+     "fp": 177,
+     "fn": 3,
+     "P": 0.4416,
+     "R": 0.979,
+     "F1": 0.6087,
+     "FDR": 0.5584,
+     "R_within_3s": 0.9301
+    },
+    "transient": {
+     "n_truth": 143,
+     "tp": 143,
+     "fp": 343,
+     "fn": 0,
+     "P": 0.2942,
+     "R": 1.0,
+     "F1": 0.4547,
+     "FDR": 0.7058,
+     "R_within_3s": 0.993
+    },
+    "vote2": {
+     "n_truth": 143,
+     "tp": 128,
+     "fp": 3,
+     "fn": 15,
+     "P": 0.9771,
+     "R": 0.8951,
+     "F1": 0.9343,
+     "FDR": 0.0229,
+     "R_within_3s": 0.8601
+    },
+    "vote3": {
+     "n_truth": 143,
+     "tp": 126,
+     "fp": 1,
+     "fn": 17,
+     "P": 0.9921,
+     "R": 0.8811,
+     "F1": 0.9333,
+     "FDR": 0.0079,
+     "R_within_3s": 0.8531
+    }
+   }
+  },
+  "n_parity_cases": 10
+ },
+ "edge_cases": {
+  "checks": 25,
+  "fail": 0,
+  "rows": [
+   {
+    "case": "edge_zero",
+    "stage": "features",
+    "rc": 0,
+    "status": "PASS",
+    "detail": "finite=True n_feat=104 qual=True",
+    "elapsed_ms": "45.47"
+   },
+   {
+    "case": "edge_zero",
+    "stage": "analyze_all21",
+    "rc": 0,
+    "status": "PASS",
+    "detail": "decision=REJECT score=-11.8095855718339 probsum=1.000000",
+    "elapsed_ms": "48.12"
+   },
+   {
+    "case": "edge_zero",
+    "stage": "analyze_multiload",
+    "rc": 0,
+    "status": "PASS",
+    "detail": "decision=REJECT score=-15.8958175445014 probsum=1.000000",
+    "elapsed_ms": "47.02"
+   },
+   {
+    "case": "edge_dc",
+    "stage": "features",
+    "rc": 0,
+    "status": "PASS",
+    "detail": "finite=True n_feat=104 qual=True",
+    "elapsed_ms": "100.08"
+   },
+   {
+    "case": "edge_dc",
+    "stage": "analyze_all21",
+    "rc": 0,
+    "status": "PASS",
+    "detail": "decision=REJECT score=-2012158.96253592 probsum=1.000000",
+    "elapsed_ms": "89.79"
+   },
+   {
+    "case": "edge_dc",
+    "stage": "analyze_multiload",
+    "rc": 0,
+    "status": "PASS",
+    "detail": "decision=REJECT score=-2122370.22007887 probsum=1.000000",
+    "elapsed_ms": "112.83"
+   },
+   {
+    "case": "edge_sine_inphase",
+    "stage": "features",
+    "rc": 0,
+    "status": "PASS",
+    "detail": "finite=True n_feat=104 qual=True",
+    "elapsed_ms": "93.80"
+   },
+   {
+    "case": "edge_sine_inphase",
+    "stage": "analyze_all21",
+    "rc": 0,
+    "status": "PASS",
+    "detail": "decision=REJECT score=-4.77992510979579 probsum=1.000000",
+    "elapsed_ms": "52.05"
+   },
+   {
+    "case": "edge_sine_inphase",
+    "stage": "analyze_multiload",
+    "rc": 0,
+    "status": "PASS",
+    "detail": "decision=REJECT score=-2.49947835500424 probsum=1.000000",
+    "elapsed_ms": "47.49"
+   },
+   {
+    "case": "edge_sine_quad",
+    "stage": "features",
+    "rc": 0,
+    "status": "PASS",
+    "detail": "finite=True n_feat=104 qual=True",
+    "elapsed_ms": "47.48"
+   },
+   {
+    "case": "edge_sine_quad",
+    "stage": "analyze_all21",
+    "rc": 0,
+    "status": "PASS",
+    "detail": "decision=ACCEPT:洗碗机 score=-2.88121153643642 probsum=1.000000",
+    "elapsed_ms": "43.33"
+   },
+   {
+    "case": "edge_sine_quad",
+    "stage": "analyze_multiload",
+    "rc": 0,
+    "status": "PASS",
+    "detail": "decision=REJECT score=-4.40346825838974 probsum=1.000000",
+    "elapsed_ms": "52.21"
+   },
+   {
+    "case": "edge_harm3",
+    "stage": "features",
+    "rc": 0,
+    "status": "PASS",
+    "detail": "finite=True n_feat=104 qual=True",
+    "elapsed_ms": "55.04"
+   },
+   {
+    "case": "edge_harm3",
+    "stage": "analyze_all21",
+    "rc": 0,
+    "status": "PASS",
+    "detail": "decision=ACCEPT:空调 score=-2.14032557184479 probsum=1.000000",
+    "elapsed_ms": "41.98"
+   },
+   {
+    "case": "edge_harm3",
+    "stage": "analyze_multiload",
+    "rc": 0,
+    "status": "PASS",
+    "detail": "decision=REJECT score=-3.3625820394278 probsum=1.000000",
+    "elapsed_ms": "44.97"
+   },
+   {
+    "case": "edge_short",
+    "stage": "features",
+    "rc": 0,
+    "status": "PASS",
+    "detail": "finite=True n_feat=104 qual=True",
+    "elapsed_ms": "26.34"
+   },
+   {
+    "case": "edge_short",
+    "stage": "analyze_all21",
+    "rc": 0,
+    "status": "PASS",
+    "detail": "decision=REJECT score=-9.00186249606221 probsum=1.000000",
+    "elapsed_ms": "31.57"
+   },
+   {
+    "case": "edge_short",
+    "stage": "analyze_multiload",
+    "rc": 0,
+    "status": "PASS",
+    "detail": "decision=REJECT score=-8.25364466703119 probsum=1.000000",
+    "elapsed_ms": "29.52"
+   },
+   {
+    "case": "edge_noise",
+    "stage": "features",
+    "rc": 0,
+    "status": "PASS",
+    "detail": "finite=True n_feat=104 qual=True",
+    "elapsed_ms": "98.26"
+   },
+   {
+    "case": "edge_noise",
+    "stage": "analyze_all21",
+    "rc": 0,
+    "status": "PASS",
+    "detail": "decision=REJECT score=-23.0428545287049 probsum=1.000000",
+    "elapsed_ms": "45.17"
+   },
+   {
+    "case": "edge_noise",
+    "stage": "analyze_multiload",
+    "rc": 0,
+    "status": "PASS",
+    "detail": "decision=REJECT score=-77.5209949737253 probsum=1.000000",
+    "elapsed_ms": "41.71"
+   },
+   {
+    "case": "neg_missing_bin",
+    "stage": "cli_negative",
+    "rc": 2,
+    "status": "PASS",
+    "detail": "expected_rc=2 stderr=读取二进制失败",
+    "elapsed_ms": "20.43"
+   },
+   {
+    "case": "neg_bad_model",
+    "stage": "cli_negative",
+    "rc": 2,
+    "status": "PASS",
+    "detail": "expected_rc=2 stderr=未知模型: bad_model",
+    "elapsed_ms": "18.65"
+   },
+   {
+    "case": "neg_bad_mode",
+    "stage": "cli_negative",
+    "rc": 2,
+    "status": "PASS",
+    "detail": "expected_rc=2 stderr=未知 mode: bad_mode",
+    "elapsed_ms": "44.42"
+   },
+   {
+    "case": "neg_missing_args",
+    "stage": "cli_negative",
+    "rc": 2,
+    "status": "PASS",
+    "detail": "expected_rc=2 stderr=features 需要 --vbin --ibin",
+    "elapsed_ms": "17.85"
+   }
+  ]
+ },
+ "artifacts": {
+  "process_log": "firmware/sil/logs/sil_process.log",
+  "logs_dir": "firmware/sil/logs",
+  "results_dir": "firmware/sil/results",
+  "test_vectors_dir": "firmware/tests/data",
+  "summary_json": "firmware/sil/results/sil_summary.json",
+  "summary_csv": [
+   "unit_test_results.csv",
+   "feature_parity.csv",
+   "feature_parity_summary.csv",
+   "prediction_parity_clips.csv",
+   "prediction_parity_testsplit_all21.csv",
+   "prediction_parity_testsplit_multiload.csv",
+   "event_parity.csv",
+   "event_metrics_c.csv",
+   "edge_cases_results.csv"
+  ]
+ }
+}

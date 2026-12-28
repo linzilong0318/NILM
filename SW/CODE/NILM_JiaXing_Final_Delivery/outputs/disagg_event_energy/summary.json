@@ -1,0 +1,1140 @@
+{
+ "generated_by": "scripts/s50_event_energy.py",
+ "generated_at": "2026-12-28 14:16:07",
+ "inputs": {
+  "events": "outputs/events/events_detected.csv",
+  "recognition": null,
+  "label_cols": [
+   "cls_truth"
+  ],
+  "filter": {
+   "col": "verdict",
+   "value": "PASS"
+  },
+  "n_rows_input": 111
+ },
+ "method": {
+  "name": "event_driven_class_energy",
+  "description": "ON/OFF/MODE 事件 + 识别类别维护分类活跃实例；区间积分得分类电量；按本地日历桶汇总日/周/月/年平均",
+  "tz_offset_hours": 8.0,
+  "match_tol_rel": 0.5,
+  "match_tol_abs": 20.0,
+  "off_match_policy": "safe",
+  "unknown_policy": "ignore",
+  "averaging": {
+   "avg_kwh_per_day/week/month/year": "总电量 / 有监测覆盖的日历日/周/月/年桶数（平均每个日历周期的电量）",
+   "norm_avg_kwh_per_day/week/month/year": "总电量 / 监测小时数 × 一天/一周/一月/一年的时长（短时段数据按功率速率折算）"
+  }
+ },
+ "summary": {
+  "n_events_input": 111,
+  "n_events_by_direction": {
+   "ON": 54,
+   "OFF": 57,
+   "MODE": 0
+  },
+  "n_events_by_status": {
+   "attributed": 89,
+   "unknown": 0,
+   "unmatched_off": 22,
+   "ignored_unknown": 0
+  },
+  "monitored_seconds": 10536.377,
+  "monitored_hours": 2.9268,
+  "covered_buckets": {
+   "day": {
+    "count": 2,
+    "keys": [
+     "2026-11-26",
+     "2026-11-27"
+    ]
+   },
+   "week": {
+    "count": 1,
+    "keys": [
+     "2026-W48"
+    ]
+   },
+   "month": {
+    "count": 1,
+    "keys": [
+     "2026-11"
+    ]
+   },
+   "year": {
+    "count": 1,
+    "keys": [
+     "2026"
+    ]
+   }
+  },
+  "total_kwh_attributed": 5.03843,
+  "total_kwh_known_classes": 5.03843,
+  "total_kwh_unknown": 0.0,
+  "unknown_share_pct": 0.0,
+  "open_instances_end": 19,
+  "timezone_offset_hours": 8.0,
+  "unknown_label": "未知",
+  "match_tol_rel": 0.5,
+  "match_tol_abs": 20.0,
+  "off_match_policy": "safe",
+  "unknown_policy": "ignore",
+  "bus_compared_sessions": 5,
+  "bus_total_kwh": 5.100744,
+  "attributed_share_of_bus_pct": 98.778,
+  "unattributed_residual_kwh": 0.062314
+ },
+ "diagnostics": {
+  "unmatched_off_by_session": {
+   "AM_1127_super": 5,
+   "PM_1126_batch1": 1,
+   "PM_1126_batch2": 3,
+   "PM_1127_A": 6,
+   "PM_1127_B": 7
+  },
+  "unmatched_off_by_reason": {
+   "no_same_class_instance;nearest_only": 22
+  },
+  "ignored_unknown_by_session": {
+   "AM_1127_super": 0,
+   "PM_1126_batch1": 0,
+   "PM_1126_batch2": 0,
+   "PM_1127_A": 0,
+   "PM_1127_B": 0
+  },
+  "ignored_unknown_total": 0,
+  "same_class_off_outside_tolerance": 12,
+  "unknown_energy_events": {
+   "unknown_on_events": 0,
+   "unknown_off_events": 0
+  },
+  "open_instances_by_class": {
+   "LED照明": 5,
+   "电磁炉": 2,
+   "电压力锅": 1,
+   "吹风机": 1,
+   "空气炸锅": 1,
+   "洗碗机": 2,
+   "跑步机": 3,
+   "烘干机": 1,
+   "电取暖器": 1,
+   "烤箱": 1,
+   "水泵": 1
+  },
+  "cross_day_splits_by_session": {
+   "AM_1127_super": 0,
+   "PM_1126_batch1": 0,
+   "PM_1126_batch2": 0,
+   "PM_1127_A": 0,
+   "PM_1127_B": 0
+  },
+  "cross_day_splits_total": 0,
+  "cross_day_energy_by_class_kwh": {}
+ },
+ "logs": {
+  "info_log": "outputs/disagg_event_energy/event_energy.log",
+  "level": "INFO"
+ },
+ "sessions": [
+  {
+   "session": "AM_1127_super",
+   "t_start": 1795750335.0445652,
+   "t_end": 1795752248.6380026,
+   "t_start_local": "2026-11-27T11:32:15.044565+08:00",
+   "t_end_local": "2026-11-27T12:04:08.638003+08:00",
+   "observed_seconds": 1913.593,
+   "observed_hours": 0.5316,
+   "energy_by_class_kwh": {
+    "LED照明": 0.047642,
+    "抽油烟机": 0.034566,
+    "电磁炉": 0.520187,
+    "电视": 0.003621
+   },
+   "attributed_total_kwh": 0.606016,
+   "open_instances": [
+    {
+     "session": "AM_1127_super",
+     "class": "LED照明",
+     "power_w": 22.56,
+     "t_on": 1795750562.3445654,
+     "t_on_local": "2026-11-27T11:36:02.344565+08:00"
+    },
+    {
+     "session": "AM_1127_super",
+     "class": "LED照明",
+     "power_w": 21.79,
+     "t_on": 1795750621.5445652,
+     "t_on_local": "2026-11-27T11:37:01.544565+08:00"
+    },
+    {
+     "session": "AM_1127_super",
+     "class": "LED照明",
+     "power_w": 22.27,
+     "t_on": 1795750684.2434716,
+     "t_on_local": "2026-11-27T11:38:04.243472+08:00"
+    },
+    {
+     "session": "AM_1127_super",
+     "class": "LED照明",
+     "power_w": 20.52,
+     "t_on": 1795750742.0434713,
+     "t_on_local": "2026-11-27T11:39:02.043471+08:00"
+    },
+    {
+     "session": "AM_1127_super",
+     "class": "电磁炉",
+     "power_w": 1218.59,
+     "t_on": 1795751082.3423777,
+     "t_on_local": "2026-11-27T11:44:42.342378+08:00"
+    }
+   ],
+   "n_events": 22,
+   "n_events_outside_window": 0,
+   "cross_day_splits": 0,
+   "ignored_unknown_events": 0,
+   "unmatched_off_events": 5,
+   "bus_total_kwh": 0.540355,
+   "attributed_share_of_bus_pct": 112.152,
+   "unattributed_residual_kwh": -0.065661
+  },
+  {
+   "session": "PM_1126_batch1",
+   "t_start": 1795677052.643975,
+   "t_end": 1795679985.047725,
+   "t_start_local": "2026-11-26T15:10:52.643975+08:00",
+   "t_end_local": "2026-11-26T15:59:45.047725+08:00",
+   "observed_seconds": 2932.404,
+   "observed_hours": 0.8146,
+   "energy_by_class_kwh": {
+    "LED照明": 0.026899,
+    "吸尘器": 0.055635,
+    "抽油烟机": 0.090349,
+    "烤箱": 0.033108,
+    "电压力锅": 0.581152,
+    "电磁炉": 0.049648,
+    "电视": 0.006961,
+    "电风扇": 0.001475,
+    "电饭煲": 0.30295,
+    "空气炸锅": 0.051547
+   },
+   "attributed_total_kwh": 1.199725,
+   "open_instances": [
+    {
+     "session": "PM_1126_batch1",
+     "class": "电压力锅",
+     "power_w": 978.74,
+     "t_on": 1795677847.4502249,
+     "t_on_local": "2026-11-26T15:24:07.450225+08:00"
+    },
+    {
+     "session": "PM_1126_batch1",
+     "class": "LED照明",
+     "power_w": 38.69,
+     "t_on": 1795679682.61585,
+     "t_on_local": "2026-11-26T15:54:42.615850+08:00"
+    }
+   ],
+   "n_events": 21,
+   "n_events_outside_window": 0,
+   "cross_day_splits": 0,
+   "ignored_unknown_events": 0,
+   "unmatched_off_events": 1,
+   "bus_total_kwh": 1.30044,
+   "attributed_share_of_bus_pct": 92.255,
+   "unattributed_residual_kwh": 0.100715
+  },
+  {
+   "session": "PM_1126_batch2",
+   "t_start": 1795684845.036459,
+   "t_end": 1795686922.823334,
+   "t_start_local": "2026-11-26T17:20:45.036459+08:00",
+   "t_end_local": "2026-11-26T17:55:22.823334+08:00",
+   "observed_seconds": 2077.787,
+   "observed_hours": 0.5772,
+   "energy_by_class_kwh": {
+    "LED照明": 0.000465,
+    "PD20": 0.002436,
+    "台式机": 0.003054,
+    "吹风机": 1.020723,
+    "水泵": 0.233217,
+    "洗碗机": 0.004016,
+    "烧水壶": 0.020981,
+    "跑步机": 0.001223
+   },
+   "attributed_total_kwh": 1.286115,
+   "open_instances": [
+    {
+     "session": "PM_1126_batch2",
+     "class": "吹风机",
+     "power_w": 1772.19,
+     "t_on": 1795684849.3364592,
+     "t_on_local": "2026-11-26T17:20:49.336459+08:00"
+    }
+   ],
+   "n_events": 18,
+   "n_events_outside_window": 0,
+   "cross_day_splits": 0,
+   "ignored_unknown_events": 0,
+   "unmatched_off_events": 3,
+   "bus_total_kwh": 1.0581,
+   "attributed_share_of_bus_pct": 121.549,
+   "unattributed_residual_kwh": -0.228015
+  },
+  {
+   "session": "PM_1127_A",
+   "t_start": 1795756848.0499892,
+   "t_end": 1795758671.0499892,
+   "t_start_local": "2026-11-27T13:20:48.049989+08:00",
+   "t_end_local": "2026-11-27T13:51:11.049989+08:00",
+   "observed_seconds": 1823.0,
+   "observed_hours": 0.5064,
+   "energy_by_class_kwh": {
+    "台式机": 0.003613,
+    "吸尘器": 0.03814,
+    "吹风机": 0.01435,
+    "洗碗机": 0.068368,
+    "烘干机": 0.000719,
+    "烤箱": 0.028183,
+    "电压力锅": 0.030313,
+    "电磁炉": 0.374585,
+    "电视": 0.0039,
+    "电风扇": 0.004772,
+    "空气炸锅": 0.587262,
+    "跑步机": 0.00278
+   },
+   "attributed_total_kwh": 1.156984,
+   "open_instances": [
+    {
+     "session": "PM_1127_A",
+     "class": "空气炸锅",
+     "power_w": 1661.15,
+     "t_on": 1795757398.3499894,
+     "t_on_local": "2026-11-27T13:29:58.349989+08:00"
+    },
+    {
+     "session": "PM_1127_A",
+     "class": "电磁炉",
+     "power_w": 1197.5,
+     "t_on": 1795757544.9499893,
+     "t_on_local": "2026-11-27T13:32:24.949989+08:00"
+    },
+    {
+     "session": "PM_1127_A",
+     "class": "洗碗机",
+     "power_w": 463.07,
+     "t_on": 1795758139.5499892,
+     "t_on_local": "2026-11-27T13:42:19.549989+08:00"
+    },
+    {
+     "session": "PM_1127_A",
+     "class": "跑步机",
+     "power_w": 41.01,
+     "t_on": 1795758484.749989,
+     "t_on_local": "2026-11-27T13:48:04.749989+08:00"
+    },
+    {
+     "session": "PM_1127_A",
+     "class": "跑步机",
+     "power_w": 14.49,
+     "t_on": 1795758507.5499892,
+     "t_on_local": "2026-11-27T13:48:27.549989+08:00"
+    }
+   ],
+   "n_events": 27,
+   "n_events_outside_window": 0,
+   "cross_day_splits": 0,
+   "ignored_unknown_events": 0,
+   "unmatched_off_events": 6,
+   "bus_total_kwh": 0.86738,
+   "attributed_share_of_bus_pct": 133.388,
+   "unattributed_residual_kwh": -0.289604
+  },
+  {
+   "session": "PM_1127_B",
+   "t_start": 1795761070.857109,
+   "t_end": 1795762860.4505465,
+   "t_start_local": "2026-11-27T14:31:10.857109+08:00",
+   "t_end_local": "2026-11-27T15:01:00.450547+08:00",
+   "observed_seconds": 1789.593,
+   "observed_hours": 0.4971,
+   "energy_by_class_kwh": {
+    "吸尘器": 0.013218,
+    "吹风机": 0.03401,
+    "水泵": 0.034792,
+    "洗碗机": 0.000501,
+    "烘干机": 0.099279,
+    "烤箱": 0.074846,
+    "烧水壶": 0.037533,
+    "电取暖器": 0.323304,
+    "电饭煲": 0.161812,
+    "空气炸锅": 0.006781,
+    "跑步机": 0.003513
+   },
+   "attributed_total_kwh": 0.78959,
+   "open_instances": [
+    {
+     "session": "PM_1127_B",
+     "class": "烘干机",
+     "power_w": 314.09,
+     "t_on": 1795761722.5549216,
+     "t_on_local": "2026-11-27T14:42:02.554922+08:00"
+    },
+    {
+     "session": "PM_1127_B",
+     "class": "跑步机",
+     "power_w": 18.41,
+     "t_on": 1795762173.2538278,
+     "t_on_local": "2026-11-27T14:49:33.253828+08:00"
+    },
+    {
+     "session": "PM_1127_B",
+     "class": "电取暖器",
+     "power_w": 1865.22,
+     "t_on": 1795762236.4538279,
+     "t_on_local": "2026-11-27T14:50:36.453828+08:00"
+    },
+    {
+     "session": "PM_1127_B",
+     "class": "烤箱",
+     "power_w": 684.4,
+     "t_on": 1795762466.7527342,
+     "t_on_local": "2026-11-27T14:54:26.752734+08:00"
+    },
+    {
+     "session": "PM_1127_B",
+     "class": "水泵",
+     "power_w": 527.59,
+     "t_on": 1795762623.0516405,
+     "t_on_local": "2026-11-27T14:57:03.051641+08:00"
+    },
+    {
+     "session": "PM_1127_B",
+     "class": "洗碗机",
+     "power_w": 11.55,
+     "t_on": 1795762704.4516401,
+     "t_on_local": "2026-11-27T14:58:24.451640+08:00"
+    }
+   ],
+   "n_events": 23,
+   "n_events_outside_window": 0,
+   "cross_day_splits": 0,
+   "ignored_unknown_events": 0,
+   "unmatched_off_events": 7,
+   "bus_total_kwh": 1.334469,
+   "attributed_share_of_bus_pct": 59.169,
+   "unattributed_residual_kwh": 0.544879
+  }
+ ],
+ "class_summary": [
+  {
+   "class": "LED照明",
+   "total_kwh": 0.075005,
+   "total_wh": 75.005,
+   "share_pct": 1.489,
+   "events_on": 9,
+   "events_off": 6,
+   "events_mode": 0,
+   "events_attributed": 13,
+   "events_unknown": 0,
+   "events_ignored_unknown": 0,
+   "events_unmatched_off": 2,
+   "open_instances_end": 5,
+   "avg_kwh_per_day": 0.037503,
+   "avg_kwh_per_week": 0.075005,
+   "avg_kwh_per_month": 0.075005,
+   "avg_kwh_per_year": 0.075005,
+   "norm_avg_kwh_per_day": 0.615056,
+   "norm_avg_kwh_per_week": 4.305393,
+   "norm_avg_kwh_per_month": 18.451685,
+   "norm_avg_kwh_per_year": 224.495502
+  },
+  {
+   "class": "PD20",
+   "total_kwh": 0.002436,
+   "total_wh": 2.436,
+   "share_pct": 0.048,
+   "events_on": 1,
+   "events_off": 2,
+   "events_mode": 0,
+   "events_attributed": 2,
+   "events_unknown": 0,
+   "events_ignored_unknown": 0,
+   "events_unmatched_off": 1,
+   "open_instances_end": 0,
+   "avg_kwh_per_day": 0.001218,
+   "avg_kwh_per_week": 0.002436,
+   "avg_kwh_per_month": 0.002436,
+   "avg_kwh_per_year": 0.002436,
+   "norm_avg_kwh_per_day": 0.019978,
+   "norm_avg_kwh_per_week": 0.139849,
+   "norm_avg_kwh_per_month": 0.599353,
+   "norm_avg_kwh_per_year": 7.292124
+  },
+  {
+   "class": "台式机",
+   "total_kwh": 0.006666,
+   "total_wh": 6.666,
+   "share_pct": 0.132,
+   "events_on": 2,
+   "events_off": 3,
+   "events_mode": 0,
+   "events_attributed": 4,
+   "events_unknown": 0,
+   "events_ignored_unknown": 0,
+   "events_unmatched_off": 1,
+   "open_instances_end": 0,
+   "avg_kwh_per_day": 0.003333,
+   "avg_kwh_per_week": 0.006666,
+   "avg_kwh_per_month": 0.006666,
+   "avg_kwh_per_year": 0.006666,
+   "norm_avg_kwh_per_day": 0.054663,
+   "norm_avg_kwh_per_week": 0.38264,
+   "norm_avg_kwh_per_month": 1.639885,
+   "norm_avg_kwh_per_year": 19.95194
+  },
+  {
+   "class": "吸尘器",
+   "total_kwh": 0.106993,
+   "total_wh": 106.993,
+   "share_pct": 2.124,
+   "events_on": 3,
+   "events_off": 4,
+   "events_mode": 0,
+   "events_attributed": 6,
+   "events_unknown": 0,
+   "events_ignored_unknown": 0,
+   "events_unmatched_off": 1,
+   "open_instances_end": 0,
+   "avg_kwh_per_day": 0.053497,
+   "avg_kwh_per_week": 0.106993,
+   "avg_kwh_per_month": 0.106993,
+   "avg_kwh_per_year": 0.106993,
+   "norm_avg_kwh_per_day": 0.877361,
+   "norm_avg_kwh_per_week": 6.141527,
+   "norm_avg_kwh_per_month": 26.32083,
+   "norm_avg_kwh_per_year": 320.236769
+  },
+  {
+   "class": "吹风机",
+   "total_kwh": 1.069083,
+   "total_wh": 1069.083,
+   "share_pct": 21.219,
+   "events_on": 3,
+   "events_off": 2,
+   "events_mode": 0,
+   "events_attributed": 5,
+   "events_unknown": 0,
+   "events_ignored_unknown": 0,
+   "events_unmatched_off": 0,
+   "open_instances_end": 1,
+   "avg_kwh_per_day": 0.534542,
+   "avg_kwh_per_week": 1.069083,
+   "avg_kwh_per_month": 1.069083,
+   "avg_kwh_per_year": 1.069083,
+   "norm_avg_kwh_per_day": 8.766655,
+   "norm_avg_kwh_per_week": 61.366586,
+   "norm_avg_kwh_per_month": 262.999656,
+   "norm_avg_kwh_per_year": 3199.829151
+  },
+  {
+   "class": "微波炉",
+   "total_kwh": 0.0,
+   "total_wh": 0.0,
+   "share_pct": 0.0,
+   "events_on": 0,
+   "events_off": 3,
+   "events_mode": 0,
+   "events_attributed": 0,
+   "events_unknown": 0,
+   "events_ignored_unknown": 0,
+   "events_unmatched_off": 3,
+   "open_instances_end": 0,
+   "avg_kwh_per_day": 0.0,
+   "avg_kwh_per_week": 0.0,
+   "avg_kwh_per_month": 0.0,
+   "avg_kwh_per_year": 0.0,
+   "norm_avg_kwh_per_day": 0.0,
+   "norm_avg_kwh_per_week": 0.0,
+   "norm_avg_kwh_per_month": 0.0,
+   "norm_avg_kwh_per_year": 0.0
+  },
+  {
+   "class": "抽油烟机",
+   "total_kwh": 0.124915,
+   "total_wh": 124.915,
+   "share_pct": 2.479,
+   "events_on": 2,
+   "events_off": 3,
+   "events_mode": 0,
+   "events_attributed": 4,
+   "events_unknown": 0,
+   "events_ignored_unknown": 0,
+   "events_unmatched_off": 1,
+   "open_instances_end": 0,
+   "avg_kwh_per_day": 0.062458,
+   "avg_kwh_per_week": 0.124915,
+   "avg_kwh_per_month": 0.124915,
+   "avg_kwh_per_year": 0.124915,
+   "norm_avg_kwh_per_day": 1.024325,
+   "norm_avg_kwh_per_week": 7.170272,
+   "norm_avg_kwh_per_month": 30.729735,
+   "norm_avg_kwh_per_year": 373.878448
+  },
+  {
+   "class": "水泵",
+   "total_kwh": 0.268009,
+   "total_wh": 268.009,
+   "share_pct": 5.319,
+   "events_on": 2,
+   "events_off": 3,
+   "events_mode": 0,
+   "events_attributed": 3,
+   "events_unknown": 0,
+   "events_ignored_unknown": 0,
+   "events_unmatched_off": 2,
+   "open_instances_end": 1,
+   "avg_kwh_per_day": 0.134004,
+   "avg_kwh_per_week": 0.268009,
+   "avg_kwh_per_month": 0.268009,
+   "avg_kwh_per_year": 0.268009,
+   "norm_avg_kwh_per_day": 2.197715,
+   "norm_avg_kwh_per_week": 15.384006,
+   "norm_avg_kwh_per_month": 65.931455,
+   "norm_avg_kwh_per_year": 802.166032
+  },
+  {
+   "class": "洗碗机",
+   "total_kwh": 0.072884,
+   "total_wh": 72.884,
+   "share_pct": 1.447,
+   "events_on": 3,
+   "events_off": 1,
+   "events_mode": 0,
+   "events_attributed": 4,
+   "events_unknown": 0,
+   "events_ignored_unknown": 0,
+   "events_unmatched_off": 0,
+   "open_instances_end": 2,
+   "avg_kwh_per_day": 0.036442,
+   "avg_kwh_per_week": 0.072884,
+   "avg_kwh_per_month": 0.072884,
+   "avg_kwh_per_year": 0.072884,
+   "norm_avg_kwh_per_day": 0.597664,
+   "norm_avg_kwh_per_week": 4.183647,
+   "norm_avg_kwh_per_month": 17.929917,
+   "norm_avg_kwh_per_year": 218.147322
+  },
+  {
+   "class": "洗衣机",
+   "total_kwh": 0.0,
+   "total_wh": 0.0,
+   "share_pct": 0.0,
+   "events_on": 0,
+   "events_off": 1,
+   "events_mode": 0,
+   "events_attributed": 0,
+   "events_unknown": 0,
+   "events_ignored_unknown": 0,
+   "events_unmatched_off": 1,
+   "open_instances_end": 0,
+   "avg_kwh_per_day": 0.0,
+   "avg_kwh_per_week": 0.0,
+   "avg_kwh_per_month": 0.0,
+   "avg_kwh_per_year": 0.0,
+   "norm_avg_kwh_per_day": 0.0,
+   "norm_avg_kwh_per_week": 0.0,
+   "norm_avg_kwh_per_month": 0.0,
+   "norm_avg_kwh_per_year": 0.0
+  },
+  {
+   "class": "洗衣机/水泵",
+   "total_kwh": 0.0,
+   "total_wh": 0.0,
+   "share_pct": 0.0,
+   "events_on": 0,
+   "events_off": 1,
+   "events_mode": 0,
+   "events_attributed": 0,
+   "events_unknown": 0,
+   "events_ignored_unknown": 0,
+   "events_unmatched_off": 1,
+   "open_instances_end": 0,
+   "avg_kwh_per_day": 0.0,
+   "avg_kwh_per_week": 0.0,
+   "avg_kwh_per_month": 0.0,
+   "avg_kwh_per_year": 0.0,
+   "norm_avg_kwh_per_day": 0.0,
+   "norm_avg_kwh_per_week": 0.0,
+   "norm_avg_kwh_per_month": 0.0,
+   "norm_avg_kwh_per_year": 0.0
+  },
+  {
+   "class": "烘干机",
+   "total_kwh": 0.099998,
+   "total_wh": 99.998,
+   "share_pct": 1.985,
+   "events_on": 2,
+   "events_off": 3,
+   "events_mode": 0,
+   "events_attributed": 3,
+   "events_unknown": 0,
+   "events_ignored_unknown": 0,
+   "events_unmatched_off": 2,
+   "open_instances_end": 1,
+   "avg_kwh_per_day": 0.049999,
+   "avg_kwh_per_week": 0.099998,
+   "avg_kwh_per_month": 0.099998,
+   "avg_kwh_per_year": 0.099998,
+   "norm_avg_kwh_per_day": 0.819999,
+   "norm_avg_kwh_per_week": 5.739992,
+   "norm_avg_kwh_per_month": 24.599968,
+   "norm_avg_kwh_per_year": 299.299607
+  },
+  {
+   "class": "烤箱",
+   "total_kwh": 0.136137,
+   "total_wh": 136.137,
+   "share_pct": 2.702,
+   "events_on": 3,
+   "events_off": 3,
+   "events_mode": 0,
+   "events_attributed": 5,
+   "events_unknown": 0,
+   "events_ignored_unknown": 0,
+   "events_unmatched_off": 1,
+   "open_instances_end": 1,
+   "avg_kwh_per_day": 0.068069,
+   "avg_kwh_per_week": 0.136137,
+   "avg_kwh_per_month": 0.136137,
+   "avg_kwh_per_year": 0.136137,
+   "norm_avg_kwh_per_day": 1.116346,
+   "norm_avg_kwh_per_week": 7.81442,
+   "norm_avg_kwh_per_month": 33.49037,
+   "norm_avg_kwh_per_year": 407.466171
+  },
+  {
+   "class": "烧水壶",
+   "total_kwh": 0.058515,
+   "total_wh": 58.515,
+   "share_pct": 1.161,
+   "events_on": 2,
+   "events_off": 2,
+   "events_mode": 0,
+   "events_attributed": 4,
+   "events_unknown": 0,
+   "events_ignored_unknown": 0,
+   "events_unmatched_off": 0,
+   "open_instances_end": 0,
+   "avg_kwh_per_day": 0.029257,
+   "avg_kwh_per_week": 0.058515,
+   "avg_kwh_per_month": 0.058515,
+   "avg_kwh_per_year": 0.058515,
+   "norm_avg_kwh_per_day": 0.47983,
+   "norm_avg_kwh_per_week": 3.358808,
+   "norm_avg_kwh_per_month": 14.39489,
+   "norm_avg_kwh_per_year": 175.137823
+  },
+  {
+   "class": "电压力锅",
+   "total_kwh": 0.611465,
+   "total_wh": 611.465,
+   "share_pct": 12.136,
+   "events_on": 2,
+   "events_off": 2,
+   "events_mode": 0,
+   "events_attributed": 3,
+   "events_unknown": 0,
+   "events_ignored_unknown": 0,
+   "events_unmatched_off": 1,
+   "open_instances_end": 1,
+   "avg_kwh_per_day": 0.305733,
+   "avg_kwh_per_week": 0.611465,
+   "avg_kwh_per_month": 0.611465,
+   "avg_kwh_per_year": 0.611465,
+   "norm_avg_kwh_per_day": 5.014115,
+   "norm_avg_kwh_per_week": 35.098802,
+   "norm_avg_kwh_per_month": 150.423438,
+   "norm_avg_kwh_per_year": 1830.151828
+  },
+  {
+   "class": "电取暖器",
+   "total_kwh": 0.323304,
+   "total_wh": 323.304,
+   "share_pct": 6.417,
+   "events_on": 1,
+   "events_off": 2,
+   "events_mode": 0,
+   "events_attributed": 1,
+   "events_unknown": 0,
+   "events_ignored_unknown": 0,
+   "events_unmatched_off": 2,
+   "open_instances_end": 1,
+   "avg_kwh_per_day": 0.161652,
+   "avg_kwh_per_week": 0.323304,
+   "avg_kwh_per_month": 0.323304,
+   "avg_kwh_per_year": 0.323304,
+   "norm_avg_kwh_per_day": 2.651145,
+   "norm_avg_kwh_per_week": 18.558014,
+   "norm_avg_kwh_per_month": 79.534347,
+   "norm_avg_kwh_per_year": 967.667884
+  },
+  {
+   "class": "电磁炉",
+   "total_kwh": 0.944419,
+   "total_wh": 944.419,
+   "share_pct": 18.744,
+   "events_on": 4,
+   "events_off": 2,
+   "events_mode": 0,
+   "events_attributed": 6,
+   "events_unknown": 0,
+   "events_ignored_unknown": 0,
+   "events_unmatched_off": 0,
+   "open_instances_end": 2,
+   "avg_kwh_per_day": 0.47221,
+   "avg_kwh_per_week": 0.944419,
+   "avg_kwh_per_month": 0.944419,
+   "avg_kwh_per_year": 0.944419,
+   "norm_avg_kwh_per_day": 7.744392,
+   "norm_avg_kwh_per_week": 54.210744,
+   "norm_avg_kwh_per_month": 232.33176,
+   "norm_avg_kwh_per_year": 2826.703078
+  },
+  {
+   "class": "电视",
+   "total_kwh": 0.014483,
+   "total_wh": 14.483,
+   "share_pct": 0.287,
+   "events_on": 4,
+   "events_off": 4,
+   "events_mode": 0,
+   "events_attributed": 8,
+   "events_unknown": 0,
+   "events_ignored_unknown": 0,
+   "events_unmatched_off": 0,
+   "open_instances_end": 0,
+   "avg_kwh_per_day": 0.007242,
+   "avg_kwh_per_week": 0.014483,
+   "avg_kwh_per_month": 0.014483,
+   "avg_kwh_per_year": 0.014483,
+   "norm_avg_kwh_per_day": 0.118764,
+   "norm_avg_kwh_per_week": 0.831346,
+   "norm_avg_kwh_per_month": 3.56291,
+   "norm_avg_kwh_per_year": 43.348742
+  },
+  {
+   "class": "电风扇",
+   "total_kwh": 0.006247,
+   "total_wh": 6.247,
+   "share_pct": 0.124,
+   "events_on": 2,
+   "events_off": 2,
+   "events_mode": 0,
+   "events_attributed": 4,
+   "events_unknown": 0,
+   "events_ignored_unknown": 0,
+   "events_unmatched_off": 0,
+   "open_instances_end": 0,
+   "avg_kwh_per_day": 0.003124,
+   "avg_kwh_per_week": 0.006247,
+   "avg_kwh_per_month": 0.006247,
+   "avg_kwh_per_year": 0.006247,
+   "norm_avg_kwh_per_day": 0.05123,
+   "norm_avg_kwh_per_week": 0.358611,
+   "norm_avg_kwh_per_month": 1.536904,
+   "norm_avg_kwh_per_year": 18.698996
+  },
+  {
+   "class": "电饭煲",
+   "total_kwh": 0.464761,
+   "total_wh": 464.761,
+   "share_pct": 9.224,
+   "events_on": 2,
+   "events_off": 3,
+   "events_mode": 0,
+   "events_attributed": 4,
+   "events_unknown": 0,
+   "events_ignored_unknown": 0,
+   "events_unmatched_off": 1,
+   "open_instances_end": 0,
+   "avg_kwh_per_day": 0.232381,
+   "avg_kwh_per_week": 0.464761,
+   "avg_kwh_per_month": 0.464761,
+   "avg_kwh_per_year": 0.464761,
+   "norm_avg_kwh_per_day": 3.811117,
+   "norm_avg_kwh_per_week": 26.677818,
+   "norm_avg_kwh_per_month": 114.333505,
+   "norm_avg_kwh_per_year": 1391.057643
+  },
+  {
+   "class": "空气炸锅",
+   "total_kwh": 0.645591,
+   "total_wh": 645.591,
+   "share_pct": 12.813,
+   "events_on": 3,
+   "events_off": 2,
+   "events_mode": 0,
+   "events_attributed": 5,
+   "events_unknown": 0,
+   "events_ignored_unknown": 0,
+   "events_unmatched_off": 0,
+   "open_instances_end": 1,
+   "avg_kwh_per_day": 0.322795,
+   "avg_kwh_per_week": 0.645591,
+   "avg_kwh_per_month": 0.645591,
+   "avg_kwh_per_year": 0.645591,
+   "norm_avg_kwh_per_day": 5.293948,
+   "norm_avg_kwh_per_week": 37.057639,
+   "norm_avg_kwh_per_month": 158.818454,
+   "norm_avg_kwh_per_year": 1932.291196
+  },
+  {
+   "class": "跑步机",
+   "total_kwh": 0.007517,
+   "total_wh": 7.517,
+   "share_pct": 0.149,
+   "events_on": 4,
+   "events_off": 3,
+   "events_mode": 0,
+   "events_attributed": 5,
+   "events_unknown": 0,
+   "events_ignored_unknown": 0,
+   "events_unmatched_off": 2,
+   "open_instances_end": 3,
+   "avg_kwh_per_day": 0.003758,
+   "avg_kwh_per_week": 0.007517,
+   "avg_kwh_per_month": 0.007517,
+   "avg_kwh_per_year": 0.007517,
+   "norm_avg_kwh_per_day": 0.061638,
+   "norm_avg_kwh_per_week": 0.431464,
+   "norm_avg_kwh_per_month": 1.84913,
+   "norm_avg_kwh_per_year": 22.49775
+  }
+ ],
+ "open_instances": [
+  {
+   "session": "AM_1127_super",
+   "class": "LED照明",
+   "power_w": 22.56,
+   "t_on": 1795750562.3445654,
+   "t_on_local": "2026-11-27T11:36:02.344565+08:00"
+  },
+  {
+   "session": "AM_1127_super",
+   "class": "LED照明",
+   "power_w": 21.79,
+   "t_on": 1795750621.5445652,
+   "t_on_local": "2026-11-27T11:37:01.544565+08:00"
+  },
+  {
+   "session": "AM_1127_super",
+   "class": "LED照明",
+   "power_w": 22.27,
+   "t_on": 1795750684.2434716,
+   "t_on_local": "2026-11-27T11:38:04.243472+08:00"
+  },
+  {
+   "session": "AM_1127_super",
+   "class": "LED照明",
+   "power_w": 20.52,
+   "t_on": 1795750742.0434713,
+   "t_on_local": "2026-11-27T11:39:02.043471+08:00"
+  },
+  {
+   "session": "AM_1127_super",
+   "class": "电磁炉",
+   "power_w": 1218.59,
+   "t_on": 1795751082.3423777,
+   "t_on_local": "2026-11-27T11:44:42.342378+08:00"
+  },
+  {
+   "session": "PM_1126_batch1",
+   "class": "电压力锅",
+   "power_w": 978.74,
+   "t_on": 1795677847.4502249,
+   "t_on_local": "2026-11-26T15:24:07.450225+08:00"
+  },
+  {
+   "session": "PM_1126_batch1",
+   "class": "LED照明",
+   "power_w": 38.69,
+   "t_on": 1795679682.61585,
+   "t_on_local": "2026-11-26T15:54:42.615850+08:00"
+  },
+  {
+   "session": "PM_1126_batch2",
+   "class": "吹风机",
+   "power_w": 1772.19,
+   "t_on": 1795684849.3364592,
+   "t_on_local": "2026-11-26T17:20:49.336459+08:00"
+  },
+  {
+   "session": "PM_1127_A",
+   "class": "空气炸锅",
+   "power_w": 1661.15,
+   "t_on": 1795757398.3499894,
+   "t_on_local": "2026-11-27T13:29:58.349989+08:00"
+  },
+  {
+   "session": "PM_1127_A",
+   "class": "电磁炉",
+   "power_w": 1197.5,
+   "t_on": 1795757544.9499893,
+   "t_on_local": "2026-11-27T13:32:24.949989+08:00"
+  },
+  {
+   "session": "PM_1127_A",
+   "class": "洗碗机",
+   "power_w": 463.07,
+   "t_on": 1795758139.5499892,
+   "t_on_local": "2026-11-27T13:42:19.549989+08:00"
+  },
+  {
+   "session": "PM_1127_A",
+   "class": "跑步机",
+   "power_w": 41.01,
+   "t_on": 1795758484.749989,
+   "t_on_local": "2026-11-27T13:48:04.749989+08:00"
+  },
+  {
+   "session": "PM_1127_A",
+   "class": "跑步机",
+   "power_w": 14.49,
+   "t_on": 1795758507.5499892,
+   "t_on_local": "2026-11-27T13:48:27.549989+08:00"
+  },
+  {
+   "session": "PM_1127_B",
+   "class": "烘干机",
+   "power_w": 314.09,
+   "t_on": 1795761722.5549216,
+   "t_on_local": "2026-11-27T14:42:02.554922+08:00"
+  },
+  {
+   "session": "PM_1127_B",
+   "class": "跑步机",
+   "power_w": 18.41,
+   "t_on": 1795762173.2538278,
+   "t_on_local": "2026-11-27T14:49:33.253828+08:00"
+  },
+  {
+   "session": "PM_1127_B",
+   "class": "电取暖器",
+   "power_w": 1865.22,
+   "t_on": 1795762236.4538279,
+   "t_on_local": "2026-11-27T14:50:36.453828+08:00"
+  },
+  {
+   "session": "PM_1127_B",
+   "class": "烤箱",
+   "power_w": 684.4,
+   "t_on": 1795762466.7527342,
+   "t_on_local": "2026-11-27T14:54:26.752734+08:00"
+  },
+  {
+   "session": "PM_1127_B",
+   "class": "水泵",
+   "power_w": 527.59,
+   "t_on": 1795762623.0516405,
+   "t_on_local": "2026-11-27T14:57:03.051641+08:00"
+  },
+  {
+   "session": "PM_1127_B",
+   "class": "洗碗机",
+   "power_w": 11.55,
+   "t_on": 1795762704.4516401,
+   "t_on_local": "2026-11-27T14:58:24.451640+08:00"
+  }
+ ],
+ "period_counts": {
+  "day": 2,
+  "week": 1,
+  "month": 1,
+  "year": 1
+ },
+ "synthetic_validation": {
+  "all_pass": true,
+  "checks": {
+   "total_A": {
+    "expected": 730.0,
+    "actual": 730.0,
+    "pass": true
+   },
+   "total_B": {
+    "expected": 182.25,
+    "actual": 182.25,
+    "pass": true
+   },
+   "total_C": {
+    "expected": 115.5833,
+    "actual": 115.5833,
+    "pass": true
+   },
+   "avg_day_A": {
+    "expected": 2.0,
+    "actual": 2.0,
+    "pass": true
+   },
+   "norm_week_A": {
+    "expected": 14.0,
+    "actual": 14.0,
+    "pass": true
+   },
+   "avg_day_B": {
+    "expected": 0.5,
+    "actual": 0.499315,
+    "pass": true
+   },
+   "norm_week_B": {
+    "expected": 3.5,
+    "actual": 3.495205,
+    "pass": true
+   },
+   "avg_day_C": {
+    "expected": 0.3167,
+    "actual": 0.316667,
+    "pass": true
+   },
+   "norm_week_C": {
+    "expected": 2.2167,
+    "actual": 2.216667,
+    "pass": true
+   },
+   "covered_days_365": {
+    "actual": 365,
+    "pass": true
+   },
+   "covered_weeks_53": {
+    "actual": 53,
+    "pass": true
+   },
+   "covered_months_12": {
+    "actual": 12,
+    "pass": true
+   },
+   "covered_years_1": {
+    "actual": 1,
+    "pass": true
+   }
+  },
+  "class_totals_kwh": {
+   "A": 730.0,
+   "B": 182.25,
+   "C": 115.583333
+  },
+  "covered": {
+   "day": 365,
+   "week": 53,
+   "month": 12,
+   "year": 1
+  },
+  "monitored_hours": 8760.0
+ },
+ "artifacts": {
+  "event_attribution_csv": "outputs/disagg_event_energy/event_attribution.csv",
+  "class_energy_periods_csv": "outputs/disagg_event_energy/class_energy_periods.csv",
+  "class_energy_summary_csv": "outputs/disagg_event_energy/class_energy_summary.csv",
+  "summary_json": "outputs/disagg_event_energy/summary.json"
+ },
+ "elapsed_s": 0.83
+}

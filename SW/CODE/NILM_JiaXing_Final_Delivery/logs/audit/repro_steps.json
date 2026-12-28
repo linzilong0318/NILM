@@ -1,0 +1,237 @@
+{
+ "unittest": {
+  "cmd": [
+   "C:\\Users\\dychint\\AppData\\Local\\Temp\\nilm_repro_venv_jx\\Scripts\\python.exe",
+   "-m",
+   "unittest",
+   "discover",
+   "-s",
+   "tests",
+   "-v"
+  ],
+  "rc": 0,
+  "elapsed_s": 10.33,
+  "log": "logs/audit/repro_unittest.log"
+ },
+ "s44": {
+  "cmd": [
+   "C:\\Users\\dychint\\AppData\\Local\\Temp\\nilm_repro_venv_jx\\Scripts\\python.exe",
+   "-X",
+   "utf8",
+   "scripts\\s44_audited_truth.py"
+  ],
+  "rc": 0,
+  "elapsed_s": 10.11,
+  "log": "logs/audit/repro_s44.log"
+ },
+ "s42": {
+  "cmd": [
+   "C:\\Users\\dychint\\AppData\\Local\\Temp\\nilm_repro_venv_jx\\Scripts\\python.exe",
+   "-X",
+   "utf8",
+   "scripts\\s42_event_opt.py"
+  ],
+  "rc": 0,
+  "elapsed_s": 9.47,
+  "log": "logs/audit/repro_s42.log"
+ },
+ "s41": {
+  "cmd": [
+   "C:\\Users\\dychint\\AppData\\Local\\Temp\\nilm_repro_venv_jx\\Scripts\\python.exe",
+   "-X",
+   "utf8",
+   "scripts\\s41_event_debug.py"
+  ],
+  "rc": 0,
+  "elapsed_s": 10.82,
+  "log": "logs/audit/repro_s41.log"
+ },
+ "s45": {
+  "cmd": [
+   "C:\\Users\\dychint\\AppData\\Local\\Temp\\nilm_repro_venv_jx\\Scripts\\python.exe",
+   "-X",
+   "utf8",
+   "scripts\\s45_open_set_enroll.py"
+  ],
+  "rc": 0,
+  "elapsed_s": 7.93,
+  "log": "logs/audit/repro_s45.log"
+ },
+ "s46": {
+  "cmd": [
+   "C:\\Users\\dychint\\AppData\\Local\\Temp\\nilm_repro_venv_jx\\Scripts\\python.exe",
+   "-X",
+   "utf8",
+   "scripts\\s46_generalization.py"
+  ],
+  "rc": 0,
+  "elapsed_s": 19.95,
+  "log": "logs/audit/repro_s46.log"
+ },
+ "s47": {
+  "cmd": [
+   "C:\\Users\\dychint\\AppData\\Local\\Temp\\nilm_repro_venv_jx\\Scripts\\python.exe",
+   "-X",
+   "utf8",
+   "scripts\\s47_prepare_datasets.py"
+  ],
+  "rc": 0,
+  "elapsed_s": 15.29,
+  "log": "logs/audit/repro_s47.log"
+ },
+ "s48": {
+  "cmd": [
+   "C:\\Users\\dychint\\AppData\\Local\\Temp\\nilm_repro_venv_jx\\Scripts\\python.exe",
+   "-X",
+   "utf8",
+   "scripts\\s48_train_test.py",
+   "--feature-set",
+   "compact",
+   "--export-c"
+  ],
+  "rc": 0,
+  "elapsed_s": 17.73,
+  "log": "logs/audit/repro_s48.log"
+ },
+ "s49": {
+  "cmd": [
+   "C:\\Users\\dychint\\AppData\\Local\\Temp\\nilm_repro_venv_jx\\Scripts\\python.exe",
+   "-X",
+   "utf8",
+   "scripts\\s49_offline_predict.py",
+   "--input",
+   "data\\raw_format\\clips"
+  ],
+  "rc": 0,
+  "elapsed_s": 7.8,
+  "log": "logs/audit/repro_s49.log"
+ },
+ "s50_pass": {
+  "cmd": [
+   "C:\\Users\\dychint\\AppData\\Local\\Temp\\nilm_repro_venv_jx\\Scripts\\python.exe",
+   "-X",
+   "utf8",
+   "scripts\\s50_event_energy.py",
+   "--events",
+   "outputs\\events\\events_detected.csv",
+   "--filter-col",
+   "verdict",
+   "--filter-value",
+   "PASS",
+   "--label-col",
+   "cls_truth",
+   "--out",
+   "outputs\\disagg_event_energy"
+  ],
+  "rc": 0,
+  "elapsed_s": 1.9,
+  "log": "logs/audit/repro_s50_pass.log"
+ },
+ "s50_all": {
+  "cmd": [
+   "C:\\Users\\dychint\\AppData\\Local\\Temp\\nilm_repro_venv_jx\\Scripts\\python.exe",
+   "-X",
+   "utf8",
+   "scripts\\s50_event_energy.py",
+   "--events",
+   "outputs\\events\\events_detected.csv",
+   "--label-col",
+   "cls_truth",
+   "--out",
+   "outputs\\disagg_event_energy\\all_detected"
+  ],
+  "rc": 0,
+  "elapsed_s": 1.66,
+  "log": "logs/audit/repro_s50_all.log"
+ },
+ "s50_legacy_pass": {
+  "cmd": [
+   "C:\\Users\\dychint\\AppData\\Local\\Temp\\nilm_repro_venv_jx\\Scripts\\python.exe",
+   "-X",
+   "utf8",
+   "scripts\\s50_event_energy.py",
+   "--events",
+   "outputs\\events\\events_detected.csv",
+   "--filter-col",
+   "verdict",
+   "--filter-value",
+   "PASS",
+   "--label-col",
+   "cls_truth",
+   "--off-match-policy",
+   "legacy",
+   "--unknown-policy",
+   "track",
+   "--out",
+   "outputs\\disagg_event_energy\\legacy_baseline\\pass"
+  ],
+  "rc": 0,
+  "elapsed_s": 1.59,
+  "log": "logs/audit/repro_s50_legacy_pass.log"
+ },
+ "s50_legacy_all": {
+  "cmd": [
+   "C:\\Users\\dychint\\AppData\\Local\\Temp\\nilm_repro_venv_jx\\Scripts\\python.exe",
+   "-X",
+   "utf8",
+   "scripts\\s50_event_energy.py",
+   "--events",
+   "outputs\\events\\events_detected.csv",
+   "--label-col",
+   "cls_truth",
+   "--off-match-policy",
+   "legacy",
+   "--unknown-policy",
+   "track",
+   "--out",
+   "outputs\\disagg_event_energy\\legacy_baseline\\all_detected"
+  ],
+  "rc": 0,
+  "elapsed_s": 1.64,
+  "log": "logs/audit/repro_s50_legacy_all.log"
+ },
+ "s53_notebook": {
+  "cmd": [
+   "C:\\Users\\dychint\\AppData\\Local\\Temp\\nilm_repro_venv_jx\\Scripts\\python.exe",
+   "-X",
+   "utf8",
+   "scripts\\s53_run_notebook.py"
+  ],
+  "rc": 0,
+  "elapsed_s": 15.86,
+  "log": "logs/audit/repro_s53_notebook.log"
+ },
+ "sil": {
+  "cmd": [
+   "C:\\Users\\dychint\\AppData\\Local\\Temp\\nilm_repro_venv_jx\\Scripts\\python.exe",
+   "-X",
+   "utf8",
+   "firmware\\tests\\run_sil.py"
+  ],
+  "rc": 0,
+  "elapsed_s": 97.72,
+  "log": "logs/audit/repro_sil.log"
+ },
+ "build_report": {
+  "cmd": [
+   "C:\\Users\\dychint\\AppData\\Local\\Temp\\nilm_repro_venv_jx\\Scripts\\python.exe",
+   "-X",
+   "utf8",
+   "firmware\\tests\\build_report.py"
+  ],
+  "rc": 0,
+  "elapsed_s": 6.02,
+  "log": "logs/audit/repro_build_report.log"
+ },
+ "s52": {
+  "cmd": [
+   "C:\\Users\\dychint\\AppData\\Local\\Temp\\nilm_repro_venv_jx\\Scripts\\python.exe",
+   "-X",
+   "utf8",
+   "scripts\\s52_audit_validation.py"
+  ],
+  "rc": 0,
+  "elapsed_s": 69.74,
+  "log": "logs/audit/repro_s52.log"
+ }
+}

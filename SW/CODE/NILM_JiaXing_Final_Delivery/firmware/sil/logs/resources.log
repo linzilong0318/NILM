@@ -1,0 +1,110 @@
+static resource footprint verification @ 2026-12-28 14:17:36
+$ C:\ProgramData\MATLAB\SupportPackages\R2023b\3P.instrset\mingw_w64.instrset\bin\mingw32-make.EXE footprint
+[cwd] F:\Project\NILM\Code\NILM_JiaXing_Final_Delivery\firmware
+[rc] 0  [elapsed_s] 0.187
+[stdout]
+mingw32-make.EXE: Nothing to be done for 'footprint'.
+
+==============================================================================
+$ F:\Project\NILM\Code\NILM_JiaXing_Final_Delivery\firmware\build\nilm_cli.exe footprint
+[cwd] F:\Project\NILM\Code\NILM_JiaXing_Final_Delivery
+[rc] 0  [elapsed_s] 0.063
+[stdout]
+{"ctx_bytes":82736,"io_bytes":25600,"workspace_bytes":49920,"ws_ms_bytes":40960,"ws_cu_bytes":14336,"ws_tr_bytes":49920,"ws_fusion_bytes":2944,"event_lists_bytes":7168,"ram_limit_bytes":102400,"flash_limit_bytes":409600}
+
+==============================================================================
+$ size build/footprint.exe build/obj/nilm_context.o build/obj/nilm_features.o build/obj/nilm_knn.o build/obj/nilm_events.o build/obj/nilm_model_data.o
+[cwd] F:\Project\NILM\Code\NILM_JiaXing_Final_Delivery\firmware
+[rc] 0  [elapsed_s] 0.160
+[stdout]
+   text	   data	    bss	    dec	    hex	filename
+ 242156	   2252	  85160	 329568	  50760	build/footprint.exe
+    516	     28	      0	    544	    220	build/obj/nilm_context.o
+   4968	     32	      0	   5000	   1388	build/obj/nilm_features.o
+   2728	      0	      0	   2728	    aa8	build/obj/nilm_knn.o
+  12264	      0	      0	  12264	   2fe8	build/obj/nilm_events.o
+ 210304	      0	      0	 210304	  33580	build/obj/nilm_model_data.o
+
+==============================================================================
+$ objdump -h build/footprint.exe
+[cwd] F:\Project\NILM\Code\NILM_JiaXing_Final_Delivery\firmware
+[rc] 0  [elapsed_s] 0.197
+[stdout]
+
+build/footprint.exe:     file format pei-x86-64
+
+Sections:
+Idx Name          Size      VMA               LMA               File off  Algn
+  0 .text         00006a48  0000000000401000  0000000000401000  00000400  2**4
+                  CONTENTS, ALLOC, LOAD, READONLY, CODE, DATA
+  1 .data         00000090  0000000000408000  0000000000408000  00007000  2**4
+                  CONTENTS, ALLOC, LOAD, DATA
+  2 .rdata        00033ef0  0000000000409000  0000000000409000  00007200  2**5
+                  CONTENTS, ALLOC, LOAD, READONLY, DATA
+  3 .pdata        00000444  000000000043d000  000000000043d000  0003b200  2**2
+                  CONTENTS, ALLOC, LOAD, READONLY, DATA
+  4 .xdata        00000470  000000000043e000  000000000043e000  0003b800  2**2
+                  CONTENTS, ALLOC, LOAD, READONLY, DATA
+  5 .bss          00014ca8  000000000043f000  000000000043f000  00000000  2**5
+                  ALLOC
+  6 .idata        000007c4  0000000000454000  0000000000454000  0003be00  2**2
+                  CONTENTS, ALLOC, LOAD, DATA
+  7 .CRT          00000068  0000000000455000  0000000000455000  0003c600  2**3
+                  CONTENTS, ALLOC, LOAD, DATA
+  8 .tls          00000010  0000000000456000  0000000000456000  0003c800  2**3
+                  CONTENTS, ALLOC, LOAD, DATA
+  9 .debug_aranges 00000050  0000000000457000  0000000000457000  0003ca00  2**4
+                  CONTENTS, READONLY, DEBUGGING
+ 10 .debug_info   00001f08  0000000000458000  0000000000458000  0003cc00  2**0
+                  CONTENTS, READONLY, DEBUGGING
+ 11 .debug_abbrev 00000149  000000000045a000  000000000045a000  0003ec00  2**0
+                  CONTENTS, READONLY, DEBUGGING
+ 12 .debug_line   00000222  000000000045b000  000000000045b000  0003ee00  2**0
+                  CONTENTS, READONLY, DEBUGGING
+ 13 .debug_frame  00000048  000000000045c000  000000000045c000  0003f200  2**3
+                  CONTENTS, READONLY, DEBUGGING
+ 14 .debug_str    0000009b  000000000045d000  000000000045d000  0003f400  2**0
+                  CONTENTS, READONLY, DEBUGGING
+
+==============================================================================
+$ C:\ProgramData\MATLAB\SupportPackages\R2023b\3P.instrset\mingw_w64.instrset\bin\nm.EXE -u F:\Project\NILM\Code\NILM_JiaXing_Final_Delivery\firmware\build/obj/nilm_context.o F:\Project\NILM\Code\NILM_JiaXing_Final_Delivery\firmware\build/obj/nilm_features.o F:\Project\NILM\Code\NILM_JiaXing_Final_Delivery\firmware\build/obj/nilm_knn.o F:\Project\NILM\Code\NILM_JiaXing_Final_Delivery\firmware\build/obj/nilm_events.o F:\Project\NILM\Code\NILM_JiaXing_Final_Delivery\firmware\build/obj/nilm_model_data.o
+[cwd] F:\Project\NILM\Code\NILM_JiaXing_Final_Delivery\firmware
+[rc] 0  [elapsed_s] 0.154
+[stdout]
+
+F:\Project\NILM\Code\NILM_JiaXing_Final_Delivery\firmware\build/obj/nilm_context.o:
+
+F:\Project\NILM\Code\NILM_JiaXing_Final_Delivery\firmware\build/obj/nilm_features.o:
+                 U ___chkstk_ms
+                 U atan2
+                 U ceil
+                 U cos
+                 U floor
+                 U fmax
+                 U log10
+                 U sin
+                 U sqrt
+                 U strcmp
+
+F:\Project\NILM\Code\NILM_JiaXing_Final_Delivery\firmware\build/obj/nilm_knn.o:
+                 U g_nilm_ctx
+                 U nilm_compact_extract_i16
+                 U nilm_model_all21
+                 U nilm_model_guard_multiload
+                 U nilm_model_multiload
+                 U sqrt
+                 U strcmp
+                 U strncpy
+
+F:\Project\NILM\Code\NILM_JiaXing_Final_Delivery\firmware\build/obj/nilm_events.o:
+                 U floor
+                 U fmax
+                 U fmin
+                 U g_nilm_ctx
+                 U sqrt
+
+F:\Project\NILM\Code\NILM_JiaXing_Final_Delivery\firmware\build/obj/nilm_model_data.o:
+
+==============================================================================
+SUMMARY ctx=82736B(80.80kB) staticRAM=85.36kB +stack8kB=93.36kB/100kB | flash_upper=238.68kB/400kB (objdump_load=234.45kB) | no_malloc=True
+{"no_dynamic_memory": true, "ram_under_100kB_with_8kB_stack": true, "flash_under_400kB": true, "context_under_92kB": true}

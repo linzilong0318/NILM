@@ -1,0 +1,7 @@
+﻿file,text,data,bss
+build/footprint.exe,242156,2252,85160
+build/obj/nilm_context.o,516,28,0
+build/obj/nilm_features.o,4968,32,0
+build/obj/nilm_knn.o,2728,0,0
+build/obj/nilm_events.o,12264,0,0
+build/obj/nilm_model_data.o,210304,0,0

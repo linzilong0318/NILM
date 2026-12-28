@@ -1,0 +1,16 @@
+﻿gcc -std=c99 -Os -Wall -Wextra -Werror -pedantic -ffunction-sections -fdata-sections -Iinclude -c src/nilm_context.c -o build/obj/nilm_context.o
+gcc -std=c99 -Os -Wall -Wextra -Werror -pedantic -ffunction-sections -fdata-sections -Iinclude -c src/nilm_features.c -o build/obj/nilm_features.o
+gcc -std=c99 -Os -Wall -Wextra -Werror -pedantic -ffunction-sections -fdata-sections -Iinclude -c src/nilm_knn.c -o build/obj/nilm_knn.o
+gcc -std=c99 -Os -Wall -Wextra -Werror -pedantic -ffunction-sections -fdata-sections -Iinclude -c src/nilm_events.c -o build/obj/nilm_events.o
+gcc -std=c99 -Os -Wall -Wextra -Werror -pedantic -ffunction-sections -fdata-sections -Iinclude -c src/nilm_model_data.c -o build/obj/nilm_model_data.o
+gcc -std=c99 -Os -Wall -Wextra -Werror -pedantic -ffunction-sections -fdata-sections -Iinclude -c src/nilm_cli.c -o build/obj/nilm_cli.o
+gcc -std=c99 -Os -Wall -Wextra -Werror -pedantic -ffunction-sections -fdata-sections -Iinclude -Wl,--gc-sections build/obj/nilm_context.o build/obj/nilm_features.o build/obj/nilm_knn.o build/obj/nilm_events.o build/obj/nilm_model_data.o build/obj/nilm_cli.o -o build/nilm_cli.exe -lm
+gcc -std=c99 -Os -Wall -Wextra -Werror -pedantic -ffunction-sections -fdata-sections -Iinclude -c tests/test_nilm.c -o build/obj/test_nilm.o
+gcc -std=c99 -Os -Wall -Wextra -Werror -pedantic -ffunction-sections -fdata-sections -Iinclude -Wl,--gc-sections build/obj/nilm_context.o build/obj/nilm_features.o build/obj/nilm_knn.o build/obj/nilm_events.o build/obj/nilm_model_data.o build/obj/test_nilm.o -o build/test_nilm.exe -lm
+ar rcs build/libnilm.a build/obj/nilm_context.o build/obj/nilm_features.o build/obj/nilm_knn.o build/obj/nilm_events.o build/obj/nilm_model_data.o
+gcc -std=c99 -Os -Wall -Wextra -Werror -pedantic -ffunction-sections -fdata-sections -Iinclude -c tests/footprint_main.c -o build/obj/footprint_main.o
+gcc -std=c99 -Os -Wall -Wextra -Werror -pedantic -ffunction-sections -fdata-sections -Iinclude -Wl,--gc-sections build/obj/nilm_context.o build/obj/nilm_features.o build/obj/nilm_knn.o build/obj/nilm_events.o build/obj/nilm_model_data.o build/obj/footprint_main.o -o build/footprint.exe -lm
+build ok:
+  footprint.exe
+  nilm_cli.exe
+  test_nilm.exe

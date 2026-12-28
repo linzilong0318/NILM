@@ -1,0 +1,27 @@
+edge cases @ 2026-12-27 08:46:10
+[features] edge_zero: finite=True n_feat=104 qual=True
+[analyze_all21] edge_zero: decision=REJECT score=-11.8095855718339 probsum=1.000000
+[analyze_multiload] edge_zero: decision=REJECT score=-15.8958175445014 probsum=1.000000
+[features] edge_dc: finite=True n_feat=104 qual=True
+[analyze_all21] edge_dc: decision=REJECT score=-2012158.96253592 probsum=1.000000
+[analyze_multiload] edge_dc: decision=REJECT score=-2122370.22007887 probsum=1.000000
+[features] edge_sine_inphase: finite=True n_feat=104 qual=True
+[analyze_all21] edge_sine_inphase: decision=REJECT score=-4.77992510979579 probsum=1.000000
+[analyze_multiload] edge_sine_inphase: decision=REJECT score=-2.49947835500424 probsum=1.000000
+[features] edge_sine_quad: finite=True n_feat=104 qual=True
+[analyze_all21] edge_sine_quad: decision=ACCEPT:洗碗机 score=-2.88121153643642 probsum=1.000000
+[analyze_multiload] edge_sine_quad: decision=REJECT score=-4.40346825838974 probsum=1.000000
+[features] edge_harm3: finite=True n_feat=104 qual=True
+[analyze_all21] edge_harm3: decision=ACCEPT:空调 score=-2.14032557184479 probsum=1.000000
+[analyze_multiload] edge_harm3: decision=REJECT score=-3.3625820394278 probsum=1.000000
+[features] edge_short: finite=True n_feat=104 qual=True
+[analyze_all21] edge_short: decision=REJECT score=-9.00186249606221 probsum=1.000000
+[analyze_multiload] edge_short: decision=REJECT score=-8.25364466703119 probsum=1.000000
+[features] edge_noise: finite=True n_feat=104 qual=True
+[analyze_all21] edge_noise: decision=REJECT score=-23.0428545287049 probsum=1.000000
+[analyze_multiload] edge_noise: decision=REJECT score=-77.5209949737253 probsum=1.000000
+[cli_negative] neg_missing_bin: rc=2 expected=2
+[cli_negative] neg_bad_model: rc=2 expected=2
+[cli_negative] neg_bad_mode: rc=2 expected=2
+[cli_negative] neg_missing_args: rc=2 expected=2
+SUMMARY checks=25 fail=0

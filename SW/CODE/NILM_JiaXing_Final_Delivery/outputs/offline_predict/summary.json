@@ -1,0 +1,95 @@
+{
+ "generated_by": "scripts/s49_offline_predict.py",
+ "input": "data/raw_format/clips",
+ "n_files": 58,
+ "n_windows": 58,
+ "guard": {
+  "model": "steady_multiload_phase20_knn_deploy.json",
+  "features": "phase27",
+  "threshold": -0.4185208877177014,
+  "rule": "ACCEPT iff compact16 accepted AND phase20 guard accepted"
+ },
+ "models": {
+  "steady_all21": {
+   "overall": {
+    "n_windows": 58,
+    "n_with_truth": 58,
+    "accepted": 58,
+    "rejected": 0,
+    "accept_rate": 1.0,
+    "top1_accuracy_all_truth": 1.0,
+    "accepted_correct": 58,
+    "accepted_accuracy": 1.0,
+    "open_set_accuracy": 1.0
+   },
+   "all21_test": {
+    "n_windows": 42,
+    "n_with_truth": 42,
+    "accepted": 42,
+    "rejected": 0,
+    "accept_rate": 1.0,
+    "top1_accuracy_all_truth": 1.0,
+    "accepted_correct": 42,
+    "accepted_accuracy": 1.0,
+    "open_set_accuracy": 1.0
+   },
+   "multiload_test": {
+    "n_windows": 16,
+    "n_with_truth": 16,
+    "accepted": 16,
+    "rejected": 0,
+    "accept_rate": 1.0,
+    "top1_accuracy_all_truth": 1.0,
+    "accepted_correct": 16,
+    "accepted_accuracy": 1.0,
+    "open_set_accuracy": 1.0
+   },
+   "all21_scope": {
+    "in_scope_n": 58,
+    "accept_and_correct": 1.0
+   }
+  },
+  "steady_multiload": {
+   "overall": {
+    "n_windows": 58,
+    "n_with_truth": 58,
+    "accepted": 26,
+    "rejected": 32,
+    "accept_rate": 0.4483,
+    "top1_accuracy_all_truth": 0.569,
+    "accepted_correct": 26,
+    "accepted_accuracy": 1.0,
+    "open_set_accuracy": 1.0
+   },
+   "all21_test": {
+    "n_windows": 42,
+    "n_with_truth": 42,
+    "accepted": 11,
+    "rejected": 31,
+    "accept_rate": 0.2619,
+    "top1_accuracy_all_truth": 0.4048,
+    "accepted_correct": 11,
+    "accepted_accuracy": 1.0,
+    "open_set_accuracy": 1.0
+   },
+   "multiload_test": {
+    "n_windows": 16,
+    "n_with_truth": 16,
+    "accepted": 15,
+    "rejected": 1,
+    "accept_rate": 0.9375,
+    "top1_accuracy_all_truth": 1.0,
+    "accepted_correct": 15,
+    "accepted_accuracy": 1.0,
+    "open_set_accuracy": 1.0
+   },
+   "multiload_scope": {
+    "in_scope_n": 38,
+    "in_scope_accept_acc": 0.6842,
+    "out_of_scope_n": 20,
+    "out_of_scope_reject_rate": 1.0
+   }
+  }
+ },
+ "elapsed_s": 2.43
+}

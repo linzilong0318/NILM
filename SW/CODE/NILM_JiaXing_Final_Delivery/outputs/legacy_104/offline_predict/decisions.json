@@ -1,0 +1,2960 @@
+[
+ {
+  "clip_file": "rawclip_all21_001_ch3.npz",
+  "window_index": 0,
+  "true_class": "LED照明",
+  "models": {
+   "steady_all21": {
+    "top3": [
+     {
+      "class": "LED照明",
+      "prob": 1.0
+     },
+     {
+      "class": "空调",
+      "prob": 0.0
+     },
+     {
+      "class": "空气炸锅",
+      "prob": 0.0
+     }
+    ],
+    "confidence": 1.0,
+    "score": -1.424439,
+    "threshold": -3.169686,
+    "accepted": true,
+    "decision": "ACCEPT:LED照明",
+    "correct": true
+   },
+   "steady_multiload": {
+    "top3": [
+     {
+      "class": "LED照明",
+      "prob": 1.0
+     },
+     {
+      "class": "电饭煲",
+      "prob": 0.0
+     },
+     {
+      "class": "空调",
+      "prob": 0.0
+     }
+    ],
+    "confidence": 1.0,
+    "score": -1.624329,
+    "threshold": -0.452451,
+    "accepted": false,
+    "decision": "REJECT",
+    "correct": true
+   }
+  }
+ },
+ {
+  "clip_file": "rawclip_all21_002_ch3.npz",
+  "window_index": 0,
+  "true_class": "LED照明",
+  "models": {
+   "steady_all21": {
+    "top3": [
+     {
+      "class": "LED照明",
+      "prob": 1.0
+     },
+     {
+      "class": "空调",
+      "prob": 0.0
+     },
+     {
+      "class": "空气炸锅",
+      "prob": 0.0
+     }
+    ],
+    "confidence": 1.0,
+    "score": -1.422804,
+    "threshold": -3.169686,
+    "accepted": true,
+    "decision": "ACCEPT:LED照明",
+    "correct": true
+   },
+   "steady_multiload": {
+    "top3": [
+     {
+      "class": "LED照明",
+      "prob": 1.0
+     },
+     {
+      "class": "电饭煲",
+      "prob": 0.0
+     },
+     {
+      "class": "空调",
+      "prob": 0.0
+     }
+    ],
+    "confidence": 1.0,
+    "score": -1.411404,
+    "threshold": -0.452451,
+    "accepted": false,
+    "decision": "REJECT",
+    "correct": true
+   }
+  }
+ },
+ {
+  "clip_file": "rawclip_all21_003_ch6.npz",
+  "window_index": 0,
+  "true_class": "冰箱",
+  "models": {
+   "steady_all21": {
+    "top3": [
+     {
+      "class": "冰箱",
+      "prob": 1.0
+     },
+     {
+      "class": "空调",
+      "prob": 0.0
+     },
+     {
+      "class": "空气炸锅",
+      "prob": 0.0
+     }
+    ],
+    "confidence": 1.0,
+    "score": -0.079213,
+    "threshold": -3.169686,
+    "accepted": true,
+    "decision": "ACCEPT:冰箱",
+    "correct": true
+   },
+   "steady_multiload": {
+    "top3": [
+     {
+      "class": "冰箱",
+      "prob": 1.0
+     },
+     {
+      "class": "电饭煲",
+      "prob": 0.0
+     },
+     {
+      "class": "空调",
+      "prob": 0.0
+     }
+    ],
+    "confidence": 1.0,
+    "score": -0.084621,
+    "threshold": -0.452451,
+    "accepted": true,
+    "decision": "ACCEPT:冰箱",
+    "correct": true
+   }
+  }
+ },
+ {
+  "clip_file": "rawclip_all21_004_ch6.npz",
+  "window_index": 0,
+  "true_class": "冰箱",
+  "models": {
+   "steady_all21": {
+    "top3": [
+     {
+      "class": "冰箱",
+      "prob": 1.0
+     },
+     {
+      "class": "空调",
+      "prob": 0.0
+     },
+     {
+      "class": "空气炸锅",
+      "prob": 0.0
+     }
+    ],
+    "confidence": 1.0,
+    "score": -0.099913,
+    "threshold": -3.169686,
+    "accepted": true,
+    "decision": "ACCEPT:冰箱",
+    "correct": true
+   },
+   "steady_multiload": {
+    "top3": [
+     {
+      "class": "冰箱",
+      "prob": 1.0
+     },
+     {
+      "class": "电饭煲",
+      "prob": 0.0
+     },
+     {
+      "class": "空调",
+      "prob": 0.0
+     }
+    ],
+    "confidence": 1.0,
+    "score": -0.084494,
+    "threshold": -0.452451,
+    "accepted": true,
+    "decision": "ACCEPT:冰箱",
+    "correct": true
+   }
+  }
+ },
+ {
+  "clip_file": "rawclip_all21_005_ch1.npz",
+  "window_index": 0,
+  "true_class": "吸尘器",
+  "models": {
+   "steady_all21": {
+    "top3": [
+     {
+      "class": "吸尘器",
+      "prob": 1.0
+     },
+     {
+      "class": "空调",
+      "prob": 0.0
+     },
+     {
+      "class": "空气炸锅",
+      "prob": 0.0
+     }
+    ],
+    "confidence": 1.0,
+    "score": -0.105583,
+    "threshold": -3.169686,
+    "accepted": true,
+    "decision": "ACCEPT:吸尘器",
+    "correct": true
+   },
+   "steady_multiload": {
+    "top3": [
+     {
+      "class": "吸尘器",
+      "prob": 1.0
+     },
+     {
+      "class": "电饭煲",
+      "prob": 0.0
+     },
+     {
+      "class": "空调",
+      "prob": 0.0
+     }
+    ],
+    "confidence": 1.0,
+    "score": -0.57428,
+    "threshold": -0.452451,
+    "accepted": false,
+    "decision": "REJECT",
+    "correct": true
+   }
+  }
+ },
+ {
+  "clip_file": "rawclip_all21_006_ch1.npz",
+  "window_index": 0,
+  "true_class": "吸尘器",
+  "models": {
+   "steady_all21": {
+    "top3": [
+     {
+      "class": "吸尘器",
+      "prob": 1.0
+     },
+     {
+      "class": "空调",
+      "prob": 0.0
+     },
+     {
+      "class": "空气炸锅",
+      "prob": 0.0
+     }
+    ],
+    "confidence": 1.0,
+    "score": -0.052855,
+    "threshold": -3.169686,
+    "accepted": true,
+    "decision": "ACCEPT:吸尘器",
+    "correct": true
+   },
+   "steady_multiload": {
+    "top3": [
+     {
+      "class": "吸尘器",
+      "prob": 1.0
+     },
+     {
+      "class": "电饭煲",
+      "prob": 0.0
+     },
+     {
+      "class": "空调",
+      "prob": 0.0
+     }
+    ],
+    "confidence": 1.0,
+    "score": -0.039134,
+    "threshold": -0.452451,
+    "accepted": true,
+    "decision": "ACCEPT:吸尘器",
+    "correct": true
+   }
+  }
+ },
+ {
+  "clip_file": "rawclip_all21_007_ch4.npz",
+  "window_index": 0,
+  "true_class": "吹风机",
+  "models": {
+   "steady_all21": {
+    "top3": [
+     {
+      "class": "吹风机",
+      "prob": 1.0
+     },
+     {
+      "class": "空调",
+      "prob": 0.0
+     },
+     {
+      "class": "空气炸锅",
+      "prob": 0.0
+     }
+    ],
+    "confidence": 1.0,
+    "score": -0.300671,
+    "threshold": -3.169686,
+    "accepted": true,
+    "decision": "ACCEPT:吹风机",
+    "correct": true
+   },
+   "steady_multiload": {
+    "top3": [
+     {
+      "class": "吹风机",
+      "prob": 0.781108
+     },
+     {
+      "class": "冰箱",
+      "prob": 0.218892
+     },
+     {
+      "class": "空调",
+      "prob": 0.0
+     }
+    ],
+    "confidence": 0.781108,
+    "score": -0.516698,
+    "threshold": -0.452451,
+    "accepted": false,
+    "decision": "REJECT",
+    "correct": true
+   }
+  }
+ },
+ {
+  "clip_file": "rawclip_all21_008_ch4.npz",
+  "window_index": 0,
+  "true_class": "吹风机",
+  "models": {
+   "steady_all21": {
+    "top3": [
+     {
+      "class": "吹风机",
+      "prob": 1.0
+     },
+     {
+      "class": "空调",
+      "prob": 0.0
+     },
+     {
+      "class": "空气炸锅",
+      "prob": 0.0
+     }
+    ],
+    "confidence": 1.0,
+    "score": -0.104173,
+    "threshold": -3.169686,
+    "accepted": true,
+    "decision": "ACCEPT:吹风机",
+    "correct": true
+   },
+   "steady_multiload": {
+    "top3": [
+     {
+      "class": "吹风机",
+      "prob": 1.0
+     },
+     {
+      "class": "电饭煲",
+      "prob": 0.0
+     },
+     {
+      "class": "空调",
+      "prob": 0.0
+     }
+    ],
+    "confidence": 1.0,
+    "score": -0.027076,
+    "threshold": -0.452451,
+    "accepted": true,
+    "decision": "ACCEPT:吹风机",
+    "correct": true
+   }
+  }
+ },
+ {
+  "clip_file": "rawclip_all21_009_ch6.npz",
+  "window_index": 0,
+  "true_class": "微波炉",
+  "models": {
+   "steady_all21": {
+    "top3": [
+     {
+      "class": "微波炉",
+      "prob": 1.0
+     },
+     {
+      "class": "空调",
+      "prob": 0.0
+     },
+     {
+      "class": "空气炸锅",
+      "prob": 0.0
+     }
+    ],
+    "confidence": 1.0,
+    "score": -0.183249,
+    "threshold": -3.169686,
+    "accepted": true,
+    "decision": "ACCEPT:微波炉",
+    "correct": true
+   },
+   "steady_multiload": {
+    "top3": [
+     {
+      "class": "洗衣机",
+      "prob": 1.0
+     },
+     {
+      "class": "电饭煲",
+      "prob": 0.0
+     },
+     {
+      "class": "空调",
+      "prob": 0.0
+     }
+    ],
+    "confidence": 1.0,
+    "score": -2.425285,
+    "threshold": -0.452451,
+    "accepted": false,
+    "decision": "REJECT",
+    "correct": false
+   }
+  }
+ },
+ {
+  "clip_file": "rawclip_all21_010_ch6.npz",
+  "window_index": 0,
+  "true_class": "微波炉",
+  "models": {
+   "steady_all21": {
+    "top3": [
+     {
+      "class": "微波炉",
+      "prob": 1.0
+     },
+     {
+      "class": "空调",
+      "prob": 0.0
+     },
+     {
+      "class": "空气炸锅",
+      "prob": 0.0
+     }
+    ],
+    "confidence": 1.0,
+    "score": -0.110079,
+    "threshold": -3.169686,
+    "accepted": true,
+    "decision": "ACCEPT:微波炉",
+    "correct": true
+   },
+   "steady_multiload": {
+    "top3": [
+     {
+      "class": "洗衣机",
+      "prob": 1.0
+     },
+     {
+      "class": "电饭煲",
+      "prob": 0.0
+     },
+     {
+      "class": "空调",
+      "prob": 0.0
+     }
+    ],
+    "confidence": 1.0,
+    "score": -2.202577,
+    "threshold": -0.452451,
+    "accepted": false,
+    "decision": "REJECT",
+    "correct": false
+   }
+  }
+ },
+ {
+  "clip_file": "rawclip_all21_011_ch2.npz",
+  "window_index": 0,
+  "true_class": "抽油烟机",
+  "models": {
+   "steady_all21": {
+    "top3": [
+     {
+      "class": "抽油烟机",
+      "prob": 1.0
+     },
+     {
+      "class": "空调",
+      "prob": 0.0
+     },
+     {
+      "class": "空气炸锅",
+      "prob": 0.0
+     }
+    ],
+    "confidence": 1.0,
+    "score": -0.064715,
+    "threshold": -3.169686,
+    "accepted": true,
+    "decision": "ACCEPT:抽油烟机",
+    "correct": true
+   },
+   "steady_multiload": {
+    "top3": [
+     {
+      "class": "抽油烟机",
+      "prob": 1.0
+     },
+     {
+      "class": "电饭煲",
+      "prob": 0.0
+     },
+     {
+      "class": "空调",
+      "prob": 0.0
+     }
+    ],
+    "confidence": 1.0,
+    "score": -0.412445,
+    "threshold": -0.452451,
+    "accepted": true,
+    "decision": "ACCEPT:抽油烟机",
+    "correct": true
+   }
+  }
+ },
+ {
+  "clip_file": "rawclip_all21_012_ch2.npz",
+  "window_index": 0,
+  "true_class": "抽油烟机",
+  "models": {
+   "steady_all21": {
+    "top3": [
+     {
+      "class": "抽油烟机",
+      "prob": 1.0
+     },
+     {
+      "class": "空调",
+      "prob": 0.0
+     },
+     {
+      "class": "空气炸锅",
+      "prob": 0.0
+     }
+    ],
+    "confidence": 1.0,
+    "score": -0.053681,
+    "threshold": -3.169686,
+    "accepted": true,
+    "decision": "ACCEPT:抽油烟机",
+    "correct": true
+   },
+   "steady_multiload": {
+    "top3": [
+     {
+      "class": "抽油烟机",
+      "prob": 1.0
+     },
+     {
+      "class": "电饭煲",
+      "prob": 0.0
+     },
+     {
+      "class": "空调",
+      "prob": 0.0
+     }
+    ],
+    "confidence": 1.0,
+    "score": -0.039587,
+    "threshold": -0.452451,
+    "accepted": true,
+    "decision": "ACCEPT:抽油烟机",
+    "correct": true
+   }
+  }
+ },
+ {
+  "clip_file": "rawclip_all21_013_ch4.npz",
+  "window_index": 0,
+  "true_class": "水泵",
+  "models": {
+   "steady_all21": {
+    "top3": [
+     {
+      "class": "水泵",
+      "prob": 0.819744
+     },
+     {
+      "class": "洗衣机",
+      "prob": 0.180256
+     },
+     {
+      "class": "空气炸锅",
+      "prob": 0.0
+     }
+    ],
+    "confidence": 0.819744,
+    "score": -0.094729,
+    "threshold": -3.169686,
+    "accepted": true,
+    "decision": "ACCEPT:水泵",
+    "correct": true
+   },
+   "steady_multiload": {
+    "top3": [
+     {
+      "class": "洗衣机",
+      "prob": 1.0
+     },
+     {
+      "class": "电饭煲",
+      "prob": 0.0
+     },
+     {
+      "class": "空调",
+      "prob": 0.0
+     }
+    ],
+    "confidence": 1.0,
+    "score": -0.882838,
+    "threshold": -0.452451,
+    "accepted": false,
+    "decision": "REJECT",
+    "correct": false
+   }
+  }
+ },
+ {
+  "clip_file": "rawclip_all21_014_ch4.npz",
+  "window_index": 0,
+  "true_class": "水泵",
+  "models": {
+   "steady_all21": {
+    "top3": [
+     {
+      "class": "水泵",
+      "prob": 1.0
+     },
+     {
+      "class": "空调",
+      "prob": 0.0
+     },
+     {
+      "class": "空气炸锅",
+      "prob": 0.0
+     }
+    ],
+    "confidence": 1.0,
+    "score": -0.098542,
+    "threshold": -3.169686,
+    "accepted": true,
+    "decision": "ACCEPT:水泵",
+    "correct": true
+   },
+   "steady_multiload": {
+    "top3": [
+     {
+      "class": "洗衣机",
+      "prob": 1.0
+     },
+     {
+      "class": "电饭煲",
+      "prob": 0.0
+     },
+     {
+      "class": "空调",
+      "prob": 0.0
+     }
+    ],
+    "confidence": 1.0,
+    "score": -0.660388,
+    "threshold": -0.452451,
+    "accepted": false,
+    "decision": "REJECT",
+    "correct": false
+   }
+  }
+ },
+ {
+  "clip_file": "rawclip_all21_015_ch6.npz",
+  "window_index": 0,
+  "true_class": "洗碗机",
+  "models": {
+   "steady_all21": {
+    "top3": [
+     {
+      "class": "洗碗机",
+      "prob": 1.0
+     },
+     {
+      "class": "空调",
+      "prob": 0.0
+     },
+     {
+      "class": "空气炸锅",
+      "prob": 0.0
+     }
+    ],
+    "confidence": 1.0,
+    "score": -0.04268,
+    "threshold": -3.169686,
+    "accepted": true,
+    "decision": "ACCEPT:洗碗机",
+    "correct": true
+   },
+   "steady_multiload": {
+    "top3": [
+     {
+      "class": "电视",
+      "prob": 0.594024
+     },
+     {
+      "class": "吹风机",
+      "prob": 0.166939
+     },
+     {
+      "class": "冰箱",
+      "prob": 0.146873
+     }
+    ],
+    "confidence": 0.594024,
+    "score": -0.710187,
+    "threshold": -0.452451,
+    "accepted": false,
+    "decision": "REJECT",
+    "correct": false
+   }
+  }
+ },
+ {
+  "clip_file": "rawclip_all21_016_ch6.npz",
+  "window_index": 0,
+  "true_class": "洗碗机",
+  "models": {
+   "steady_all21": {
+    "top3": [
+     {
+      "class": "洗碗机",
+      "prob": 1.0
+     },
+     {
+      "class": "空调",
+      "prob": 0.0
+     },
+     {
+      "class": "空气炸锅",
+      "prob": 0.0
+     }
+    ],
+    "confidence": 1.0,
+    "score": -0.838072,
+    "threshold": -3.169686,
+    "accepted": true,
+    "decision": "ACCEPT:洗碗机",
+    "correct": true
+   },
+   "steady_multiload": {
+    "top3": [
+     {
+      "class": "电视",
+      "prob": 0.572281
+     },
+     {
+      "class": "电风扇",
+      "prob": 0.237796
+     },
+     {
+      "class": "LED照明",
+      "prob": 0.189923
+     }
+    ],
+    "confidence": 0.572281,
+    "score": -8.09383,
+    "threshold": -0.452451,
+    "accepted": false,
+    "decision": "REJECT",
+    "correct": false
+   }
+  }
+ },
+ {
+  "clip_file": "rawclip_all21_017_ch4.npz",
+  "window_index": 0,
+  "true_class": "洗衣机",
+  "models": {
+   "steady_all21": {
+    "top3": [
+     {
+      "class": "洗衣机",
+      "prob": 1.0
+     },
+     {
+      "class": "空调",
+      "prob": 0.0
+     },
+     {
+      "class": "空气炸锅",
+      "prob": 0.0
+     }
+    ],
+    "confidence": 1.0,
+    "score": -0.094703,
+    "threshold": -3.169686,
+    "accepted": true,
+    "decision": "ACCEPT:洗衣机",
+    "correct": true
+   },
+   "steady_multiload": {
+    "top3": [
+     {
+      "class": "洗衣机",
+      "prob": 1.0
+     },
+     {
+      "class": "电饭煲",
+      "prob": 0.0
+     },
+     {
+      "class": "空调",
+      "prob": 0.0
+     }
+    ],
+    "confidence": 1.0,
+    "score": -1.094989,
+    "threshold": -0.452451,
+    "accepted": false,
+    "decision": "REJECT",
+    "correct": true
+   }
+  }
+ },
+ {
+  "clip_file": "rawclip_all21_018_ch4.npz",
+  "window_index": 0,
+  "true_class": "洗衣机",
+  "models": {
+   "steady_all21": {
+    "top3": [
+     {
+      "class": "洗衣机",
+      "prob": 1.0
+     },
+     {
+      "class": "空调",
+      "prob": 0.0
+     },
+     {
+      "class": "空气炸锅",
+      "prob": 0.0
+     }
+    ],
+    "confidence": 1.0,
+    "score": -0.055556,
+    "threshold": -3.169686,
+    "accepted": true,
+    "decision": "ACCEPT:洗衣机",
+    "correct": true
+   },
+   "steady_multiload": {
+    "top3": [
+     {
+      "class": "洗衣机",
+      "prob": 1.0
+     },
+     {
+      "class": "电饭煲",
+      "prob": 0.0
+     },
+     {
+      "class": "空调",
+      "prob": 0.0
+     }
+    ],
+    "confidence": 1.0,
+    "score": -0.28008,
+    "threshold": -0.452451,
+    "accepted": true,
+    "decision": "ACCEPT:洗衣机",
+    "correct": true
+   }
+  }
+ },
+ {
+  "clip_file": "rawclip_all21_019_ch4.npz",
+  "window_index": 0,
+  "true_class": "烘干机",
+  "models": {
+   "steady_all21": {
+    "top3": [
+     {
+      "class": "烘干机",
+      "prob": 1.0
+     },
+     {
+      "class": "空调",
+      "prob": 0.0
+     },
+     {
+      "class": "空气炸锅",
+      "prob": 0.0
+     }
+    ],
+    "confidence": 1.0,
+    "score": -0.752654,
+    "threshold": -3.169686,
+    "accepted": true,
+    "decision": "ACCEPT:烘干机",
+    "correct": true
+   },
+   "steady_multiload": {
+    "top3": [
+     {
+      "class": "电取暖器",
+      "prob": 1.0
+     },
+     {
+      "class": "电饭煲",
+      "prob": 0.0
+     },
+     {
+      "class": "空调",
+      "prob": 0.0
+     }
+    ],
+    "confidence": 1.0,
+    "score": -0.524501,
+    "threshold": -0.452451,
+    "accepted": false,
+    "decision": "REJECT",
+    "correct": false
+   }
+  }
+ },
+ {
+  "clip_file": "rawclip_all21_020_ch4.npz",
+  "window_index": 0,
+  "true_class": "烘干机",
+  "models": {
+   "steady_all21": {
+    "top3": [
+     {
+      "class": "烘干机",
+      "prob": 1.0
+     },
+     {
+      "class": "空调",
+      "prob": 0.0
+     },
+     {
+      "class": "空气炸锅",
+      "prob": 0.0
+     }
+    ],
+    "confidence": 1.0,
+    "score": -0.038572,
+    "threshold": -3.169686,
+    "accepted": true,
+    "decision": "ACCEPT:烘干机",
+    "correct": true
+   },
+   "steady_multiload": {
+    "top3": [
+     {
+      "class": "抽油烟机",
+      "prob": 1.0
+     },
+     {
+      "class": "电饭煲",
+      "prob": 0.0
+     },
+     {
+      "class": "空调",
+      "prob": 0.0
+     }
+    ],
+    "confidence": 1.0,
+    "score": -0.626544,
+    "threshold": -0.452451,
+    "accepted": false,
+    "decision": "REJECT",
+    "correct": false
+   }
+  }
+ },
+ {
+  "clip_file": "rawclip_all21_021_ch6.npz",
+  "window_index": 0,
+  "true_class": "烤箱",
+  "models": {
+   "steady_all21": {
+    "top3": [
+     {
+      "class": "烤箱",
+      "prob": 1.0
+     },
+     {
+      "class": "空调",
+      "prob": 0.0
+     },
+     {
+      "class": "空气炸锅",
+      "prob": 0.0
+     }
+    ],
+    "confidence": 1.0,
+    "score": -0.058171,
+    "threshold": -3.169686,
+    "accepted": true,
+    "decision": "ACCEPT:烤箱",
+    "correct": true
+   },
+   "steady_multiload": {
+    "top3": [
+     {
+      "class": "洗衣机",
+      "prob": 0.501144
+     },
+     {
+      "class": "电视",
+      "prob": 0.299892
+     },
+     {
+      "class": "冰箱",
+      "prob": 0.198963
+     }
+    ],
+    "confidence": 0.501144,
+    "score": -1.410982,
+    "threshold": -0.452451,
+    "accepted": false,
+    "decision": "REJECT",
+    "correct": false
+   }
+  }
+ },
+ {
+  "clip_file": "rawclip_all21_022_ch6.npz",
+  "window_index": 0,
+  "true_class": "烤箱",
+  "models": {
+   "steady_all21": {
+    "top3": [
+     {
+      "class": "烤箱",
+      "prob": 1.0
+     },
+     {
+      "class": "空调",
+      "prob": 0.0
+     },
+     {
+      "class": "空气炸锅",
+      "prob": 0.0
+     }
+    ],
+    "confidence": 1.0,
+    "score": -0.066332,
+    "threshold": -3.169686,
+    "accepted": true,
+    "decision": "ACCEPT:烤箱",
+    "correct": true
+   },
+   "steady_multiload": {
+    "top3": [
+     {
+      "class": "洗衣机",
+      "prob": 0.501169
+     },
+     {
+      "class": "电视",
+      "prob": 0.299766
+     },
+     {
+      "class": "冰箱",
+      "prob": 0.199065
+     }
+    ],
+    "confidence": 0.501169,
+    "score": -1.412294,
+    "threshold": -0.452451,
+    "accepted": false,
+    "decision": "REJECT",
+    "correct": false
+   }
+  }
+ },
+ {
+  "clip_file": "rawclip_all21_023_ch6.npz",
+  "window_index": 0,
+  "true_class": "烧水壶",
+  "models": {
+   "steady_all21": {
+    "top3": [
+     {
+      "class": "烤箱",
+      "prob": 1.0
+     },
+     {
+      "class": "空调",
+      "prob": 0.0
+     },
+     {
+      "class": "空气炸锅",
+      "prob": 0.0
+     }
+    ],
+    "confidence": 1.0,
+    "score": -0.539708,
+    "threshold": -3.169686,
+    "accepted": true,
+    "decision": "ACCEPT:烤箱",
+    "correct": false
+   },
+   "steady_multiload": {
+    "top3": [
+     {
+      "class": "电视",
+      "prob": 0.319771
+     },
+     {
+      "class": "冰箱",
+      "prob": 0.205556
+     },
+     {
+      "class": "抽油烟机",
+      "prob": 0.166154
+     }
+    ],
+    "confidence": 0.319771,
+    "score": -1.260473,
+    "threshold": -0.452451,
+    "accepted": false,
+    "decision": "REJECT",
+    "correct": false
+   }
+  }
+ },
+ {
+  "clip_file": "rawclip_all21_024_ch6.npz",
+  "window_index": 0,
+  "true_class": "烧水壶",
+  "models": {
+   "steady_all21": {
+    "top3": [
+     {
+      "class": "烧水壶",
+      "prob": 1.0
+     },
+     {
+      "class": "空调",
+      "prob": 0.0
+     },
+     {
+      "class": "空气炸锅",
+      "prob": 0.0
+     }
+    ],
+    "confidence": 1.0,
+    "score": -0.057464,
+    "threshold": -3.169686,
+    "accepted": true,
+    "decision": "ACCEPT:烧水壶",
+    "correct": true
+   },
+   "steady_multiload": {
+    "top3": [
+     {
+      "class": "电视",
+      "prob": 0.372736
+     },
+     {
+      "class": "吹风机",
+      "prob": 0.277968
+     },
+     {
+      "class": "冰箱",
+      "prob": 0.198612
+     }
+    ],
+    "confidence": 0.372736,
+    "score": -1.126575,
+    "threshold": -0.452451,
+    "accepted": false,
+    "decision": "REJECT",
+    "correct": false
+   }
+  }
+ },
+ {
+  "clip_file": "rawclip_all21_025_ch6.npz",
+  "window_index": 0,
+  "true_class": "电压力锅",
+  "models": {
+   "steady_all21": {
+    "top3": [
+     {
+      "class": "电压力锅",
+      "prob": 0.83649
+     },
+     {
+      "class": "烧水壶",
+      "prob": 0.16351
+     },
+     {
+      "class": "空气炸锅",
+      "prob": 0.0
+     }
+    ],
+    "confidence": 0.83649,
+    "score": -0.051463,
+    "threshold": -3.169686,
+    "accepted": true,
+    "decision": "ACCEPT:电压力锅",
+    "correct": true
+   },
+   "steady_multiload": {
+    "top3": [
+     {
+      "class": "洗衣机",
+      "prob": 0.329951
+     },
+     {
+      "class": "电视",
+      "prob": 0.305731
+     },
+     {
+      "class": "冰箱",
+      "prob": 0.20001
+     }
+    ],
+    "confidence": 0.329951,
+    "score": -1.389595,
+    "threshold": -0.452451,
+    "accepted": false,
+    "decision": "REJECT",
+    "correct": false
+   }
+  }
+ },
+ {
+  "clip_file": "rawclip_all21_026_ch6.npz",
+  "window_index": 0,
+  "true_class": "电压力锅",
+  "models": {
+   "steady_all21": {
+    "top3": [
+     {
+      "class": "烧水壶",
+      "prob": 0.585244
+     },
+     {
+      "class": "电压力锅",
+      "prob": 0.414756
+     },
+     {
+      "class": "空气炸锅",
+      "prob": 0.0
+     }
+    ],
+    "confidence": 0.585244,
+    "score": -0.041013,
+    "threshold": -3.169686,
+    "accepted": true,
+    "decision": "ACCEPT:烧水壶",
+    "correct": false
+   },
+   "steady_multiload": {
+    "top3": [
+     {
+      "class": "洗衣机",
+      "prob": 0.51756
+     },
+     {
+      "class": "电视",
+      "prob": 0.286629
+     },
+     {
+      "class": "冰箱",
+      "prob": 0.195811
+     }
+    ],
+    "confidence": 0.51756,
+    "score": -1.45065,
+    "threshold": -0.452451,
+    "accepted": false,
+    "decision": "REJECT",
+    "correct": false
+   }
+  }
+ },
+ {
+  "clip_file": "rawclip_all21_027_ch1.npz",
+  "window_index": 0,
+  "true_class": "电取暖器",
+  "models": {
+   "steady_all21": {
+    "top3": [
+     {
+      "class": "电取暖器",
+      "prob": 1.0
+     },
+     {
+      "class": "空调",
+      "prob": 0.0
+     },
+     {
+      "class": "空气炸锅",
+      "prob": 0.0
+     }
+    ],
+    "confidence": 1.0,
+    "score": -0.060414,
+    "threshold": -3.169686,
+    "accepted": true,
+    "decision": "ACCEPT:电取暖器",
+    "correct": true
+   },
+   "steady_multiload": {
+    "top3": [
+     {
+      "class": "电视",
+      "prob": 0.446214
+     },
+     {
+      "class": "冰箱",
+      "prob": 0.233381
+     },
+     {
+      "class": "吹风机",
+      "prob": 0.210919
+     }
+    ],
+    "confidence": 0.446214,
+    "score": -0.584031,
+    "threshold": -0.452451,
+    "accepted": false,
+    "decision": "REJECT",
+    "correct": false
+   }
+  }
+ },
+ {
+  "clip_file": "rawclip_all21_028_ch1.npz",
+  "window_index": 0,
+  "true_class": "电取暖器",
+  "models": {
+   "steady_all21": {
+    "top3": [
+     {
+      "class": "电取暖器",
+      "prob": 1.0
+     },
+     {
+      "class": "空调",
+      "prob": 0.0
+     },
+     {
+      "class": "空气炸锅",
+      "prob": 0.0
+     }
+    ],
+    "confidence": 1.0,
+    "score": -0.148106,
+    "threshold": -3.169686,
+    "accepted": true,
+    "decision": "ACCEPT:电取暖器",
+    "correct": true
+   },
+   "steady_multiload": {
+    "top3": [
+     {
+      "class": "电取暖器",
+      "prob": 1.0
+     },
+     {
+      "class": "电饭煲",
+      "prob": 0.0
+     },
+     {
+      "class": "空调",
+      "prob": 0.0
+     }
+    ],
+    "confidence": 1.0,
+    "score": -0.032602,
+    "threshold": -0.452451,
+    "accepted": true,
+    "decision": "ACCEPT:电取暖器",
+    "correct": true
+   }
+  }
+ },
+ {
+  "clip_file": "rawclip_all21_029_ch2.npz",
+  "window_index": 0,
+  "true_class": "电磁炉",
+  "models": {
+   "steady_all21": {
+    "top3": [
+     {
+      "class": "电磁炉",
+      "prob": 1.0
+     },
+     {
+      "class": "空调",
+      "prob": 0.0
+     },
+     {
+      "class": "空气炸锅",
+      "prob": 0.0
+     }
+    ],
+    "confidence": 1.0,
+    "score": -0.121862,
+    "threshold": -3.169686,
+    "accepted": true,
+    "decision": "ACCEPT:电磁炉",
+    "correct": true
+   },
+   "steady_multiload": {
+    "top3": [
+     {
+      "class": "洗衣机",
+      "prob": 1.0
+     },
+     {
+      "class": "电饭煲",
+      "prob": 0.0
+     },
+     {
+      "class": "空调",
+      "prob": 0.0
+     }
+    ],
+    "confidence": 1.0,
+    "score": -2.729105,
+    "threshold": -0.452451,
+    "accepted": false,
+    "decision": "REJECT",
+    "correct": false
+   }
+  }
+ },
+ {
+  "clip_file": "rawclip_all21_030_ch2.npz",
+  "window_index": 0,
+  "true_class": "电磁炉",
+  "models": {
+   "steady_all21": {
+    "top3": [
+     {
+      "class": "电磁炉",
+      "prob": 1.0
+     },
+     {
+      "class": "空调",
+      "prob": 0.0
+     },
+     {
+      "class": "空气炸锅",
+      "prob": 0.0
+     }
+    ],
+    "confidence": 1.0,
+    "score": -0.247738,
+    "threshold": -3.169686,
+    "accepted": true,
+    "decision": "ACCEPT:电磁炉",
+    "correct": true
+   },
+   "steady_multiload": {
+    "top3": [
+     {
+      "class": "洗衣机",
+      "prob": 1.0
+     },
+     {
+      "class": "电饭煲",
+      "prob": 0.0
+     },
+     {
+      "class": "空调",
+      "prob": 0.0
+     }
+    ],
+    "confidence": 1.0,
+    "score": -2.358176,
+    "threshold": -0.452451,
+    "accepted": false,
+    "decision": "REJECT",
+    "correct": false
+   }
+  }
+ },
+ {
+  "clip_file": "rawclip_all21_031_ch1.npz",
+  "window_index": 0,
+  "true_class": "电视",
+  "models": {
+   "steady_all21": {
+    "top3": [
+     {
+      "class": "电视",
+      "prob": 1.0
+     },
+     {
+      "class": "空调",
+      "prob": 0.0
+     },
+     {
+      "class": "空气炸锅",
+      "prob": 0.0
+     }
+    ],
+    "confidence": 1.0,
+    "score": -0.475114,
+    "threshold": -3.169686,
+    "accepted": true,
+    "decision": "ACCEPT:电视",
+    "correct": true
+   },
+   "steady_multiload": {
+    "top3": [
+     {
+      "class": "电视",
+      "prob": 1.0
+     },
+     {
+      "class": "电饭煲",
+      "prob": 0.0
+     },
+     {
+      "class": "空调",
+      "prob": 0.0
+     }
+    ],
+    "confidence": 1.0,
+    "score": -2.162297,
+    "threshold": -0.452451,
+    "accepted": false,
+    "decision": "REJECT",
+    "correct": true
+   }
+  }
+ },
+ {
+  "clip_file": "rawclip_all21_032_ch1.npz",
+  "window_index": 0,
+  "true_class": "电视",
+  "models": {
+   "steady_all21": {
+    "top3": [
+     {
+      "class": "电视",
+      "prob": 1.0
+     },
+     {
+      "class": "空调",
+      "prob": 0.0
+     },
+     {
+      "class": "空气炸锅",
+      "prob": 0.0
+     }
+    ],
+    "confidence": 1.0,
+    "score": -0.166539,
+    "threshold": -3.169686,
+    "accepted": true,
+    "decision": "ACCEPT:电视",
+    "correct": true
+   },
+   "steady_multiload": {
+    "top3": [
+     {
+      "class": "电视",
+      "prob": 1.0
+     },
+     {
+      "class": "电饭煲",
+      "prob": 0.0
+     },
+     {
+      "class": "空调",
+      "prob": 0.0
+     }
+    ],
+    "confidence": 1.0,
+    "score": -0.14612,
+    "threshold": -0.452451,
+    "accepted": true,
+    "decision": "ACCEPT:电视",
+    "correct": true
+   }
+  }
+ },
+ {
+  "clip_file": "rawclip_all21_033_ch1.npz",
+  "window_index": 0,
+  "true_class": "电风扇",
+  "models": {
+   "steady_all21": {
+    "top3": [
+     {
+      "class": "电风扇",
+      "prob": 1.0
+     },
+     {
+      "class": "跑步机",
+      "prob": 0.0
+     },
+     {
+      "class": "空调",
+      "prob": 0.0
+     }
+    ],
+    "confidence": 1.0,
+    "score": -0.105489,
+    "threshold": -3.169686,
+    "accepted": true,
+    "decision": "ACCEPT:电风扇",
+    "correct": true
+   },
+   "steady_multiload": {
+    "top3": [
+     {
+      "class": "电风扇",
+      "prob": 0.612827
+     },
+     {
+      "class": "吸尘器",
+      "prob": 0.387173
+     },
+     {
+      "class": "空调",
+      "prob": 0.0
+     }
+    ],
+    "confidence": 0.612827,
+    "score": -3.598059,
+    "threshold": -0.452451,
+    "accepted": false,
+    "decision": "REJECT",
+    "correct": true
+   }
+  }
+ },
+ {
+  "clip_file": "rawclip_all21_034_ch1.npz",
+  "window_index": 0,
+  "true_class": "电风扇",
+  "models": {
+   "steady_all21": {
+    "top3": [
+     {
+      "class": "电风扇",
+      "prob": 1.0
+     },
+     {
+      "class": "跑步机",
+      "prob": 0.0
+     },
+     {
+      "class": "空调",
+      "prob": 0.0
+     }
+    ],
+    "confidence": 1.0,
+    "score": -0.143751,
+    "threshold": -3.169686,
+    "accepted": true,
+    "decision": "ACCEPT:电风扇",
+    "correct": true
+   },
+   "steady_multiload": {
+    "top3": [
+     {
+      "class": "电风扇",
+      "prob": 0.685522
+     },
+     {
+      "class": "吸尘器",
+      "prob": 0.2358
+     },
+     {
+      "class": "抽油烟机",
+      "prob": 0.078678
+     }
+    ],
+    "confidence": 0.685522,
+    "score": -3.71744,
+    "threshold": -0.452451,
+    "accepted": false,
+    "decision": "REJECT",
+    "correct": true
+   }
+  }
+ },
+ {
+  "clip_file": "rawclip_all21_035_ch6.npz",
+  "window_index": 0,
+  "true_class": "电饭煲",
+  "models": {
+   "steady_all21": {
+    "top3": [
+     {
+      "class": "电饭煲",
+      "prob": 0.6555
+     },
+     {
+      "class": "洗碗机",
+      "prob": 0.3445
+     },
+     {
+      "class": "跑步机",
+      "prob": 0.0
+     }
+    ],
+    "confidence": 0.6555,
+    "score": -1.089558,
+    "threshold": -3.169686,
+    "accepted": true,
+    "decision": "ACCEPT:电饭煲",
+    "correct": true
+   },
+   "steady_multiload": {
+    "top3": [
+     {
+      "class": "冰箱",
+      "prob": 1.0
+     },
+     {
+      "class": "电饭煲",
+      "prob": 0.0
+     },
+     {
+      "class": "空调",
+      "prob": 0.0
+     }
+    ],
+    "confidence": 1.0,
+    "score": -1.298592,
+    "threshold": -0.452451,
+    "accepted": false,
+    "decision": "REJECT",
+    "correct": false
+   }
+  }
+ },
+ {
+  "clip_file": "rawclip_all21_036_ch6.npz",
+  "window_index": 0,
+  "true_class": "电饭煲",
+  "models": {
+   "steady_all21": {
+    "top3": [
+     {
+      "class": "电饭煲",
+      "prob": 1.0
+     },
+     {
+      "class": "跑步机",
+      "prob": 0.0
+     },
+     {
+      "class": "空调",
+      "prob": 0.0
+     }
+    ],
+    "confidence": 1.0,
+    "score": -0.114645,
+    "threshold": -3.169686,
+    "accepted": true,
+    "decision": "ACCEPT:电饭煲",
+    "correct": true
+   },
+   "steady_multiload": {
+    "top3": [
+     {
+      "class": "电饭煲",
+      "prob": 1.0
+     },
+     {
+      "class": "空调",
+      "prob": 0.0
+     },
+     {
+      "class": "电风扇",
+      "prob": 0.0
+     }
+    ],
+    "confidence": 1.0,
+    "score": -0.01521,
+    "threshold": -0.452451,
+    "accepted": true,
+    "decision": "ACCEPT:电饭煲",
+    "correct": true
+   }
+  }
+ },
+ {
+  "clip_file": "rawclip_all21_037_ch2.npz",
+  "window_index": 0,
+  "true_class": "空气炸锅",
+  "models": {
+   "steady_all21": {
+    "top3": [
+     {
+      "class": "空气炸锅",
+      "prob": 1.0
+     },
+     {
+      "class": "跑步机",
+      "prob": 0.0
+     },
+     {
+      "class": "空调",
+      "prob": 0.0
+     }
+    ],
+    "confidence": 1.0,
+    "score": -0.564289,
+    "threshold": -3.169686,
+    "accepted": true,
+    "decision": "ACCEPT:空气炸锅",
+    "correct": true
+   },
+   "steady_multiload": {
+    "top3": [
+     {
+      "class": "电视",
+      "prob": 0.359532
+     },
+     {
+      "class": "吹风机",
+      "prob": 0.283649
+     },
+     {
+      "class": "冰箱",
+      "prob": 0.197552
+     }
+    ],
+    "confidence": 0.359532,
+    "score": -1.02206,
+    "threshold": -0.452451,
+    "accepted": false,
+    "decision": "REJECT",
+    "correct": false
+   }
+  }
+ },
+ {
+  "clip_file": "rawclip_all21_038_ch2.npz",
+  "window_index": 0,
+  "true_class": "空气炸锅",
+  "models": {
+   "steady_all21": {
+    "top3": [
+     {
+      "class": "空气炸锅",
+      "prob": 1.0
+     },
+     {
+      "class": "跑步机",
+      "prob": 0.0
+     },
+     {
+      "class": "空调",
+      "prob": 0.0
+     }
+    ],
+    "confidence": 1.0,
+    "score": -0.139059,
+    "threshold": -3.169686,
+    "accepted": true,
+    "decision": "ACCEPT:空气炸锅",
+    "correct": true
+   },
+   "steady_multiload": {
+    "top3": [
+     {
+      "class": "电视",
+      "prob": 0.363172
+     },
+     {
+      "class": "吹风机",
+      "prob": 0.278556
+     },
+     {
+      "class": "冰箱",
+      "prob": 0.200938
+     }
+    ],
+    "confidence": 0.363172,
+    "score": -0.85138,
+    "threshold": -0.452451,
+    "accepted": false,
+    "decision": "REJECT",
+    "correct": false
+   }
+  }
+ },
+ {
+  "clip_file": "rawclip_all21_039_ch5.npz",
+  "window_index": 0,
+  "true_class": "空调",
+  "models": {
+   "steady_all21": {
+    "top3": [
+     {
+      "class": "空调",
+      "prob": 1.0
+     },
+     {
+      "class": "跑步机",
+      "prob": 0.0
+     },
+     {
+      "class": "空气炸锅",
+      "prob": 0.0
+     }
+    ],
+    "confidence": 1.0,
+    "score": -1.610649,
+    "threshold": -3.169686,
+    "accepted": true,
+    "decision": "ACCEPT:空调",
+    "correct": true
+   },
+   "steady_multiload": {
+    "top3": [
+     {
+      "class": "LED照明",
+      "prob": 0.792995
+     },
+     {
+      "class": "电视",
+      "prob": 0.207005
+     },
+     {
+      "class": "空调",
+      "prob": 0.0
+     }
+    ],
+    "confidence": 0.792995,
+    "score": -4.144477,
+    "threshold": -0.452451,
+    "accepted": false,
+    "decision": "REJECT",
+    "correct": false
+   }
+  }
+ },
+ {
+  "clip_file": "rawclip_all21_040_ch5.npz",
+  "window_index": 0,
+  "true_class": "空调",
+  "models": {
+   "steady_all21": {
+    "top3": [
+     {
+      "class": "空调",
+      "prob": 1.0
+     },
+     {
+      "class": "跑步机",
+      "prob": 0.0
+     },
+     {
+      "class": "空气炸锅",
+      "prob": 0.0
+     }
+    ],
+    "confidence": 1.0,
+    "score": -0.102899,
+    "threshold": -3.169686,
+    "accepted": true,
+    "decision": "ACCEPT:空调",
+    "correct": true
+   },
+   "steady_multiload": {
+    "top3": [
+     {
+      "class": "空调",
+      "prob": 1.0
+     },
+     {
+      "class": "电饭煲",
+      "prob": 0.0
+     },
+     {
+      "class": "电风扇",
+      "prob": 0.0
+     }
+    ],
+    "confidence": 1.0,
+    "score": -0.089833,
+    "threshold": -0.452451,
+    "accepted": true,
+    "decision": "ACCEPT:空调",
+    "correct": true
+   }
+  }
+ },
+ {
+  "clip_file": "rawclip_all21_041_ch1.npz",
+  "window_index": 0,
+  "true_class": "跑步机",
+  "models": {
+   "steady_all21": {
+    "top3": [
+     {
+      "class": "跑步机",
+      "prob": 1.0
+     },
+     {
+      "class": "空调",
+      "prob": 0.0
+     },
+     {
+      "class": "空气炸锅",
+      "prob": 0.0
+     }
+    ],
+    "confidence": 1.0,
+    "score": -0.21264,
+    "threshold": -3.169686,
+    "accepted": true,
+    "decision": "ACCEPT:跑步机",
+    "correct": true
+   },
+   "steady_multiload": {
+    "top3": [
+     {
+      "class": "电视",
+      "prob": 1.0
+     },
+     {
+      "class": "电饭煲",
+      "prob": 0.0
+     },
+     {
+      "class": "空调",
+      "prob": 0.0
+     }
+    ],
+    "confidence": 1.0,
+    "score": -7.569199,
+    "threshold": -0.452451,
+    "accepted": false,
+    "decision": "REJECT",
+    "correct": false
+   }
+  }
+ },
+ {
+  "clip_file": "rawclip_all21_042_ch1.npz",
+  "window_index": 0,
+  "true_class": "跑步机",
+  "models": {
+   "steady_all21": {
+    "top3": [
+     {
+      "class": "跑步机",
+      "prob": 1.0
+     },
+     {
+      "class": "空调",
+      "prob": 0.0
+     },
+     {
+      "class": "空气炸锅",
+      "prob": 0.0
+     }
+    ],
+    "confidence": 1.0,
+    "score": -0.141387,
+    "threshold": -3.169686,
+    "accepted": true,
+    "decision": "ACCEPT:跑步机",
+    "correct": true
+   },
+   "steady_multiload": {
+    "top3": [
+     {
+      "class": "电视",
+      "prob": 1.0
+     },
+     {
+      "class": "电饭煲",
+      "prob": 0.0
+     },
+     {
+      "class": "空调",
+      "prob": 0.0
+     }
+    ],
+    "confidence": 1.0,
+    "score": -6.726916,
+    "threshold": -0.452451,
+    "accepted": false,
+    "decision": "REJECT",
+    "correct": false
+   }
+  }
+ },
+ {
+  "clip_file": "rawclip_multiload_043_ch3.npz",
+  "window_index": 0,
+  "true_class": "LED照明",
+  "models": {
+   "steady_all21": {
+    "top3": [
+     {
+      "class": "LED照明",
+      "prob": 1.0
+     },
+     {
+      "class": "空调",
+      "prob": 0.0
+     },
+     {
+      "class": "空气炸锅",
+      "prob": 0.0
+     }
+    ],
+    "confidence": 1.0,
+    "score": -0.172252,
+    "threshold": -3.169686,
+    "accepted": true,
+    "decision": "ACCEPT:LED照明",
+    "correct": true
+   },
+   "steady_multiload": {
+    "top3": [
+     {
+      "class": "LED照明",
+      "prob": 1.0
+     },
+     {
+      "class": "电饭煲",
+      "prob": 0.0
+     },
+     {
+      "class": "空调",
+      "prob": 0.0
+     }
+    ],
+    "confidence": 1.0,
+    "score": -0.188819,
+    "threshold": -0.452451,
+    "accepted": true,
+    "decision": "ACCEPT:LED照明",
+    "correct": true
+   }
+  }
+ },
+ {
+  "clip_file": "rawclip_multiload_044_ch3.npz",
+  "window_index": 0,
+  "true_class": "LED照明",
+  "models": {
+   "steady_all21": {
+    "top3": [
+     {
+      "class": "LED照明",
+      "prob": 1.0
+     },
+     {
+      "class": "空调",
+      "prob": 0.0
+     },
+     {
+      "class": "空气炸锅",
+      "prob": 0.0
+     }
+    ],
+    "confidence": 1.0,
+    "score": -0.631601,
+    "threshold": -3.169686,
+    "accepted": true,
+    "decision": "ACCEPT:LED照明",
+    "correct": true
+   },
+   "steady_multiload": {
+    "top3": [
+     {
+      "class": "LED照明",
+      "prob": 1.0
+     },
+     {
+      "class": "电饭煲",
+      "prob": 0.0
+     },
+     {
+      "class": "空调",
+      "prob": 0.0
+     }
+    ],
+    "confidence": 1.0,
+    "score": -0.794685,
+    "threshold": -0.452451,
+    "accepted": false,
+    "decision": "REJECT",
+    "correct": true
+   }
+  }
+ },
+ {
+  "clip_file": "rawclip_multiload_045_ch6.npz",
+  "window_index": 0,
+  "true_class": "冰箱",
+  "models": {
+   "steady_all21": {
+    "top3": [
+     {
+      "class": "冰箱",
+      "prob": 1.0
+     },
+     {
+      "class": "空调",
+      "prob": 0.0
+     },
+     {
+      "class": "空气炸锅",
+      "prob": 0.0
+     }
+    ],
+    "confidence": 1.0,
+    "score": -0.110605,
+    "threshold": -3.169686,
+    "accepted": true,
+    "decision": "ACCEPT:冰箱",
+    "correct": true
+   },
+   "steady_multiload": {
+    "top3": [
+     {
+      "class": "冰箱",
+      "prob": 1.0
+     },
+     {
+      "class": "电饭煲",
+      "prob": 0.0
+     },
+     {
+      "class": "空调",
+      "prob": 0.0
+     }
+    ],
+    "confidence": 1.0,
+    "score": -0.094611,
+    "threshold": -0.452451,
+    "accepted": true,
+    "decision": "ACCEPT:冰箱",
+    "correct": true
+   }
+  }
+ },
+ {
+  "clip_file": "rawclip_multiload_046_ch6.npz",
+  "window_index": 0,
+  "true_class": "冰箱",
+  "models": {
+   "steady_all21": {
+    "top3": [
+     {
+      "class": "冰箱",
+      "prob": 1.0
+     },
+     {
+      "class": "空调",
+      "prob": 0.0
+     },
+     {
+      "class": "空气炸锅",
+      "prob": 0.0
+     }
+    ],
+    "confidence": 1.0,
+    "score": -0.063602,
+    "threshold": -3.169686,
+    "accepted": true,
+    "decision": "ACCEPT:冰箱",
+    "correct": true
+   },
+   "steady_multiload": {
+    "top3": [
+     {
+      "class": "冰箱",
+      "prob": 1.0
+     },
+     {
+      "class": "电饭煲",
+      "prob": 0.0
+     },
+     {
+      "class": "空调",
+      "prob": 0.0
+     }
+    ],
+    "confidence": 1.0,
+    "score": -0.105227,
+    "threshold": -0.452451,
+    "accepted": true,
+    "decision": "ACCEPT:冰箱",
+    "correct": true
+   }
+  }
+ },
+ {
+  "clip_file": "rawclip_multiload_047_ch2.npz",
+  "window_index": 0,
+  "true_class": "抽油烟机",
+  "models": {
+   "steady_all21": {
+    "top3": [
+     {
+      "class": "抽油烟机",
+      "prob": 1.0
+     },
+     {
+      "class": "空调",
+      "prob": 0.0
+     },
+     {
+      "class": "空气炸锅",
+      "prob": 0.0
+     }
+    ],
+    "confidence": 1.0,
+    "score": -0.06064,
+    "threshold": -3.169686,
+    "accepted": true,
+    "decision": "ACCEPT:抽油烟机",
+    "correct": true
+   },
+   "steady_multiload": {
+    "top3": [
+     {
+      "class": "抽油烟机",
+      "prob": 1.0
+     },
+     {
+      "class": "电饭煲",
+      "prob": 0.0
+     },
+     {
+      "class": "空调",
+      "prob": 0.0
+     }
+    ],
+    "confidence": 1.0,
+    "score": -0.066693,
+    "threshold": -0.452451,
+    "accepted": true,
+    "decision": "ACCEPT:抽油烟机",
+    "correct": true
+   }
+  }
+ },
+ {
+  "clip_file": "rawclip_multiload_048_ch2.npz",
+  "window_index": 0,
+  "true_class": "抽油烟机",
+  "models": {
+   "steady_all21": {
+    "top3": [
+     {
+      "class": "抽油烟机",
+      "prob": 1.0
+     },
+     {
+      "class": "空调",
+      "prob": 0.0
+     },
+     {
+      "class": "空气炸锅",
+      "prob": 0.0
+     }
+    ],
+    "confidence": 1.0,
+    "score": -0.080795,
+    "threshold": -3.169686,
+    "accepted": true,
+    "decision": "ACCEPT:抽油烟机",
+    "correct": true
+   },
+   "steady_multiload": {
+    "top3": [
+     {
+      "class": "抽油烟机",
+      "prob": 1.0
+     },
+     {
+      "class": "电饭煲",
+      "prob": 0.0
+     },
+     {
+      "class": "空调",
+      "prob": 0.0
+     }
+    ],
+    "confidence": 1.0,
+    "score": -0.06633,
+    "threshold": -0.452451,
+    "accepted": true,
+    "decision": "ACCEPT:抽油烟机",
+    "correct": true
+   }
+  }
+ },
+ {
+  "clip_file": "rawclip_multiload_049_ch4.npz",
+  "window_index": 0,
+  "true_class": "洗衣机",
+  "models": {
+   "steady_all21": {
+    "top3": [
+     {
+      "class": "洗衣机",
+      "prob": 1.0
+     },
+     {
+      "class": "空调",
+      "prob": 0.0
+     },
+     {
+      "class": "空气炸锅",
+      "prob": 0.0
+     }
+    ],
+    "confidence": 1.0,
+    "score": -0.043588,
+    "threshold": -3.169686,
+    "accepted": true,
+    "decision": "ACCEPT:洗衣机",
+    "correct": true
+   },
+   "steady_multiload": {
+    "top3": [
+     {
+      "class": "洗衣机",
+      "prob": 1.0
+     },
+     {
+      "class": "电饭煲",
+      "prob": 0.0
+     },
+     {
+      "class": "空调",
+      "prob": 0.0
+     }
+    ],
+    "confidence": 1.0,
+    "score": -0.047216,
+    "threshold": -0.452451,
+    "accepted": true,
+    "decision": "ACCEPT:洗衣机",
+    "correct": true
+   }
+  }
+ },
+ {
+  "clip_file": "rawclip_multiload_050_ch4.npz",
+  "window_index": 0,
+  "true_class": "洗衣机",
+  "models": {
+   "steady_all21": {
+    "top3": [
+     {
+      "class": "洗衣机",
+      "prob": 1.0
+     },
+     {
+      "class": "空调",
+      "prob": 0.0
+     },
+     {
+      "class": "空气炸锅",
+      "prob": 0.0
+     }
+    ],
+    "confidence": 1.0,
+    "score": -0.079478,
+    "threshold": -3.169686,
+    "accepted": true,
+    "decision": "ACCEPT:洗衣机",
+    "correct": true
+   },
+   "steady_multiload": {
+    "top3": [
+     {
+      "class": "洗衣机",
+      "prob": 1.0
+     },
+     {
+      "class": "电饭煲",
+      "prob": 0.0
+     },
+     {
+      "class": "空调",
+      "prob": 0.0
+     }
+    ],
+    "confidence": 1.0,
+    "score": -0.096631,
+    "threshold": -0.452451,
+    "accepted": true,
+    "decision": "ACCEPT:洗衣机",
+    "correct": true
+   }
+  }
+ },
+ {
+  "clip_file": "rawclip_multiload_051_ch1.npz",
+  "window_index": 0,
+  "true_class": "电取暖器",
+  "models": {
+   "steady_all21": {
+    "top3": [
+     {
+      "class": "电取暖器",
+      "prob": 1.0
+     },
+     {
+      "class": "空调",
+      "prob": 0.0
+     },
+     {
+      "class": "空气炸锅",
+      "prob": 0.0
+     }
+    ],
+    "confidence": 1.0,
+    "score": -0.104886,
+    "threshold": -3.169686,
+    "accepted": true,
+    "decision": "ACCEPT:电取暖器",
+    "correct": true
+   },
+   "steady_multiload": {
+    "top3": [
+     {
+      "class": "电取暖器",
+      "prob": 1.0
+     },
+     {
+      "class": "电饭煲",
+      "prob": 0.0
+     },
+     {
+      "class": "空调",
+      "prob": 0.0
+     }
+    ],
+    "confidence": 1.0,
+    "score": -0.028512,
+    "threshold": -0.452451,
+    "accepted": true,
+    "decision": "ACCEPT:电取暖器",
+    "correct": true
+   }
+  }
+ },
+ {
+  "clip_file": "rawclip_multiload_052_ch1.npz",
+  "window_index": 0,
+  "true_class": "电取暖器",
+  "models": {
+   "steady_all21": {
+    "top3": [
+     {
+      "class": "电取暖器",
+      "prob": 1.0
+     },
+     {
+      "class": "空调",
+      "prob": 0.0
+     },
+     {
+      "class": "空气炸锅",
+      "prob": 0.0
+     }
+    ],
+    "confidence": 1.0,
+    "score": -0.185996,
+    "threshold": -3.169686,
+    "accepted": true,
+    "decision": "ACCEPT:电取暖器",
+    "correct": true
+   },
+   "steady_multiload": {
+    "top3": [
+     {
+      "class": "电取暖器",
+      "prob": 1.0
+     },
+     {
+      "class": "电饭煲",
+      "prob": 0.0
+     },
+     {
+      "class": "空调",
+      "prob": 0.0
+     }
+    ],
+    "confidence": 1.0,
+    "score": -0.028564,
+    "threshold": -0.452451,
+    "accepted": true,
+    "decision": "ACCEPT:电取暖器",
+    "correct": true
+   }
+  }
+ },
+ {
+  "clip_file": "rawclip_multiload_053_ch1.npz",
+  "window_index": 0,
+  "true_class": "电视",
+  "models": {
+   "steady_all21": {
+    "top3": [
+     {
+      "class": "电视",
+      "prob": 1.0
+     },
+     {
+      "class": "空调",
+      "prob": 0.0
+     },
+     {
+      "class": "空气炸锅",
+      "prob": 0.0
+     }
+    ],
+    "confidence": 1.0,
+    "score": -0.336723,
+    "threshold": -3.169686,
+    "accepted": true,
+    "decision": "ACCEPT:电视",
+    "correct": true
+   },
+   "steady_multiload": {
+    "top3": [
+     {
+      "class": "电视",
+      "prob": 1.0
+     },
+     {
+      "class": "电饭煲",
+      "prob": 0.0
+     },
+     {
+      "class": "空调",
+      "prob": 0.0
+     }
+    ],
+    "confidence": 1.0,
+    "score": -0.462661,
+    "threshold": -0.452451,
+    "accepted": false,
+    "decision": "REJECT",
+    "correct": true
+   }
+  }
+ },
+ {
+  "clip_file": "rawclip_multiload_054_ch1.npz",
+  "window_index": 0,
+  "true_class": "电视",
+  "models": {
+   "steady_all21": {
+    "top3": [
+     {
+      "class": "电视",
+      "prob": 1.0
+     },
+     {
+      "class": "空调",
+      "prob": 0.0
+     },
+     {
+      "class": "空气炸锅",
+      "prob": 0.0
+     }
+    ],
+    "confidence": 1.0,
+    "score": -0.179231,
+    "threshold": -3.169686,
+    "accepted": true,
+    "decision": "ACCEPT:电视",
+    "correct": true
+   },
+   "steady_multiload": {
+    "top3": [
+     {
+      "class": "电视",
+      "prob": 1.0
+     },
+     {
+      "class": "电饭煲",
+      "prob": 0.0
+     },
+     {
+      "class": "空调",
+      "prob": 0.0
+     }
+    ],
+    "confidence": 1.0,
+    "score": -0.432955,
+    "threshold": -0.452451,
+    "accepted": true,
+    "decision": "ACCEPT:电视",
+    "correct": true
+   }
+  }
+ },
+ {
+  "clip_file": "rawclip_multiload_055_ch6.npz",
+  "window_index": 0,
+  "true_class": "电饭煲",
+  "models": {
+   "steady_all21": {
+    "top3": [
+     {
+      "class": "电饭煲",
+      "prob": 1.0
+     },
+     {
+      "class": "跑步机",
+      "prob": 0.0
+     },
+     {
+      "class": "空调",
+      "prob": 0.0
+     }
+    ],
+    "confidence": 1.0,
+    "score": -0.048239,
+    "threshold": -3.169686,
+    "accepted": true,
+    "decision": "ACCEPT:电饭煲",
+    "correct": true
+   },
+   "steady_multiload": {
+    "top3": [
+     {
+      "class": "电饭煲",
+      "prob": 1.0
+     },
+     {
+      "class": "空调",
+      "prob": 0.0
+     },
+     {
+      "class": "电风扇",
+      "prob": 0.0
+     }
+    ],
+    "confidence": 1.0,
+    "score": -0.055151,
+    "threshold": -0.452451,
+    "accepted": true,
+    "decision": "ACCEPT:电饭煲",
+    "correct": true
+   }
+  }
+ },
+ {
+  "clip_file": "rawclip_multiload_056_ch6.npz",
+  "window_index": 0,
+  "true_class": "电饭煲",
+  "models": {
+   "steady_all21": {
+    "top3": [
+     {
+      "class": "电饭煲",
+      "prob": 1.0
+     },
+     {
+      "class": "跑步机",
+      "prob": 0.0
+     },
+     {
+      "class": "空调",
+      "prob": 0.0
+     }
+    ],
+    "confidence": 1.0,
+    "score": -0.040973,
+    "threshold": -3.169686,
+    "accepted": true,
+    "decision": "ACCEPT:电饭煲",
+    "correct": true
+   },
+   "steady_multiload": {
+    "top3": [
+     {
+      "class": "电饭煲",
+      "prob": 1.0
+     },
+     {
+      "class": "空调",
+      "prob": 0.0
+     },
+     {
+      "class": "电风扇",
+      "prob": 0.0
+     }
+    ],
+    "confidence": 1.0,
+    "score": -0.039406,
+    "threshold": -0.452451,
+    "accepted": true,
+    "decision": "ACCEPT:电饭煲",
+    "correct": true
+   }
+  }
+ },
+ {
+  "clip_file": "rawclip_multiload_057_ch5.npz",
+  "window_index": 0,
+  "true_class": "空调",
+  "models": {
+   "steady_all21": {
+    "top3": [
+     {
+      "class": "空调",
+      "prob": 1.0
+     },
+     {
+      "class": "跑步机",
+      "prob": 0.0
+     },
+     {
+      "class": "空气炸锅",
+      "prob": 0.0
+     }
+    ],
+    "confidence": 1.0,
+    "score": -0.083193,
+    "threshold": -3.169686,
+    "accepted": true,
+    "decision": "ACCEPT:空调",
+    "correct": true
+   },
+   "steady_multiload": {
+    "top3": [
+     {
+      "class": "空调",
+      "prob": 1.0
+     },
+     {
+      "class": "电饭煲",
+      "prob": 0.0
+     },
+     {
+      "class": "电风扇",
+      "prob": 0.0
+     }
+    ],
+    "confidence": 1.0,
+    "score": -0.114118,
+    "threshold": -0.452451,
+    "accepted": true,
+    "decision": "ACCEPT:空调",
+    "correct": true
+   }
+  }
+ },
+ {
+  "clip_file": "rawclip_multiload_058_ch5.npz",
+  "window_index": 0,
+  "true_class": "空调",
+  "models": {
+   "steady_all21": {
+    "top3": [
+     {
+      "class": "空调",
+      "prob": 1.0
+     },
+     {
+      "class": "跑步机",
+      "prob": 0.0
+     },
+     {
+      "class": "空气炸锅",
+      "prob": 0.0
+     }
+    ],
+    "confidence": 1.0,
+    "score": -0.104697,
+    "threshold": -3.169686,
+    "accepted": true,
+    "decision": "ACCEPT:空调",
+    "correct": true
+   },
+   "steady_multiload": {
+    "top3": [
+     {
+      "class": "空调",
+      "prob": 1.0
+     },
+     {
+      "class": "电饭煲",
+      "prob": 0.0
+     },
+     {
+      "class": "电风扇",
+      "prob": 0.0
+     }
+    ],
+    "confidence": 1.0,
+    "score": -0.119594,
+    "threshold": -0.452451,
+    "accepted": true,
+    "decision": "ACCEPT:空调",
+    "correct": true
+   }
+  }
+ }
+]

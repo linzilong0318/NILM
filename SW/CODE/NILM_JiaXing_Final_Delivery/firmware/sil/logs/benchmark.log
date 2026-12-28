@@ -1,0 +1,59 @@
+performance benchmark @ 2026-12-28 14:17:55
+$ F:\Project\NILM\Code\NILM_JiaXing_Final_Delivery\firmware\build\nilm_cli.exe bench-steady --vbin F:\Project\NILM\Code\NILM_JiaXing_Final_Delivery\firmware\tests\data\steady_raw_clips\clip_001_ch3_v.bin --ibin F:\Project\NILM\Code\NILM_JiaXing_Final_Delivery\firmware\tests\data\steady_raw_clips\clip_001_ch3_i.bin --model multiload --iters 2000
+[cwd] F:\Project\NILM\Code\NILM_JiaXing_Final_Delivery
+[rc] 0  [elapsed_s] 1.599
+[stdout]
+{"model":"steady_multiload_compact","n":6400,"iters":2000,"total_cpu_ms":1418.000000,"avg_us":709.000000,"top1":"LED照明","score":-0.872073293,"acc":-1744.14659}
+
+==============================================================================
+$ F:\Project\NILM\Code\NILM_JiaXing_Final_Delivery\firmware\build\nilm_cli.exe bench-steady --vbin F:\Project\NILM\Code\NILM_JiaXing_Final_Delivery\firmware\tests\data\steady_raw_clips\clip_001_ch3_v.bin --ibin F:\Project\NILM\Code\NILM_JiaXing_Final_Delivery\firmware\tests\data\steady_raw_clips\clip_001_ch3_i.bin --model all21 --iters 2000
+[cwd] F:\Project\NILM\Code\NILM_JiaXing_Final_Delivery
+[rc] 0  [elapsed_s] 2.311
+[stdout]
+{"model":"steady_all21_compact","n":6400,"iters":2000,"total_cpu_ms":1744.000000,"avg_us":872.000000,"top1":"LED照明","score":-0.265075326,"acc":-530.150652}
+
+==============================================================================
+$ F:\Project\NILM\Code\NILM_JiaXing_Final_Delivery\firmware\build\nilm_cli.exe bench-steady --vbin F:\Project\NILM\Code\NILM_JiaXing_Final_Delivery\firmware\tests\data\steady_raw_clips\clip_039_ch5_v.bin --ibin F:\Project\NILM\Code\NILM_JiaXing_Final_Delivery\firmware\tests\data\steady_raw_clips\clip_039_ch5_i.bin --model multiload --iters 2000
+[cwd] F:\Project\NILM\Code\NILM_JiaXing_Final_Delivery
+[rc] 0  [elapsed_s] 2.607
+[stdout]
+{"model":"steady_multiload_compact","n":6400,"iters":2000,"total_cpu_ms":1977.000000,"avg_us":988.500000,"top1":"LED照明","score":-2.41185451,"acc":-4823.70901}
+
+==============================================================================
+$ F:\Project\NILM\Code\NILM_JiaXing_Final_Delivery\firmware\build\nilm_cli.exe bench-steady --vbin F:\Project\NILM\Code\NILM_JiaXing_Final_Delivery\firmware\tests\data\steady_raw_clips\clip_039_ch5_v.bin --ibin F:\Project\NILM\Code\NILM_JiaXing_Final_Delivery\firmware\tests\data\steady_raw_clips\clip_039_ch5_i.bin --model all21 --iters 2000
+[cwd] F:\Project\NILM\Code\NILM_JiaXing_Final_Delivery
+[rc] 0  [elapsed_s] 2.652
+[stdout]
+{"model":"steady_all21_compact","n":6400,"iters":2000,"total_cpu_ms":2339.000000,"avg_us":1169.500000,"top1":"空调","score":-1.00632739,"acc":-2012.65478}
+
+==============================================================================
+$ F:\Project\NILM\Code\NILM_JiaXing_Final_Delivery\firmware\build\nilm_cli.exe bench-steady --vbin F:\Project\NILM\Code\NILM_JiaXing_Final_Delivery\firmware\tests\data\steady_raw_clips\clip_017_ch4_v.bin --ibin F:\Project\NILM\Code\NILM_JiaXing_Final_Delivery\firmware\tests\data\steady_raw_clips\clip_017_ch4_i.bin --model multiload --iters 2000
+[cwd] F:\Project\NILM\Code\NILM_JiaXing_Final_Delivery
+[rc] 0  [elapsed_s] 1.788
+[stdout]
+{"model":"steady_multiload_compact","n":6400,"iters":2000,"total_cpu_ms":1377.000000,"avg_us":688.500000,"top1":"洗衣机","score":-0.196468025,"acc":-392.936051}
+
+==============================================================================
+$ F:\Project\NILM\Code\NILM_JiaXing_Final_Delivery\firmware\build\nilm_cli.exe bench-steady --vbin F:\Project\NILM\Code\NILM_JiaXing_Final_Delivery\firmware\tests\data\steady_raw_clips\clip_017_ch4_v.bin --ibin F:\Project\NILM\Code\NILM_JiaXing_Final_Delivery\firmware\tests\data\steady_raw_clips\clip_017_ch4_i.bin --model all21 --iters 2000
+[cwd] F:\Project\NILM\Code\NILM_JiaXing_Final_Delivery
+[rc] 0  [elapsed_s] 1.973
+[stdout]
+{"model":"steady_all21_compact","n":6400,"iters":2000,"total_cpu_ms":1453.000000,"avg_us":726.500000,"top1":"洗衣机","score":-0.0296698157,"acc":-59.3396313}
+
+==============================================================================
+$ F:\Project\NILM\Code\NILM_JiaXing_Final_Delivery\firmware\build\nilm_cli.exe bench-events --series1hz F:\Project\NILM\Code\NILM_JiaXing_Final_Delivery\firmware\tests\data\events\PM_1127_A_1hz.csv --series5hz F:\Project\NILM\Code\NILM_JiaXing_Final_Delivery\firmware\tests\data\events\PM_1127_A_5hz.csv --mode vote3 --iters 10
+[cwd] F:\Project\NILM\Code\NILM_JiaXing_Final_Delivery
+[rc] 0  [elapsed_s] 1.327
+[stdout]
+{"mode":"vote3","n1":1824,"n5":9120,"iters":10,"n_events":46,"total_cpu_ms":430.000000,"avg_ms":43.000000,"overflow":0}
+
+==============================================================================
+$ F:\Project\NILM\Code\NILM_JiaXing_Final_Delivery\firmware\build\nilm_cli.exe bench-events --series1hz F:\Project\NILM\Code\NILM_JiaXing_Final_Delivery\firmware\tests\data\events\PM_1127_B_1hz.csv --series5hz F:\Project\NILM\Code\NILM_JiaXing_Final_Delivery\firmware\tests\data\events\PM_1127_B_5hz.csv --mode vote3 --iters 10
+[cwd] F:\Project\NILM\Code\NILM_JiaXing_Final_Delivery
+[rc] 0  [elapsed_s] 0.405
+[stdout]
+{"mode":"vote3","n1":1790,"n5":8952,"iters":10,"n_events":81,"total_cpu_ms":311.000000,"avg_ms":31.100000,"overflow":0}
+
+==============================================================================
+SUMMARY C steady median=799.25 us/sample (old dynamic 14.0 ms) speedup~17.5x | Python feature 16.78 -> 12.57 ms/clip(27d) | C events vote3 avg=37.05 ms
+[{"model": "steady_multiload_compact", "n": 6400, "iters": 2000, "total_cpu_ms": 1418.0, "avg_us": 709.0, "top1": "LED照明", "score": -0.872073293, "acc": -1744.14659, "clip_stem": "clip_001_ch3", "true_class": "LED照明", "wall_ms": 1598.53, "wall_avg_us": 799.26}, {"model": "steady_all21_compact", "n": 6400, "iters": 2000, "total_cpu_ms": 1744.0, "avg_us": 872.0, "top1": "LED照明", "score": -0.265075326, "acc": -530.150652, "clip_stem": "clip_001_ch3", "true_class": "LED照明", "wall_ms": 2310.78, "wall_avg_us": 1155.39}, {"model": "steady_multiload_compact", "n": 6400, "iters": 2000, "total_cpu_ms": 1977.0, "avg_us": 988.5, "top1": "LED照明", "score": -2.41185451, "acc": -4823.70901, "clip_stem": "clip_039_ch5", "true_class": "空调", "wall_ms": 2606.57, "wall_avg_us": 1303.29}, {"model": "steady_all21_compact", "n": 6400, "iters": 2000, "total_cpu_ms": 2339.0, "avg_us": 1169.5, "top1": "空调", "score": -1.00632739, "acc": -2012.65478, "clip_stem": "clip_039_ch5", "true_class": "空调", "wall_ms": 2652.12, "wall_avg_us": 1326.06}, {"model": "steady_multiload_compact", "n": 6400, "iters": 2000, "total_cpu_ms": 1377.0, "avg_us": 688.5, "top1": "洗衣机", "score": -0.196468025, "acc": -392.936051, "clip_stem": "clip_017_ch4", "true_class": "洗衣机", "wall_ms": 1787.96, "wall_avg_us": 893.98}, {"model": "steady_all21_compact", "n": 6400, "iters": 2000, "total_cpu_ms": 1453.0, "avg_us": 726.5, "top1": "洗衣机", "score": -0.0296698157, "acc": -59.3396313, "clip_stem": "clip_017_ch4", "true_class": "洗衣机", "wall_ms": 1972.89, "wall_avg_us": 986.45}, {"mode": "vote3", "n1": 1824, "n5": 9120, "iters": 10, "n_events": 46, "total_cpu_ms": 430.0, "avg_ms": 43.0, "overflow": 0, "session": "PM_1127_A", "wall_ms": 1326.83}, {"mode": "vote3", "n1": 1790, "n5": 8952, "iters": 10, "n_events": 81, "total_cpu_ms": 311.0, "avg_ms": 31.1, "overflow": 0, "session": "PM_1127_B", "wall_ms": 404.73}, {"old_python_104": {"clips": 58, "best_total_s": 0.9732, "avg_ms_per_clip": 16.78}, "new_python_21": {"clips": 58, "best

@@ -1,0 +1,6 @@
+﻿[1] 载入多负载稳态特征: n=1143, classes=11, sessions=['AM', 'PM_batch1', 'PM_batch2']
+[2] 留出 AM        : 入库前全样本 35.27% (闭集 100.00%; 开放集 AUROC 0.966, 未知拒识 82.4%) -> 2窗/类 acc 89.65% (±3.40%, 新增 15 窗, 测试 467 窗)
+[2] 留出 PM_batch1 : 入库前全样本 52.98% (闭集 99.71%; 开放集 AUROC 0.945, 未知拒识 93.2%) -> 2窗/类 acc 99.02% (±0.15%, 新增 12 窗, 测试 643 窗)
+[3] 汇总: n=0 加权 45.47% | n=2 加权 95.08% | n=5 加权 97.64%
+[4] 验证目标 95.17%: actual=0.9508 passed=True
+[5] 输出: F:\Project\NILM\Code\NILM_JiaXing_Final_Delivery\outputs\metrics\open_set_enroll.json | F:\Project\NILM\Code\NILM_JiaXing_Final_Delivery\outputs\metrics\open_set_enroll_detail.csv

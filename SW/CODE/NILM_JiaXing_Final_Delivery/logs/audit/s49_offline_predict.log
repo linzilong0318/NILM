@@ -1,0 +1,11 @@
+﻿[offline] models: ['steady_all21', 'steady_multiload'] (+ phase20 guard for steady_multiload, thr=-0.3421)
+[offline] input: F:\Project\NILM\Code\NILM_JiaXing_Final_Delivery\data\raw_format\clips  文件数=58
+[offline] windows=58 -> F:\Project\NILM\Code\NILM_JiaXing_Final_Delivery\outputs\offline_predict\predictions.csv
+  steady_all21: overall top1=0.9828 accept_rate=1.0 accepted_acc=0.9828
+    all21_test     n= 42 top1=0.9762 accept_rate=1.0 accepted_acc=0.9762
+    multiload_test n= 16 top1=1.0 accept_rate=1.0 accepted_acc=1.0
+  steady_multiload: overall top1=0.569 accept_rate=0.4655 accepted_acc=1.0
+    all21_test     n= 42 top1=0.4048 accept_rate=0.2857 accepted_acc=1.0
+    multiload_test n= 16 top1=1.0 accept_rate=0.9375 accepted_acc=1.0
+    multiload_scope: {'in_scope_n': 38, 'in_scope_accept_acc': 0.7105, 'out_of_scope_n': 20, 'out_of_scope_reject_rate': 1.0}
+[offline] summary -> F:\Project\NILM\Code\NILM_JiaXing_Final_Delivery\outputs\offline_predict\summary.json  elapsed=1.1 s

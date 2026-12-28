@@ -1,0 +1,25 @@
+[2026-12-28 14:16:46] ================================================================================
+[2026-12-28 14:16:46] NILM 静态边端 C 算法 SIL 测试（27维特征 + 16维分类 + 20维相位守门）与工程化前后性能验证
+[2026-12-28 14:16:46] package=F:\Project\NILM\Code\NILM_JiaXing_Final_Delivery
+[2026-12-28 14:16:46] python=3.12.14 platform=Windows-11-10.0.26300-SP0
+[2026-12-28 14:16:46] limits: RAM=100kB, FLASH=400kB, no dynamic memory (static BSS only)
+[2026-12-28 14:16:46] ================================================================================
+[2026-12-28 14:16:58] STAGE build: PASS | cmd=mingw32-make.EXE clean all footprint rc=0 gcc=gcc (x86_64-posix-seh-rev0, Built by MinGW-W64 project) 8.1.0 | elapsed=12.147s
+[2026-12-28 14:17:12] STAGE vectors: PASS | rc=0 manifest=ok | elapsed=13.783s
+[2026-12-28 14:17:13] STAGE unit: PASS | cases=32 pass=32 fail=0 SUMMARY|total=32|pass=32|fail=0 | elapsed=0.776s
+[2026-12-28 14:17:18] STAGE feature: PASS | clips=58 dims=27 points=1566 fail_points=0 max_abs_err=1.184e-07 worst_feature=form_i tol=abs 0.0001+rel 0.0001 | elapsed=5.007s
+[2026-12-28 14:17:30] STAGE pred_clips: PASS | pairs=116 fail=0 all21_test top1=1.0 multiload_test top1=1.0 out_scope_reject=1.0 max_score_diff=5.10e-07 cpu_ms median=0.00 | elapsed=11.902s
+[pred_split] all21: n=320 dim=27 c_acc=0.9969 py_acc=0.9969 base_accept=1.0 accept=1.0 acc_acc=0.9969 top1_agree=1.0 dec_agree=1.0 fail=0
+[pred_split] multiload: n=188 dim=27 c_acc=1.0 py_acc=1.0 base_accept=0.9628 accept=0.9521 acc_acc=1.0 top1_agree=1.0 dec_agree=1.0 fail=0
+[2026-12-28 14:17:31] STAGE pred_split: PASS | all21 n=320 top1=0.9969 accept=1.0 agree=1.0; multiload n=188 top1=1.0 accept=0.9521 acc_acc=1.0 agree=1.0 | elapsed=0.779s
+[2026-12-28 14:17:34] STAGE events: PASS | cases=10 parity_fail=0 metric_mismatch=0 std vote2 P=0.9542 R=0.969 FDR=0.0458 | vote3 P=0.9685 R=0.9535 FDR=0.0315 targets_met=True event_opt_match=True | elapsed=2.598s
+[2026-12-28 14:17:36] STAGE edge: PASS | checks=25 fail=0 | elapsed=2.260s
+[2026-12-28 14:17:37] STAGE resources: PASS | ctx=82736B(80.80kB) staticRAM=85.36kB +stack8kB=93.36kB/100kB | flash_upper=238.68kB/400kB (objdump_load=234.45kB) | no_malloc=True | elapsed=0.854s
+[2026-12-28 14:17:55] STAGE target_mcu: PASS | gcc=arm-none-eabi-gcc.exe (GNU Tools for STM32 12.3.rel1.20240612-1315) 12.3.1 20230626 | Flash=236968B (231.41kB) | RAM(incl. 8KB stack)=91032B (88.90kB) | budget_400k100k_fits=True full_512k144k_fits=True | elapsed=18.405s
+[2026-12-28 14:18:16] STAGE benchmark: PASS | C steady median=799.25 us/sample (old dynamic 14.0 ms) speedup~17.5x | Python feature 16.78 -> 12.57 ms/clip(27d) | C events vote3 avg=37.05 ms | elapsed=20.202s
+[2026-12-28 14:18:16] ================================================================================
+[2026-12-28 14:18:16] SIL VERDICT: PASS  elapsed=89.46s
+[2026-12-28 14:18:16] criteria: {"build_strict_ok": true, "unit_tests_ok": true, "phase27_feature_parity_ok": true, "raw_clip_prediction_ok": true, "test_split_prediction_ok": true, "event_detection_ok": true, "edge_cases_ok": true, "resource_limits_ok": true, "target_mcu_build_ok": true, "benchmark_ok": true}
+[2026-12-28 14:18:16] summary -> F:\Project\NILM\Code\NILM_JiaXing_Final_Delivery\firmware\sil\results\sil_summary.json
+
+SIL PASS: 10/10 criteria passed

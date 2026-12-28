@@ -1,0 +1,379 @@
+{
+ "generated_by": "scripts/s43_unseen_analysis.py",
+ "n_multi_windows": 1143,
+ "n_multi_classes": 11,
+ "sessions": [
+  "AM",
+  "PM_batch1",
+  "PM_batch2"
+ ],
+ "per_session": {
+  "AM": {
+   "n_windows": 482,
+   "n_classes": 8,
+   "n_groups": 45,
+   "class_counts": {
+    "洗衣机": 173,
+    "LED照明": 117,
+    "电饭煲": 78,
+    "电取暖器": 40,
+    "抽油烟机": 33,
+    "吸尘器": 20,
+    "电视": 20,
+    "电风扇": 1
+   },
+   "class_groups": {
+    "LED照明": 22,
+    "吸尘器": 1,
+    "抽油烟机": 3,
+    "洗衣机": 10,
+    "电取暖器": 2,
+    "电视": 1,
+    "电风扇": 1,
+    "电饭煲": 5
+   },
+   "n_seen": 170,
+   "n_unseen": 312,
+   "unseen_frac": 0.6473,
+   "unseen_classes": [
+    "洗衣机",
+    "电饭煲",
+    "电取暖器",
+    "吸尘器",
+    "电风扇"
+   ],
+   "unseen_class_windows": {
+    "洗衣机": 173,
+    "电饭煲": 78,
+    "电取暖器": 40,
+    "吸尘器": 20,
+    "电风扇": 1
+   },
+   "seen_classes": [
+    "LED照明",
+    "抽油烟机",
+    "电视"
+   ],
+   "acc_from_sm_split": 0.3527,
+   "closed_set_acc_from_sm_split": 1.0
+  },
+  "PM_batch1": {
+   "n_windows": 655,
+   "n_classes": 6,
+   "n_groups": 50,
+   "class_counts": {
+    "空调": 192,
+    "电视": 120,
+    "LED照明": 116,
+    "抽油烟机": 112,
+    "冰箱": 95,
+    "吹风机": 20
+   },
+   "class_groups": {
+    "LED照明": 20,
+    "冰箱": 7,
+    "空调": 10,
+    "吹风机": 1,
+    "抽油烟机": 6,
+    "电视": 6
+   },
+   "n_seen": 348,
+   "n_unseen": 307,
+   "unseen_frac": 0.4687,
+   "unseen_classes": [
+    "空调",
+    "冰箱",
+    "吹风机"
+   ],
+   "unseen_class_windows": {
+    "空调": 192,
+    "冰箱": 95,
+    "吹风机": 20
+   },
+   "seen_classes": [
+    "LED照明",
+    "抽油烟机",
+    "电视"
+   ],
+   "acc_from_sm_split": 0.5298,
+   "closed_set_acc_from_sm_split": 0.9971
+  },
+  "PM_batch2": {
+   "n_windows": 6,
+   "n_classes": 1,
+   "n_groups": 1,
+   "class_counts": {
+    "LED照明": 6
+   },
+   "class_groups": {
+    "LED照明": 1
+   },
+   "n_seen": 6,
+   "n_unseen": 0,
+   "unseen_frac": 0.0,
+   "unseen_classes": [],
+   "unseen_class_windows": {},
+   "seen_classes": [
+    "LED照明"
+   ],
+   "acc_from_sm_split": 1.0,
+   "closed_set_acc_from_sm_split": 1.0
+  }
+ },
+ "overall": {
+  "n_seen": 524,
+  "n_unseen": 619,
+  "unseen_frac": 0.5416,
+  "seen_frac": 0.4584,
+  "acc_micro": 0.4576,
+  "closed_set_acc": 0.9981,
+  "decomposition": "acc_micro = seen_frac * closed_set_acc + unseen_frac * 0 = 0.4584 * 0.9981 = 0.4576",
+  "top_unseen_contributions": [
+   {
+    "class": "空调",
+    "windows": 192,
+    "share_of_unseen": 0.3102
+   },
+   {
+    "class": "洗衣机",
+    "windows": 173,
+    "share_of_unseen": 0.2795
+   },
+   {
+    "class": "冰箱",
+    "windows": 95,
+    "share_of_unseen": 0.1535
+   },
+   {
+    "class": "电饭煲",
+    "windows": 78,
+    "share_of_unseen": 0.126
+   },
+   {
+    "class": "电取暖器",
+    "windows": 40,
+    "share_of_unseen": 0.0646
+   },
+   {
+    "class": "吸尘器",
+    "windows": 20,
+    "share_of_unseen": 0.0323
+   },
+   {
+    "class": "吹风机",
+    "windows": 20,
+    "share_of_unseen": 0.0323
+   },
+   {
+    "class": "电风扇",
+    "windows": 1,
+    "share_of_unseen": 0.0016
+   }
+  ],
+  "top3_share_of_unseen": 0.7431,
+  "n_classes_only_one_session": 8,
+  "classes_only_one_session": [
+   "冰箱",
+   "吸尘器",
+   "吹风机",
+   "洗衣机",
+   "电取暖器",
+   "电风扇",
+   "电饭煲",
+   "空调"
+  ],
+  "n_classes_two_sessions": 2,
+  "classes_two_sessions": [
+   "抽油烟机",
+   "电视"
+  ],
+  "n_classes_all_sessions": 1,
+  "classes_all_sessions": [
+   "LED照明"
+  ],
+  "class_session_count": {
+   "LED照明": 3,
+   "冰箱": 1,
+   "吸尘器": 1,
+   "吹风机": 1,
+   "抽油烟机": 2,
+   "洗衣机": 1,
+   "电取暖器": 1,
+   "电视": 2,
+   "电风扇": 1,
+   "电饭煲": 1,
+   "空调": 1
+  },
+  "overlap": {
+   "AM|PM_batch1": {
+    "n_common_classes": 3,
+    "common_classes": [
+     "LED照明",
+     "抽油烟机",
+     "电视"
+    ],
+    "jaccard": 0.2727,
+    "shared_windows_in_PM_batch1": 348
+   },
+   "AM|PM_batch2": {
+    "n_common_classes": 1,
+    "common_classes": [
+     "LED照明"
+    ],
+    "jaccard": 0.125,
+    "shared_windows_in_PM_batch2": 6
+   },
+   "PM_batch1|PM_batch2": {
+    "n_common_classes": 1,
+    "common_classes": [
+     "LED照明"
+    ],
+    "jaccard": 0.1667,
+    "shared_windows_in_PM_batch2": 6
+   }
+  }
+ },
+ "enrollment_from_synth_validation": {
+  "0": {
+   "acc_weighted": 0.4547,
+   "n_test_total": 1137,
+   "n_added_total": 0,
+   "per_session": {
+    "AM": {
+     "acc": 0.35269709543568467,
+     "acc_std": 0.0,
+     "n_added": 0,
+     "n_test": 482
+    },
+    "PM_batch1": {
+     "acc": 0.5297709923664122,
+     "acc_std": 0.0,
+     "n_added": 0,
+     "n_test": 655
+    }
+   }
+  },
+  "1": {
+   "acc_weighted": 0.8272,
+   "n_test_total": 1123,
+   "n_added_total": 14,
+   "per_session": {
+    "AM": {
+     "acc": 0.6933895921237694,
+     "acc_std": 0.016994438781426965,
+     "n_added": 8,
+     "n_test": 474
+    },
+    "PM_batch1": {
+     "acc": 0.9250128402670775,
+     "acc_std": 0.07118280899463961,
+     "n_added": 6,
+     "n_test": 649
+    }
+   }
+  },
+  "2": {
+   "acc_weighted": 0.9517,
+   "n_test_total": 1110,
+   "n_added_total": 27,
+   "per_session": {
+    "AM": {
+     "acc": 0.8986438258386866,
+     "acc_std": 0.035156631994360484,
+     "n_added": 15,
+     "n_test": 467
+    },
+    "PM_batch1": {
+     "acc": 0.9901503369621566,
+     "acc_std": 0.0014662660055708438,
+     "n_added": 12,
+     "n_test": 643
+    }
+   }
+  },
+  "3": {
+   "acc_weighted": 0.9474,
+   "n_test_total": 1097,
+   "n_added_total": 40,
+   "per_session": {
+    "AM": {
+     "acc": 0.8840579710144928,
+     "acc_std": 0.07472557087824207,
+     "n_added": 22,
+     "n_test": 460
+    },
+    "PM_batch1": {
+     "acc": 0.9931972789115645,
+     "acc_std": 0.002668246736573914,
+     "n_added": 18,
+     "n_test": 637
+    }
+   }
+  },
+  "5": {
+   "acc_weighted": 0.9763,
+   "n_test_total": 1071,
+   "n_added_total": 66,
+   "per_session": {
+    "AM": {
+     "acc": 0.9506726457399104,
+     "acc_std": 0.040150600952356605,
+     "n_added": 36,
+     "n_test": 446
+    },
+    "PM_batch1": {
+     "acc": 0.9946666666666667,
+     "acc_std": 0.0019955506062794433,
+     "n_added": 30,
+     "n_test": 625
+    }
+   }
+  },
+  "8": {
+   "acc_weighted": 0.989,
+   "n_test_total": 1032,
+   "n_added_total": 105,
+   "per_session": {
+    "AM": {
+     "acc": 0.9803921568627452,
+     "acc_std": 0.0029346332445285925,
+     "n_added": 57,
+     "n_test": 425
+    },
+    "PM_batch1": {
+     "acc": 0.9950576606260296,
+     "acc_std": 0.0023298411241730985,
+     "n_added": 48,
+     "n_test": 607
+    }
+   }
+  },
+  "12": {
+   "acc_weighted": 0.9932,
+   "n_test_total": 980,
+   "n_added_total": 157,
+   "per_session": {
+    "AM": {
+     "acc": 0.9882451721242652,
+     "acc_std": 0.007786413514270117,
+     "n_added": 85,
+     "n_test": 397
+    },
+    "PM_batch1": {
+     "acc": 0.9965694682675815,
+     "acc_std": 0.0,
+     "n_added": 72,
+     "n_test": 583
+    }
+   }
+  }
+ },
+ "open_set_auroc_ae_recon": 0.9373,
+ "closed_set_reference": {
+  "multi_window_cv_acc": 0.9598,
+  "multi_leave_session_closed_acc": 0.9981,
+  "multi_leave_session_acc_micro": 0.4576,
+  "multi_leave_session_acc_session_mean": 0.6275,
+  "note": "session_mean 0.6275 被仅 6 窗/1 类的 PM_batch2（acc=1.0）抬高；主口径为 acc_micro"
+ }
+}

@@ -1,0 +1,128 @@
+[
+ {
+  "class": "烤箱",
+  "n_groups": 1,
+  "support": 30,
+  "f1": 0.0
+ },
+ {
+  "class": "电压力锅",
+  "n_groups": 1,
+  "support": 30,
+  "f1": 0.0
+ },
+ {
+  "class": "电风扇",
+  "n_groups": 2,
+  "support": 32,
+  "f1": 0.9677
+ },
+ {
+  "class": "烘干机",
+  "n_groups": 1,
+  "support": 35,
+  "f1": 0.0
+ },
+ {
+  "class": "电磁炉",
+  "n_groups": 1,
+  "support": 35,
+  "f1": 0.0
+ },
+ {
+  "class": "微波炉",
+  "n_groups": 1,
+  "support": 55,
+  "f1": 0.0
+ },
+ {
+  "class": "空气炸锅",
+  "n_groups": 1,
+  "support": 56,
+  "f1": 0.0
+ },
+ {
+  "class": "水泵",
+  "n_groups": 1,
+  "support": 60,
+  "f1": 0.0
+ },
+ {
+  "class": "洗碗机",
+  "n_groups": 1,
+  "support": 60,
+  "f1": 0.0
+ },
+ {
+  "class": "烧水壶",
+  "n_groups": 1,
+  "support": 60,
+  "f1": 0.0
+ },
+ {
+  "class": "跑步机",
+  "n_groups": 1,
+  "support": 60,
+  "f1": 0.0
+ },
+ {
+  "class": "吸尘器",
+  "n_groups": 2,
+  "support": 71,
+  "f1": 0.971
+ },
+ {
+  "class": "吹风机",
+  "n_groups": 2,
+  "support": 78,
+  "f1": 0.0
+ },
+ {
+  "class": "冰箱",
+  "n_groups": 7,
+  "support": 95,
+  "f1": 0.9843
+ },
+ {
+  "class": "电取暖器",
+  "n_groups": 3,
+  "support": 100,
+  "f1": 0.469
+ },
+ {
+  "class": "电饭煲",
+  "n_groups": 6,
+  "support": 138,
+  "f1": 0.2344
+ },
+ {
+  "class": "电视",
+  "n_groups": 8,
+  "support": 200,
+  "f1": 0.9544
+ },
+ {
+  "class": "抽油烟机",
+  "n_groups": 10,
+  "support": 205,
+  "f1": 0.9877
+ },
+ {
+  "class": "洗衣机",
+  "n_groups": 11,
+  "support": 233,
+  "f1": 0.8066
+ },
+ {
+  "class": "LED照明",
+  "n_groups": 49,
+  "support": 250,
+  "f1": 0.9921
+ },
+ {
+  "class": "空调",
+  "n_groups": 11,
+  "support": 250,
+  "f1": 0.771
+ }
+]

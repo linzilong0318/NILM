@@ -1,0 +1,131 @@
+{
+ "c_steady": [
+  {
+   "model": "steady_multiload_compact",
+   "n": 6400,
+   "iters": 2000,
+   "total_cpu_ms": 1418.0,
+   "avg_us": 709.0,
+   "top1": "LED照明",
+   "score": -0.872073293,
+   "acc": -1744.14659,
+   "clip_stem": "clip_001_ch3",
+   "true_class": "LED照明",
+   "wall_ms": 1598.53,
+   "wall_avg_us": 799.26
+  },
+  {
+   "model": "steady_all21_compact",
+   "n": 6400,
+   "iters": 2000,
+   "total_cpu_ms": 1744.0,
+   "avg_us": 872.0,
+   "top1": "LED照明",
+   "score": -0.265075326,
+   "acc": -530.150652,
+   "clip_stem": "clip_001_ch3",
+   "true_class": "LED照明",
+   "wall_ms": 2310.78,
+   "wall_avg_us": 1155.39
+  },
+  {
+   "model": "steady_multiload_compact",
+   "n": 6400,
+   "iters": 2000,
+   "total_cpu_ms": 1977.0,
+   "avg_us": 988.5,
+   "top1": "LED照明",
+   "score": -2.41185451,
+   "acc": -4823.70901,
+   "clip_stem": "clip_039_ch5",
+   "true_class": "空调",
+   "wall_ms": 2606.57,
+   "wall_avg_us": 1303.29
+  },
+  {
+   "model": "steady_all21_compact",
+   "n": 6400,
+   "iters": 2000,
+   "total_cpu_ms": 2339.0,
+   "avg_us": 1169.5,
+   "top1": "空调",
+   "score": -1.00632739,
+   "acc": -2012.65478,
+   "clip_stem": "clip_039_ch5",
+   "true_class": "空调",
+   "wall_ms": 2652.12,
+   "wall_avg_us": 1326.06
+  },
+  {
+   "model": "steady_multiload_compact",
+   "n": 6400,
+   "iters": 2000,
+   "total_cpu_ms": 1377.0,
+   "avg_us": 688.5,
+   "top1": "洗衣机",
+   "score": -0.196468025,
+   "acc": -392.936051,
+   "clip_stem": "clip_017_ch4",
+   "true_class": "洗衣机",
+   "wall_ms": 1787.96,
+   "wall_avg_us": 893.98
+  },
+  {
+   "model": "steady_all21_compact",
+   "n": 6400,
+   "iters": 2000,
+   "total_cpu_ms": 1453.0,
+   "avg_us": 726.5,
+   "top1": "洗衣机",
+   "score": -0.0296698157,
+   "acc": -59.3396313,
+   "clip_stem": "clip_017_ch4",
+   "true_class": "洗衣机",
+   "wall_ms": 1972.89,
+   "wall_avg_us": 986.45
+  }
+ ],
+ "c_events": [
+  {
+   "mode": "vote3",
+   "n1": 1824,
+   "n5": 9120,
+   "iters": 10,
+   "n_events": 46,
+   "total_cpu_ms": 430.0,
+   "avg_ms": 43.0,
+   "overflow": 0,
+   "session": "PM_1127_A",
+   "wall_ms": 1326.83
+  },
+  {
+   "mode": "vote3",
+   "n1": 1790,
+   "n5": 8952,
+   "iters": 10,
+   "n_events": 81,
+   "total_cpu_ms": 311.0,
+   "avg_ms": 31.1,
+   "overflow": 0,
+   "session": "PM_1127_B",
+   "wall_ms": 404.73
+  }
+ ],
+ "python_features": {
+  "old_python_104": {
+   "clips": 58,
+   "best_total_s": 0.9732,
+   "avg_ms_per_clip": 16.78
+  },
+  "new_python_21": {
+   "clips": 58,
+   "best_total_s": 0.8893,
+   "avg_ms_per_clip": 15.334
+  },
+  "new_python_27": {
+   "clips": 58,
+   "best_total_s": 0.7289,
+   "avg_ms_per_clip": 12.567
+  }
+ }
+}

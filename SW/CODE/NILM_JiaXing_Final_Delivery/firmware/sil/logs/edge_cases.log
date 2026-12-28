@@ -1,0 +1,27 @@
+edge cases @ 2026-12-28 14:17:34
+[features] edge_zero: finite=True n_feat=27 qual=True
+[analyze_all21] edge_zero: decision=REJECT base_acc=False guard_en=False guard_acc=False score=-9.9926929473877 guard_score=0 probsum=1.000000
+[analyze_multiload] edge_zero: decision=REJECT base_acc=False guard_en=True guard_acc=False score=-13.0571889877319 guard_score=-13.749400138855 probsum=1.000000
+[features] edge_dc: finite=True n_feat=27 qual=True
+[analyze_all21] edge_dc: decision=REJECT base_acc=False guard_en=False guard_acc=False score=-2012158.875 guard_score=0 probsum=1.000000
+[analyze_multiload] edge_dc: decision=REJECT base_acc=False guard_en=True guard_acc=False score=-11.4667367935181 guard_score=-2122370.25 probsum=1.000000
+[features] edge_sine_inphase: finite=True n_feat=27 qual=True
+[analyze_all21] edge_sine_inphase: decision=REJECT base_acc=False guard_en=False guard_acc=False score=-3.2061288356781 guard_score=0 probsum=1.000000
+[analyze_multiload] edge_sine_inphase: decision=REJECT base_acc=True guard_en=True guard_acc=False score=-0.216364502906799 guard_score=-2.48438835144043 probsum=1.000000
+[features] edge_sine_quad: finite=True n_feat=27 qual=True
+[analyze_all21] edge_sine_quad: decision=REJECT base_acc=False guard_en=False guard_acc=False score=-1.7661018371582 guard_score=0 probsum=1.000000
+[analyze_multiload] edge_sine_quad: decision=REJECT base_acc=False guard_en=True guard_acc=False score=-3.34172224998474 guard_score=-3.81749868392944 probsum=1.000000
+[features] edge_harm3: finite=True n_feat=27 qual=True
+[analyze_all21] edge_harm3: decision=ACCEPT:吸尘器 base_acc=True guard_en=False guard_acc=False score=-0.691615045070648 guard_score=0 probsum=1.000000
+[analyze_multiload] edge_harm3: decision=REJECT base_acc=False guard_en=True guard_acc=False score=-0.487596094608307 guard_score=-2.31514525413513 probsum=1.000000
+[features] edge_short: finite=True n_feat=27 qual=True
+[analyze_all21] edge_short: decision=REJECT base_acc=False guard_en=False guard_acc=False score=-4.65496492385864 guard_score=0 probsum=1.000000
+[analyze_multiload] edge_short: decision=REJECT base_acc=False guard_en=True guard_acc=False score=-3.11703968048096 guard_score=-3.50997066497803 probsum=1.000000
+[features] edge_noise: finite=True n_feat=27 qual=True
+[analyze_all21] edge_noise: decision=REJECT base_acc=False guard_en=False guard_acc=False score=-12.5911951065063 guard_score=0 probsum=1.000000
+[analyze_multiload] edge_noise: decision=REJECT base_acc=False guard_en=True guard_acc=False score=-12.620774269104 guard_score=-13.2066583633423 probsum=1.000000
+[cli_negative] neg_missing_bin: rc=2 expected=2
+[cli_negative] neg_bad_model: rc=2 expected=2
+[cli_negative] neg_bad_mode: rc=2 expected=2
+[cli_negative] neg_missing_args: rc=2 expected=2
+SUMMARY checks=25 fail=0

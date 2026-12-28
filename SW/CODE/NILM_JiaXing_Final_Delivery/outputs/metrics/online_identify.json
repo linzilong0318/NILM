@@ -1,0 +1,282 @@
+{
+ "n_events": 111,
+ "delays": [
+  0.5,
+  2.0,
+  5.0
+ ],
+ "results": {
+  "D=0.5s": {
+   "accuracy": 0.1081,
+   "macro_f1": 0.0911,
+   "n": 111,
+   "n_classes": 22
+  },
+  "D=2.0s": {
+   "accuracy": 0.1171,
+   "macro_f1": 0.1022,
+   "n": 111,
+   "n_classes": 22
+  },
+  "D=5.0s": {
+   "accuracy": 0.1081,
+   "macro_f1": 0.0915,
+   "n": 111,
+   "n_classes": 22
+  }
+ },
+ "per_session": {
+  "D=0.5s": {
+   "AM_1127_super": {
+    "n": 22,
+    "acc": 0.091
+   },
+   "PM_1126_batch1": {
+    "n": 21,
+    "acc": 0.19
+   },
+   "PM_1126_batch2": {
+    "n": 18,
+    "acc": 0.056
+   },
+   "PM_1127_A": {
+    "n": 27,
+    "acc": 0.148
+   },
+   "PM_1127_B": {
+    "n": 23,
+    "acc": 0.043
+   }
+  },
+  "D=2.0s": {
+   "AM_1127_super": {
+    "n": 22,
+    "acc": 0.091
+   },
+   "PM_1126_batch1": {
+    "n": 21,
+    "acc": 0.238
+   },
+   "PM_1126_batch2": {
+    "n": 18,
+    "acc": 0.0
+   },
+   "PM_1127_A": {
+    "n": 27,
+    "acc": 0.185
+   },
+   "PM_1127_B": {
+    "n": 23,
+    "acc": 0.043
+   }
+  },
+  "D=5.0s": {
+   "AM_1127_super": {
+    "n": 22,
+    "acc": 0.091
+   },
+   "PM_1126_batch1": {
+    "n": 21,
+    "acc": 0.238
+   },
+   "PM_1126_batch2": {
+    "n": 18,
+    "acc": 0.0
+   },
+   "PM_1127_A": {
+    "n": 27,
+    "acc": 0.148
+   },
+   "PM_1127_B": {
+    "n": 23,
+    "acc": 0.043
+   }
+  }
+ },
+ "light_features": {
+  "n_events": 574,
+  "n_dims": 20,
+  "n_classes": 22,
+  "n_single": 461,
+  "n_multi": 113,
+  "accuracy_single_insample_cv": 0.8785,
+  "accuracy_multi_cross": 0.1327,
+  "macro_f1_multi_cross": 0.0879,
+  "accuracy_multi_dp_baseline": 0.4248,
+  "ms_per_event": 0.437,
+  "per_class_multi": {
+   "LED照明": {
+    "n_multi": 15,
+    "acc_multi": 0.467
+   },
+   "PD20": {
+    "n_multi": 3,
+    "acc_multi": 0.0
+   },
+   "台式机": {
+    "n_multi": 6,
+    "acc_multi": 0.0
+   },
+   "吸尘器": {
+    "n_multi": 7,
+    "acc_multi": 0.0
+   },
+   "吹风机": {
+    "n_multi": 5,
+    "acc_multi": 0.0
+   },
+   "微波炉": {
+    "n_multi": 3,
+    "acc_multi": 0.0
+   },
+   "抽油烟机": {
+    "n_multi": 6,
+    "acc_multi": 0.0
+   },
+   "水泵": {
+    "n_multi": 5,
+    "acc_multi": 0.0
+   },
+   "洗碗机": {
+    "n_multi": 3,
+    "acc_multi": 0.0
+   },
+   "洗衣机": {
+    "n_multi": 2,
+    "acc_multi": 0.5
+   },
+   "烘干机": {
+    "n_multi": 4,
+    "acc_multi": 0.0
+   },
+   "烤箱": {
+    "n_multi": 6,
+    "acc_multi": 0.167
+   },
+   "烧水壶": {
+    "n_multi": 4,
+    "acc_multi": 0.25
+   },
+   "电压力锅": {
+    "n_multi": 5,
+    "acc_multi": 0.0
+   },
+   "电取暖器": {
+    "n_multi": 3,
+    "acc_multi": 0.333
+   },
+   "电磁炉": {
+    "n_multi": 6,
+    "acc_multi": 0.333
+   },
+   "电视": {
+    "n_multi": 10,
+    "acc_multi": 0.0
+   },
+   "电风扇": {
+    "n_multi": 5,
+    "acc_multi": 0.0
+   },
+   "电饭煲": {
+    "n_multi": 5,
+    "acc_multi": 0.2
+   },
+   "空气炸锅": {
+    "n_multi": 3,
+    "acc_multi": 0.0
+   },
+   "跑步机": {
+    "n_multi": 7,
+    "acc_multi": 0.143
+   }
+  },
+  "note": "特征只用事件后 0.5 s 内的 v/i（因果，20 维）；主协议=单负载训练→多负载测试；上限=单负载片段内按片段分组 5 折；基线=仅按 |ΔP| 最近邻额定功率匹配"
+ },
+ "energy": {
+  "share_tv": 0.9427,
+  "class_energy_rel_err_med_pct": 317.1,
+  "classes": {
+   "LED照明": {
+    "true_wh": 92.0,
+    "pred_wh": 367.6
+   },
+   "PD20": {
+    "true_wh": 2.4,
+    "pred_wh": 0.0
+   },
+   "台式机": {
+    "true_wh": 6.7,
+    "pred_wh": 809.5
+   },
+   "吸尘器": {
+    "true_wh": 107.0,
+    "pred_wh": 789.0
+   },
+   "吹风机": {
+    "true_wh": 35872.7,
+    "pred_wh": 634.6
+   },
+   "微波炉": {
+    "true_wh": 0.0,
+    "pred_wh": 107.9
+   },
+   "抽油烟机": {
+    "true_wh": 124.9,
+    "pred_wh": 51.7
+   },
+   "水泵": {
+    "true_wh": 259.8,
+    "pred_wh": 584.5
+   },
+   "洗碗机": {
+    "true_wh": 591.5,
+    "pred_wh": 43.2
+   },
+   "烘干机": {
+    "true_wh": 95.1,
+    "pred_wh": 649.8
+   },
+   "烤箱": {
+    "true_wh": 125.5,
+    "pred_wh": 1815.4
+   },
+   "烧水壶": {
+    "true_wh": 58.5,
+    "pred_wh": 20815.3
+   },
+   "电压力锅": {
+    "true_wh": 21804.2,
+    "pred_wh": 12006.2
+   },
+   "电取暖器": {
+    "true_wh": 294.4,
+    "pred_wh": 0.0
+   },
+   "电磁炉": {
+    "true_wh": 2117.5,
+    "pred_wh": 982.9
+   },
+   "电视": {
+    "true_wh": 14.5,
+    "pred_wh": 60.4
+   },
+   "电风扇": {
+    "true_wh": 6.2,
+    "pred_wh": 83.4
+   },
+   "电饭煲": {
+    "true_wh": 464.8,
+    "pred_wh": 13177.2
+   },
+   "空气炸锅": {
+    "true_wh": 1853.0,
+    "pred_wh": 36208.3
+   },
+   "跑步机": {
+    "true_wh": 19.4,
+    "pred_wh": 1047.4
+   }
+  },
+  "note": "同一批已标注事件、同一电量累计公式，仅把真值类换成在线预测类，衡量归因误差对电量的影响"
+ }
+}

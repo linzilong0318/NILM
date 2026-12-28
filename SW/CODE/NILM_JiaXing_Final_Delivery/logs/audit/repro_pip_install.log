@@ -1,0 +1,47 @@
+﻿Looking in indexes: https://pypi.tuna.tsinghua.edu.cn/simple
+Collecting filelock==4.7.0 (from -r F:\Project\NILM\Code\NILM_JiaXing_Final_Delivery\requirements-lock.txt (line 3))
+  Using cached https://pypi.tuna.tsinghua.edu.cn/packages/98/67/9a25620cfe8714d1cbc824dfa137726f51c3f96907d03481d59dc4b9a826/filelock-4.7.0-py3-none-any.whl (250 kB)
+Collecting fsspec==2026.9.0 (from -r F:\Project\NILM\Code\NILM_JiaXing_Final_Delivery\requirements-lock.txt (line 4))
+  Using cached https://pypi.tuna.tsinghua.edu.cn/packages/6c/c0/a98505f18594f1bce828bb159cec0fcf9860562f1a2c85913409fc8f3d9e/fsspec-2026.9.0-py3-none-any.whl (221 kB)
+Collecting Jinja2==3.1.6 (from -r F:\Project\NILM\Code\NILM_JiaXing_Final_Delivery\requirements-lock.txt (line 5))
+  Using cached https://pypi.tuna.tsinghua.edu.cn/packages/62/a1/3d680cbfd5f4b8f15abc1d571870c5fc3e594bb582bc3b64ea099db13e56/jinja2-3.1.6-py3-none-any.whl (134 kB)
+Collecting lxml==6.2.1 (from -r F:\Project\NILM\Code\NILM_JiaXing_Final_Delivery\requirements-lock.txt (line 6))
+  Using cached https://pypi.tuna.tsinghua.edu.cn/packages/37/bd/822783f1e397ccb35974250e765e7cb9b727ca0716a35b82c4be47cb9239/lxml-6.2.1-cp312-cp312-win_amd64.whl (4.1 MB)
+Collecting MarkupSafe==3.0.4 (from -r F:\Project\NILM\Code\NILM_JiaXing_Final_Delivery\requirements-lock.txt (line 7))
+  Using cached https://pypi.tuna.tsinghua.edu.cn/packages/3f/bf/62495e180b7000aaf30000fff849e933f74264638057176cf46852500adc/markupsafe-3.0.4-cp312-cp312-win_amd64.whl (14 kB)
+Collecting mpmath==1.3.0 (from -r F:\Project\NILM\Code\NILM_JiaXing_Final_Delivery\requirements-lock.txt (line 8))
+  Using cached https://pypi.tuna.tsinghua.edu.cn/packages/43/e3/7d92a15f894aa0c9c4b49b8ee9ac9850d6e63b03c9c32c0367a13ae62209/mpmath-1.3.0-py3-none-any.whl (536 kB)
+Collecting networkx==3.7 (from -r F:\Project\NILM\Code\NILM_JiaXing_Final_Delivery\requirements-lock.txt (line 9))
+  Using cached https://pypi.tuna.tsinghua.edu.cn/packages/7e/cd/fe58041e9011f307c490e3e17dd48cc516448f7c698a3f2d9d9d65d7e6a8/networkx-3.7-py3-none-any.whl (2.1 MB)
+Collecting numpy==2.3.5 (from -r F:\Project\NILM\Code\NILM_JiaXing_Final_Delivery\requirements-lock.txt (line 10))
+  Using cached https://pypi.tuna.tsinghua.edu.cn/packages/2d/57/8aeaf160312f7f489dea47ab61e430b5cb051f59a98ae68b7133ce8fa06a/numpy-2.3.5-cp312-cp312-win_amd64.whl (12.8 MB)
+Collecting pandas==3.0.1 (from -r F:\Project\NILM\Code\NILM_JiaXing_Final_Delivery\requirements-lock.txt (line 11))
+  Using cached https://pypi.tuna.tsinghua.edu.cn/packages/75/08/67cc404b3a966b6df27b38370ddd96b3b023030b572283d035181854aac5/pandas-3.0.1-cp312-cp312-win_amd64.whl (9.7 MB)
+Collecting pillow==12.3.0 (from -r F:\Project\NILM\Code\NILM_JiaXing_Final_Delivery\requirements-lock.txt (line 12))
+  Using cached https://pypi.tuna.tsinghua.edu.cn/packages/45/89/da2f7971a317f83d807fdd4065c0af40208e59e692cc43d315a71a0e96d1/pillow-12.3.0-cp312-cp312-win_amd64.whl (7.2 MB)
+Collecting python-dateutil==4.0.0 (from -r F:\Project\NILM\Code\NILM_JiaXing_Final_Delivery\requirements-lock.txt (line 13))
+  Using cached https://pypi.tuna.tsinghua.edu.cn/packages/2f/a9/52b89563d154433d79b51ed1eb4842bf7334cb2696891a7fe135618853d7/python_dateutil-4.0.0-py3-none-any.whl (92 kB)
+Collecting python-docx==1.2.0 (from -r F:\Project\NILM\Code\NILM_JiaXing_Final_Delivery\requirements-lock.txt (line 14))
+  Using cached https://pypi.tuna.tsinghua.edu.cn/packages/d0/00/1e03a4989fa5795da308cd774f05b704ace555a70f9bf9d3be057b680bcf/python_docx-1.2.0-py3-none-any.whl (252 kB)
+Collecting setuptools==84.2.1 (from -r F:\Project\NILM\Code\NILM_JiaXing_Final_Delivery\requirements-lock.txt (line 15))
+  Using cached https://pypi.tuna.tsinghua.edu.cn/packages/ef/55/6dc6d6bb953bdfc52519a0059592c52b6e3b8ad51cf8256dffceb55b0610/setuptools-84.2.1-py3-none-any.whl (876 kB)
+Collecting sympy==1.13.1 (from -r F:\Project\NILM\Code\NILM_JiaXing_Final_Delivery\requirements-lock.txt (line 16))
+  Using cached https://pypi.tuna.tsinghua.edu.cn/packages/b2/fe/81695a1aa331a842b582453b605175f419fe8540355886031328089d840a/sympy-1.13.1-py3-none-any.whl (6.2 MB)
+Collecting torch==2.6.0 (from -r F:\Project\NILM\Code\NILM_JiaXing_Final_Delivery\requirements-lock.txt (line 17))
+  Using cached https://pypi.tuna.tsinghua.edu.cn/packages/18/cf/ae99bd066571656185be0d88ee70abc58467b76f2f7c8bfeb48735a71fe6/torch-2.6.0-cp312-cp312-win_amd64.whl (204.1 MB)
+Collecting typing_extensions==4.16.0 (from -r F:\Project\NILM\Code\NILM_JiaXing_Final_Delivery\requirements-lock.txt (line 18))
+  Using cached https://pypi.tuna.tsinghua.edu.cn/packages/49/d3/b8441a820a491ddfc024b0b0cf0393375b75ea13866d9c66727e54c2fc80/typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+Collecting tzdata==2026.6 (from -r F:\Project\NILM\Code\NILM_JiaXing_Final_Delivery\requirements-lock.txt (line 19))
+  Using cached https://pypi.tuna.tsinghua.edu.cn/packages/0a/66/9a06c2227fedfd4919f0eaaa8b94377d9730882a7e4f95823c9a331ab5e1/tzdata-2026.6-py2.py3-none-any.whl (348 kB)
+Installing collected packages: mpmath, tzdata, typing_extensions, sympy, setuptools, pillow, numpy, networkx, MarkupSafe, lxml, fsspec, filelock, python-docx, python-dateutil, Jinja2, torch, pandas
+Successfully installed Jinja2-3.1.6 MarkupSafe-3.0.4 filelock-4.7.0 fsspec-2026.9.0 lxml-6.2.1 mpmath-1.3.0 networkx-3.7 numpy-2.3.5 pandas-3.0.1 pillow-12.3.0 python-dateutil-4.0.0 python-docx-1.2.0 setuptools-84.2.1 sympy-1.13.1 torch-2.6.0 typing_extensions-4.16.0 tzdata-2026.6
+python.exe : 
+At line:15 char:2596
++ ...  --version; & $vpy -m pip install -i https://pypi.tuna.tsinghua.edu.c ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+[notice] A new release of pip is available: 25.0.1 -> 26.3.1
+[notice] To update, run: C:\Users\dychint\AppData\Local\Temp\nilm_repro_venv_jx\Scripts\python.exe -m pip install --upg
+rade pip

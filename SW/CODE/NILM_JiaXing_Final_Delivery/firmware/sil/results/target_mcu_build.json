@@ -1,0 +1,405 @@
+{
+ "generated_by": "firmware/target/build_target.py",
+ "generated_at": "2026-12-28 14:17:55",
+ "toolchain": {
+  "dir": "C:\\ST\\STM32CubeIDE_1.16.0\\STM32CubeIDE\\plugins\\com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.12.3.rel1.win32_1.0.200.202406191623\\tools\\bin",
+  "gcc": "arm-none-eabi-gcc.exe (GNU Tools for STM32 12.3.rel1.20240612-1315) 12.3.1 20230626"
+ },
+ "target_mcu": {
+  "part": "N32G455CEQ7",
+  "vendor": "Nationstech",
+  "core": "ARM Cortex-M4F",
+  "max_freq_mhz": 144,
+  "package": "QFN48",
+  "flash_bytes": 524288,
+  "flash_origin": "0x08000000",
+  "ram_bytes": 147456,
+  "ram_origin": "0x20000000",
+  "budget_flash_bytes": 409600,
+  "budget_ram_bytes": 102400
+ },
+ "compile_flags": {
+  "cpu": "cortex-m4",
+  "thumb": true,
+  "fpu": "fpv4-sp-d16",
+  "float_abi": "hard",
+  "cflags": [
+   "-std=c99",
+   "-Os",
+   "-Wall",
+   "-Wextra",
+   "-Werror",
+   "-pedantic",
+   "-ffunction-sections",
+   "-fdata-sections",
+   "-fno-common",
+   "-fstack-usage",
+   "-Iinclude",
+   "-Itarget"
+  ],
+  "ldflags": [
+   "--specs=nano.specs",
+   "--specs=nosys.specs",
+   "-nostartfiles",
+   "-Wl,--gc-sections",
+   "-Wl,-e,Reset_Handler",
+   "-Wl,--print-memory-usage"
+  ],
+  "compile_commands": [
+   "C:\\ST\\STM32CubeIDE_1.16.0\\STM32CubeIDE\\plugins\\com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.12.3.rel1.win32_1.0.200.202406191623\\tools\\bin\\arm-none-eabi-gcc.exe -mcpu=cortex-m4 -mthumb -mfpu=fpv4-sp-d16 -mfloat-abi=hard -std=c99 -Os -Wall -Wextra -Werror -pedantic -ffunction-sections -fdata-sections -fno-common -fstack-usage -Iinclude -Itarget -c src/nilm_context.c -o F:\\Project\\NILM\\Code\\NILM_JiaXing_Final_Delivery\\firmware\\target\\build\\obj\\nilm_context.o",
+   "C:\\ST\\STM32CubeIDE_1.16.0\\STM32CubeIDE\\plugins\\com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.12.3.rel1.win32_1.0.200.202406191623\\tools\\bin\\arm-none-eabi-gcc.exe -mcpu=cortex-m4 -mthumb -mfpu=fpv4-sp-d16 -mfloat-abi=hard -std=c99 -Os -Wall -Wextra -Werror -pedantic -ffunction-sections -fdata-sections -fno-common -fstack-usage -Iinclude -Itarget -c src/nilm_features.c -o F:\\Project\\NILM\\Code\\NILM_JiaXing_Final_Delivery\\firmware\\target\\build\\obj\\nilm_features.o",
+   "C:\\ST\\STM32CubeIDE_1.16.0\\STM32CubeIDE\\plugins\\com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.12.3.rel1.win32_1.0.200.202406191623\\tools\\bin\\arm-none-eabi-gcc.exe -mcpu=cortex-m4 -mthumb -mfpu=fpv4-sp-d16 -mfloat-abi=hard -std=c99 -Os -Wall -Wextra -Werror -pedantic -ffunction-sections -fdata-sections -fno-common -fstack-usage -Iinclude -Itarget -c src/nilm_knn.c -o F:\\Project\\NILM\\Code\\NILM_JiaXing_Final_Delivery\\firmware\\target\\build\\obj\\nilm_knn.o",
+   "C:\\ST\\STM32CubeIDE_1.16.0\\STM32CubeIDE\\plugins\\com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.12.3.rel1.win32_1.0.200.202406191623\\tools\\bin\\arm-none-eabi-gcc.exe -mcpu=cortex-m4 -mthumb -mfpu=fpv4-sp-d16 -mfloat-abi=hard -std=c99 -Os -Wall -Wextra -Werror -pedantic -ffunction-sections -fdata-sections -fno-common -fstack-usage -Iinclude -Itarget -c src/nilm_events.c -o F:\\Project\\NILM\\Code\\NILM_JiaXing_Final_Delivery\\firmware\\target\\build\\obj\\nilm_events.o",
+   "C:\\ST\\STM32CubeIDE_1.16.0\\STM32CubeIDE\\plugins\\com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.12.3.rel1.win32_1.0.200.202406191623\\tools\\bin\\arm-none-eabi-gcc.exe -mcpu=cortex-m4 -mthumb -mfpu=fpv4-sp-d16 -mfloat-abi=hard -std=c99 -Os -Wall -Wextra -Werror -pedantic -ffunction-sections -fdata-sections -fno-common -fstack-usage -Iinclude -Itarget -c src/nilm_model_data.c -o F:\\Project\\NILM\\Code\\NILM_JiaXing_Final_Delivery\\firmware\\target\\build\\obj\\nilm_model_data.o",
+   "C:\\ST\\STM32CubeIDE_1.16.0\\STM32CubeIDE\\plugins\\com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.12.3.rel1.win32_1.0.200.202406191623\\tools\\bin\\arm-none-eabi-gcc.exe -mcpu=cortex-m4 -mthumb -mfpu=fpv4-sp-d16 -mfloat-abi=hard -std=c99 -Os -Wall -Wextra -Werror -pedantic -ffunction-sections -fdata-sections -fno-common -fstack-usage -Iinclude -Itarget -c tests/footprint_main.c -o F:\\Project\\NILM\\Code\\NILM_JiaXing_Final_Delivery\\firmware\\target\\build\\obj\\footprint_main.o",
+   "C:\\ST\\STM32CubeIDE_1.16.0\\STM32CubeIDE\\plugins\\com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.12.3.rel1.win32_1.0.200.202406191623\\tools\\bin\\arm-none-eabi-gcc.exe -mcpu=cortex-m4 -mthumb -mfpu=fpv4-sp-d16 -mfloat-abi=hard -c target/startup_n32g455.S -o F:\\Project\\NILM\\Code\\NILM_JiaXing_Final_Delivery\\firmware\\target\\build\\obj\\startup_n32g455.o"
+  ]
+ },
+ "builds": {
+  "budget_400k100k": {
+   "elf": "firmware/target/build/out/nilm_n32g455_budget_400k100k.elf",
+   "map": "firmware/target/build/out/nilm_n32g455_budget_400k100k.map",
+   "link_rc": 0,
+   "flash_limit_bytes": 409600,
+   "ram_limit_bytes": 102400,
+   "size": {
+    "text": 236872,
+    "data": 96,
+    "bss": 90936,
+    "dec": 327904,
+    "hex": "500e0",
+    "file": "F:\\Project\\NILM\\Code\\NILM_JiaXing_Final_Delivery\\firmware\\target\\build\\out\\nilm_n32g455_budget_400k100k.elf"
+   },
+   "flash_used_bytes": 236968,
+   "flash_used_by_size_text_plus_data": 236968,
+   "ram_static_used_bytes": 91032,
+   "ram_static_without_stack_reserve_bytes": 82836,
+   "stack_reserve_bytes": 8196,
+   "flash_margin_bytes": 172632,
+   "ram_margin_bytes": 11368,
+   "fits_budget": true,
+   "linker_memory_usage": {
+    "flash": {
+     "used_bytes": 236968,
+     "limit_text": "400KB",
+     "percent": 57.85
+    },
+    "ram": {
+     "used_bytes": 91032,
+     "limit_text": "100KB",
+     "percent": 88.9
+    }
+   },
+   "sections": [
+    {
+     "name": ".isr_vector",
+     "type": "PROGBITS",
+     "addr": 134217728,
+     "size": 64,
+     "flags": "A"
+    },
+    {
+     "name": ".text",
+     "type": "PROGBITS",
+     "addr": 134217792,
+     "size": 26360,
+     "flags": "AX"
+    },
+    {
+     "name": ".rodata",
+     "type": "PROGBITS",
+     "addr": 134244152,
+     "size": 210448,
+     "flags": "A"
+    },
+    {
+     "name": ".data",
+     "type": "PROGBITS",
+     "addr": 536870912,
+     "size": 96,
+     "flags": "WA"
+    },
+    {
+     "name": ".bss",
+     "type": "NOBITS",
+     "addr": 536871008,
+     "size": 82740,
+     "flags": "WA"
+    },
+    {
+     "name": ".stack_reserve",
+     "type": "NOBITS",
+     "addr": 536953748,
+     "size": 8196,
+     "flags": "WA"
+    }
+   ],
+   "key_symbols": {
+    "g_footprint_sink": {
+     "size": 4,
+     "type": "B"
+    },
+    "nilm_model_all21": {
+     "size": 48,
+     "type": "R"
+    },
+    "nilm_model_guard_multiload": {
+     "size": 48,
+     "type": "R"
+    },
+    "nilm_model_multiload": {
+     "size": 48,
+     "type": "R"
+    },
+    "g_nilm_ctx": {
+     "size": 82736,
+     "type": "B"
+    }
+   },
+   "total_alloc_symbols": 132,
+   "undefined_symbols": [],
+   "undefined_dynamic_alloc": []
+  },
+  "full_512k144k": {
+   "elf": "firmware/target/build/out/nilm_n32g455_full_512k144k.elf",
+   "map": "firmware/target/build/out/nilm_n32g455_full_512k144k.map",
+   "link_rc": 0,
+   "flash_limit_bytes": 524288,
+   "ram_limit_bytes": 147456,
+   "size": {
+    "text": 236872,
+    "data": 96,
+    "bss": 90936,
+    "dec": 327904,
+    "hex": "500e0",
+    "file": "F:\\Project\\NILM\\Code\\NILM_JiaXing_Final_Delivery\\firmware\\target\\build\\out\\nilm_n32g455_full_512k144k.elf"
+   },
+   "flash_used_bytes": 236968,
+   "flash_used_by_size_text_plus_data": 236968,
+   "ram_static_used_bytes": 91032,
+   "ram_static_without_stack_reserve_bytes": 82836,
+   "stack_reserve_bytes": 8196,
+   "flash_margin_bytes": 287320,
+   "ram_margin_bytes": 56424,
+   "fits_budget": true,
+   "linker_memory_usage": {
+    "flash": {
+     "used_bytes": 236968,
+     "limit_text": "512KB",
+     "percent": 45.2
+    },
+    "ram": {
+     "used_bytes": 91032,
+     "limit_text": "144KB",
+     "percent": 61.74
+    }
+   },
+   "sections": [
+    {
+     "name": ".isr_vector",
+     "type": "PROGBITS",
+     "addr": 134217728,
+     "size": 64,
+     "flags": "A"
+    },
+    {
+     "name": ".text",
+     "type": "PROGBITS",
+     "addr": 134217792,
+     "size": 26360,
+     "flags": "AX"
+    },
+    {
+     "name": ".rodata",
+     "type": "PROGBITS",
+     "addr": 134244152,
+     "size": 210448,
+     "flags": "A"
+    },
+    {
+     "name": ".data",
+     "type": "PROGBITS",
+     "addr": 536870912,
+     "size": 96,
+     "flags": "WA"
+    },
+    {
+     "name": ".bss",
+     "type": "NOBITS",
+     "addr": 536871008,
+     "size": 82740,
+     "flags": "WA"
+    },
+    {
+     "name": ".stack_reserve",
+     "type": "NOBITS",
+     "addr": 536953748,
+     "size": 8196,
+     "flags": "WA"
+    }
+   ],
+   "key_symbols": {
+    "g_footprint_sink": {
+     "size": 4,
+     "type": "B"
+    },
+    "nilm_model_all21": {
+     "size": 48,
+     "type": "R"
+    },
+    "nilm_model_guard_multiload": {
+     "size": 48,
+     "type": "R"
+    },
+    "nilm_model_multiload": {
+     "size": 48,
+     "type": "R"
+    },
+    "g_nilm_ctx": {
+     "size": 82736,
+     "type": "B"
+    }
+   },
+   "total_alloc_symbols": 132,
+   "undefined_symbols": [],
+   "undefined_dynamic_alloc": []
+  }
+ },
+ "stack_usage": {
+  "max_frame_bytes": 4352,
+  "max_frame_function": "nilm_compact_extract_i16",
+  "stack_reserve_bytes": 8192,
+  "top_frames": [
+   {
+    "function": "nilm_compact_extract_i16",
+    "bytes": 4352,
+    "type": "static",
+    "object": "nilm_features.o"
+   },
+   {
+    "function": "postprocess.constprop",
+    "bytes": 3448,
+    "type": "static",
+    "object": "nilm_events.o"
+   },
+   {
+    "function": "nilm_knn_predict",
+    "bytes": 976,
+    "type": "static",
+    "object": "nilm_knn.o"
+   },
+   {
+    "function": "main",
+    "bytes": 688,
+    "type": "static",
+    "object": "footprint_main.o"
+   },
+   {
+    "function": "nilm_knn_predict_guarded.part.0",
+    "bytes": 400,
+    "type": "static",
+    "object": "nilm_knn.o"
+   },
+   {
+    "function": "nilm_events_detect",
+    "bytes": 352,
+    "type": "static",
+    "object": "nilm_events.o"
+   },
+   {
+    "function": "median_p1_range",
+    "bytes": 296,
+    "type": "static",
+    "object": "nilm_events.o"
+   },
+   {
+    "function": "median_window_at.constprop",
+    "bytes": 216,
+    "type": "static",
+    "object": "nilm_events.o"
+   },
+   {
+    "function": "detect_ms.constprop",
+    "bytes": 152,
+    "type": "static",
+    "object": "nilm_events.o"
+   },
+   {
+    "function": "detect_cusum.part.0.constprop",
+    "bytes": 152,
+    "type": "static",
+    "object": "nilm_events.o"
+   },
+   {
+    "function": "detect_transient.constprop",
+    "bytes": 128,
+    "type": "static",
+    "object": "nilm_events.o"
+   },
+   {
+    "function": "nilm_analyze_steady_ctx",
+    "bytes": 128,
+    "type": "static",
+    "object": "nilm_knn.o"
+   },
+   {
+    "function": "median_p5_range",
+    "bytes": 104,
+    "type": "static",
+    "object": "nilm_events.o"
+   },
+   {
+    "function": "tr_env_at",
+    "bytes": 72,
+    "type": "static",
+    "object": "nilm_events.o"
+   },
+   {
+    "function": "refine_5hz.constprop",
+    "bytes": 72,
+    "type": "static",
+    "object": "nilm_events.o"
+   },
+   {
+    "function": "tr_sift_peaks.constprop",
+    "bytes": 28,
+    "type": "static",
+    "object": "nilm_events.o"
+   },
+   {
+    "function": "nilm_ctx_load_raw_i16",
+    "bytes": 16,
+    "type": "static",
+    "object": "nilm_context.o"
+   },
+   {
+    "function": "sort_f32_asc",
+    "bytes": 16,
+    "type": "static",
+    "object": "nilm_events.o"
+   },
+   {
+    "function": "median_inplace_f32",
+    "bytes": 16,
+    "type": "static",
+    "object": "nilm_events.o"
+   },
+   {
+    "function": "nilm_compact_feature_index",
+    "bytes": 16,
+    "type": "static",
+    "object": "nilm_features.o"
+   }
+  ],
+  "note": "GCC -fstack-usage 静态帧大小；链接脚本预留 8 KB .stack_reserve 计入 RAM 区域，若 RAM 超出预算链接直接失败。"
+ },
+ "summary": {
+  "full_flash_used_bytes": 236968,
+  "full_ram_used_bytes": 91032,
+  "budget_flash_used_bytes": 236968,
+  "budget_ram_used_bytes": 91032,
+  "budget_fits": true,
+  "full_fits": true,
+  "no_dynamic_memory": true
+ }
+}

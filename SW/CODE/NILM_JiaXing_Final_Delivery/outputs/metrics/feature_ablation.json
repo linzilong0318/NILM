@@ -1,0 +1,227 @@
+{
+ "n_samples": 2133,
+ "n_classes": 21,
+ "n_features": 104,
+ "groups": {
+  "power": {
+   "cn": "功率",
+   "n_features": 10
+  },
+  "current": {
+   "cn": "电流/电压",
+   "n_features": 7
+  },
+  "harm": {
+   "cn": "谐波",
+   "n_features": 44
+  },
+  "tf": {
+   "cn": "频带/时频",
+   "n_features": 19
+  },
+  "shape": {
+   "cn": "谱形",
+   "n_features": 5
+  },
+  "wave": {
+   "cn": "波形",
+   "n_features": 7
+  },
+  "env": {
+   "cn": "包络",
+   "n_features": 3
+  },
+  "vi": {
+   "cn": "V-I 轨迹",
+   "n_features": 9
+  }
+ },
+ "protocol": "P2 分组 5 折（group=切分片段，seed=0）",
+ "single": {
+  "knn": {
+   "power": {
+    "acc": 0.6357,
+    "macro_f1": 0.355,
+    "n_features": 10
+   },
+   "current": {
+    "acc": 0.541,
+    "macro_f1": 0.268,
+    "n_features": 7
+   },
+   "harm": {
+    "acc": 0.6432,
+    "macro_f1": 0.3243,
+    "n_features": 44
+   },
+   "tf": {
+    "acc": 0.5781,
+    "macro_f1": 0.3109,
+    "n_features": 19
+   },
+   "shape": {
+    "acc": 0.5992,
+    "macro_f1": 0.3319,
+    "n_features": 5
+   },
+   "wave": {
+    "acc": 0.5898,
+    "macro_f1": 0.3147,
+    "n_features": 7
+   },
+   "env": {
+    "acc": 0.5715,
+    "macro_f1": 0.2958,
+    "n_features": 3
+   },
+   "vi": {
+    "acc": 0.6024,
+    "macro_f1": 0.3219,
+    "n_features": 9
+   }
+  },
+  "rf": {
+   "power": {
+    "acc": 0.6535,
+    "macro_f1": 0.3501,
+    "n_features": 10
+   },
+   "current": {
+    "acc": 0.5532,
+    "macro_f1": 0.2765,
+    "n_features": 7
+   },
+   "harm": {
+    "acc": 0.6273,
+    "macro_f1": 0.342,
+    "n_features": 44
+   },
+   "tf": {
+    "acc": 0.6193,
+    "macro_f1": 0.3683,
+    "n_features": 19
+   },
+   "shape": {
+    "acc": 0.5968,
+    "macro_f1": 0.3146,
+    "n_features": 5
+   },
+   "wave": {
+    "acc": 0.6076,
+    "macro_f1": 0.3191,
+    "n_features": 7
+   },
+   "env": {
+    "acc": 0.5701,
+    "macro_f1": 0.3004,
+    "n_features": 3
+   },
+   "vi": {
+    "acc": 0.6456,
+    "macro_f1": 0.3435,
+    "n_features": 9
+   }
+  }
+ },
+ "cumulative": {
+  "knn": {
+   "power": {
+    "acc": 0.6357,
+    "macro_f1": 0.355,
+    "n_features": 10
+   },
+   "current": {
+    "acc": 0.5415,
+    "macro_f1": 0.2672,
+    "n_features": 17
+   },
+   "harm": {
+    "acc": 0.609,
+    "macro_f1": 0.3134,
+    "n_features": 61
+   },
+   "tf": {
+    "acc": 0.6067,
+    "macro_f1": 0.3228,
+    "n_features": 80
+   },
+   "shape": {
+    "acc": 0.5996,
+    "macro_f1": 0.3115,
+    "n_features": 85
+   },
+   "wave": {
+    "acc": 0.602,
+    "macro_f1": 0.3098,
+    "n_features": 92
+   },
+   "env": {
+    "acc": 0.6015,
+    "macro_f1": 0.3099,
+    "n_features": 95
+   },
+   "vi": {
+    "acc": 0.6015,
+    "macro_f1": 0.3104,
+    "n_features": 104
+   }
+  },
+  "rf": {
+   "power": {
+    "acc": 0.6535,
+    "macro_f1": 0.3501,
+    "n_features": 10
+   },
+   "current": {
+    "acc": 0.6268,
+    "macro_f1": 0.3692,
+    "n_features": 17
+   },
+   "harm": {
+    "acc": 0.6371,
+    "macro_f1": 0.3677,
+    "n_features": 61
+   },
+   "tf": {
+    "acc": 0.6376,
+    "macro_f1": 0.3687,
+    "n_features": 80
+   },
+   "shape": {
+    "acc": 0.6292,
+    "macro_f1": 0.3779,
+    "n_features": 85
+   },
+   "wave": {
+    "acc": 0.6179,
+    "macro_f1": 0.3648,
+    "n_features": 92
+   },
+   "env": {
+    "acc": 0.631,
+    "macro_f1": 0.3706,
+    "n_features": 95
+   },
+   "vi": {
+    "acc": 0.6137,
+    "macro_f1": 0.365,
+    "n_features": 104
+   }
+  }
+ },
+ "note": "组内不做 Fisher 选择；累积顺序按 GROUP_ORDER",
+ "all_features": {
+  "knn": {
+   "acc": 0.6015,
+   "macro_f1": 0.3104,
+   "n_features": 104
+  },
+  "rf": {
+   "acc": 0.6137,
+   "macro_f1": 0.365,
+   "n_features": 104
+  }
+ },
+ "figure": "figures/t7/fig_feat_ablation.png",
+ "elapsed_s": 443.0
+}

@@ -1,0 +1,73 @@
+{
+  "per_session": [
+    {
+      "session": "PM_1126_batch1",
+      "n_det": 125,
+      "n_truth_merged": 41,
+      "n_truth_raw": 42,
+      "tp": 18,
+      "precision": 0.144,
+      "recall": 0.43902439024390244,
+      "f1": 0.21686746987951808
+    },
+    {
+      "session": "PM_1126_batch2",
+      "n_det": 56,
+      "n_truth_merged": 19,
+      "n_truth_raw": 21,
+      "tp": 15,
+      "precision": 0.26785714285714285,
+      "recall": 0.7894736842105263,
+      "f1": 0.4
+    },
+    {
+      "session": "AM_1126",
+      "n_det": 50,
+      "n_truth_merged": 0,
+      "n_truth_raw": 0,
+      "tp": 0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    {
+      "session": "AM_1127_super",
+      "n_det": 34,
+      "n_truth_merged": 28,
+      "n_truth_raw": 29,
+      "tp": 19,
+      "precision": 0.5588235294117647,
+      "recall": 0.6785714285714286,
+      "f1": 0.6129032258064516
+    },
+    {
+      "session": "PM_1127_A",
+      "n_det": 58,
+      "n_truth_merged": 36,
+      "n_truth_raw": 41,
+      "tp": 28,
+      "precision": 0.4827586206896552,
+      "recall": 0.7777777777777778,
+      "f1": 0.5957446808510638
+    },
+    {
+      "session": "PM_1127_B",
+      "n_det": 76,
+      "n_truth_merged": 35,
+      "n_truth_raw": 40,
+      "tp": 22,
+      "precision": 0.2894736842105263,
+      "recall": 0.6285714285714286,
+      "f1": 0.3963963963963964
+    }
+  ],
+  "aggregate": {
+    "precision": 0.2922636103151863,
+    "recall": 0.6415094339622641,
+    "f1": 0.4015748031496063,
+    "n_det": 349,
+    "n_truth": 159,
+    "tp": 102
+  },
+  "method": "bus p: two-sided mean shift win=3s, thr=max(15W,5*MAD), NMS 10s; match tol=90s, sign equal, rel dp<0.8"
+}

@@ -1,0 +1,23 @@
+SIL build @ 2026-12-27 08:45:50
+[gcc --version]
+gcc (x86_64-posix-seh-rev0, Built by MinGW-W64 project) 8.1.0
+Copyright (C) 2018 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+
+
+$ C:\ProgramData\MATLAB\SupportPackages\R2023b\3P.instrset\mingw_w64.instrset\bin\mingw32-make.EXE clean all
+[cwd] F:\Project\NILM\Code\NILM_JiaXing_Final_Delivery\firmware
+[rc] 0  [elapsed_s] 5.118
+[stdout]
+gcc -std=c99 -O2 -Wall -Wextra -Werror -pedantic -Iinclude -c src/nilm_features.c -o build/obj/nilm_features.o
+gcc -std=c99 -O2 -Wall -Wextra -Werror -pedantic -Iinclude -c src/nilm_knn.c -o build/obj/nilm_knn.o
+gcc -std=c99 -O2 -Wall -Wextra -Werror -pedantic -Iinclude -c src/nilm_events.c -o build/obj/nilm_events.o
+gcc -std=c99 -O2 -Wall -Wextra -Werror -pedantic -Iinclude -c src/nilm_model_data.c -o build/obj/nilm_model_data.o
+gcc -std=c99 -O2 -Wall -Wextra -Werror -pedantic -Iinclude -c src/nilm_cli.c -o build/obj/nilm_cli.o
+gcc -std=c99 -O2 -Wall -Wextra -Werror -pedantic -Iinclude build/obj/nilm_features.o build/obj/nilm_knn.o build/obj/nilm_events.o build/obj/nilm_model_data.o build/obj/nilm_cli.o -o build/nilm_cli.exe -lm
+gcc -std=c99 -O2 -Wall -Wextra -Werror -pedantic -Iinclude -c tests/test_nilm.c -o build/obj/test_nilm.o
+gcc -std=c99 -O2 -Wall -Wextra -Werror -pedantic -Iinclude build/obj/nilm_features.o build/obj/nilm_knn.o build/obj/nilm_events.o build/obj/nilm_model_data.o build/obj/test_nilm.o -o build/test_nilm.exe -lm
+ar rcs build/libnilm.a build/obj/nilm_features.o build/obj/nilm_knn.o build/obj/nilm_events.o build/obj/nilm_model_data.o
+
+==============================================================================

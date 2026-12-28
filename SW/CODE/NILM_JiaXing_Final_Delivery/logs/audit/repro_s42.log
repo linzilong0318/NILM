@@ -1,0 +1,17 @@
+C:\Users\dychint\AppData\Local\Temp\nilm_repro_venv_jx\Lib\site-packages\numpy\_core\fromnumeric.py:3860: RuntimeWarning: Mean of empty slice.
+  return _methods._mean(a, axis=axis, dtype=dtype,
+C:\Users\dychint\AppData\Local\Temp\nilm_repro_venv_jx\Lib\site-packages\numpy\_core\_methods.py:144: RuntimeWarning: invalid value encountered in scalar divide
+  ret = ret.dtype.type(ret / rcount)
+[event_opt] -> F:\Project\NILM\Code\NILM_JiaXing_Final_Delivery\outputs\metrics\event_opt.json elapsed 8.0 s
+ -- truth standard
+    ms_transient_opt                 TP=125 FP=6 FN=4 P=0.954 R=0.969 F1=0.962 FDR=0.046 R3s=0.907
+    vote3_opt                        TP=123 FP=4 FN=6 P=0.969 R=0.954 F1=0.961 FDR=0.032 R3s=0.899
+    ms_transient_opt_nonms_ablation  TP=125 FP=11 FN=4 P=0.919 R=0.969 F1=0.943 FDR=0.081 R3s=0.938
+    vote3_opt_nonms_ablation         TP=123 FP=9 FN=6 P=0.932 R=0.954 F1=0.943 FDR=0.068 R3s=0.922
+    vote3_legacy_cusum_ablation      TP=117 FP=5 FN=12 P=0.959 R=0.907 F1=0.932 FDR=0.041 R3s=0.868
+ -- truth expanded
+    ms_transient_opt                 TP=128 FP=3 FN=15 P=0.977 R=0.895 F1=0.934 FDR=0.023 R3s=0.860
+    vote3_opt                        TP=126 FP=1 FN=17 P=0.992 R=0.881 F1=0.933 FDR=0.008 R3s=0.853
+    ms_transient_opt_nonms_ablation  TP=131 FP=5 FN=12 P=0.963 R=0.916 F1=0.939 FDR=0.037 R3s=0.888
+    vote3_opt_nonms_ablation         TP=129 FP=3 FN=14 P=0.977 R=0.902 F1=0.938 FDR=0.023 R3s=0.874
+    vote3_legacy_cusum_ablation      TP=120 FP=2 FN=23 P=0.984 R=0.839 F1=0.906 FDR=0.016 R3s=0.811

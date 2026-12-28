@@ -1,0 +1,94 @@
+{
+ "notebook": "NILM_JiaXing_完整建模与验证.ipynb",
+ "events_standard": {
+  "ms_transient_opt": {
+   "n_truth": 129,
+   "tp": 125,
+   "fp": 6,
+   "fn": 4,
+   "P": 0.9542,
+   "R": 0.969,
+   "F1": 0.9615,
+   "FDR": 0.0458,
+   "R_within_3s": 0.907
+  },
+  "vote3_opt": {
+   "n_truth": 129,
+   "tp": 123,
+   "fp": 4,
+   "fn": 6,
+   "P": 0.9685,
+   "R": 0.9535,
+   "F1": 0.9609,
+   "FDR": 0.0315,
+   "R_within_3s": 0.8992
+  }
+ },
+ "events_expanded_gap5": {
+  "ms_transient_opt": {
+   "n_truth": 143,
+   "tp": 128,
+   "fp": 3,
+   "fn": 15,
+   "P": 0.9771,
+   "R": 0.8951,
+   "F1": 0.9343,
+   "FDR": 0.0229,
+   "R_within_3s": 0.8601
+  },
+  "vote3_opt": {
+   "n_truth": 143,
+   "tp": 126,
+   "fp": 1,
+   "fn": 17,
+   "P": 0.9921,
+   "R": 0.8811,
+   "F1": 0.9333,
+   "FDR": 0.0079,
+   "R_within_3s": 0.8531
+  }
+ },
+ "events_rapid_gap3": {
+  "ms_transient_opt": {
+   "n_truth": 155,
+   "tp": 129,
+   "fp": 2,
+   "fn": 26,
+   "P": 0.9847,
+   "R": 0.8323,
+   "F1": 0.9021,
+   "FDR": 0.0153,
+   "R_within_3s": 0.8129
+  },
+  "vote3_opt": {
+   "n_truth": 155,
+   "tp": 127,
+   "fp": 0,
+   "fn": 28,
+   "P": 1.0,
+   "R": 0.8194,
+   "F1": 0.9007,
+   "FDR": 0.0,
+   "R_within_3s": 0.8
+  }
+ },
+ "open_set_enroll_weighted_n2": 0.9508,
+ "open_set_enroll_weighted_n0": 0.4547,
+ "generalization_nested_cv": {
+  "multi_fixed": 0.9384,
+  "multi_nested": 0.9367,
+  "all21_fixed": 0.633,
+  "all21_nested": 0.629
+ },
+ "notebook_outputs": "F:\\Project\\NILM\\Code\\NILM_JiaXing_Final_Delivery\\notebook_outputs",
+ "figures": [
+  "fig_01_raw_waveform.png",
+  "fig_02_cycle.png",
+  "fig_03_harmonic.png",
+  "fig_04_open_set_enroll.png",
+  "fig_05_vi_trajectory.png",
+  "fig_06_disagg_sample.png"
+ ],
+ "sample_table": "F:\\Project\\NILM\\Code\\NILM_JiaXing_Final_Delivery\\notebook_outputs\\sample_decisions.csv",
+ "generated_at": "2026-12-28 14:47:45"
+}

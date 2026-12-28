@@ -95,3 +95,41 @@ sdkconfig.old
 JLinkLog.txt
 
 # Other Files
+
+# ===== NILM JiaXing 项目补充忽略规则（2026-12-28）=====
+# 原始数据集、压缩包与超大文件（单文件 >100MB 禁止入库）
+/Data/
+/Refs/
+/_work/
+/_ocr/
+/search/
+*.h5
+*.hdf5
+*.7z
+*.rar
+*.tar
+*.tar.gz
+*.tgz
+*.parquet
+
+# 临时缓存 / 派生中间文件 / 本地环境与编辑器配置
+**/__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+**/outputs/cache/
+**/outputs/features/transient/*.npy
+**/data/raw_samples/
+*.tmp
+~$*
+.DS_Store
+Thumbs.db
+.venv/
+venv/
+env/
+.env
+.env.*
+*.local
+.vscode/
+.idea/
+

@@ -1,0 +1,250 @@
+{
+ "generated_by": "scripts/s45_open_set_enroll.py",
+ "protocol": "留一会话 + Fisher30(仅训练集) + z-score(训练集统计) + KNN(k=5)；开放集拒识分数=kNN 最近 5 距离，门限=训练集留一组(leave-one-group-out) 5% 分位（目标已知接受率95%，不用测试集信息）；每类新增 n 个标注窗（同 E3 种子，标注窗从测试集剔除）重训 kNN",
+ "ns": [
+  0,
+  2,
+  5
+ ],
+ "seeds": [
+  7,
+  17,
+  27
+ ],
+ "folds": {
+  "AM": {
+   "n_train": 661,
+   "n_holdout": 482,
+   "n_added_2": 15,
+   "open_set_before": {
+    "n_holdout": 482,
+    "n_seen_windows": 170,
+    "n_unseen_windows": 312,
+    "unseen_classes": [
+     "吸尘器",
+     "洗衣机",
+     "电取暖器",
+     "电风扇",
+     "电饭煲"
+    ],
+    "seen_classes": [
+     "LED照明",
+     "抽油烟机",
+     "电视"
+    ],
+    "closed_set_acc_before": 1.0,
+    "full_sample_acc_before": 0.3527,
+    "auroc_knn": 0.9665,
+    "threshold_train_loo": -0.6434,
+    "target_known_accept": 0.95,
+    "known_accept_rate_at_thr": 0.9118,
+    "unknown_reject_rate_at_thr": 0.8237,
+    "known_acc_among_accepted": 1.0,
+    "open_set_acc_before": 0.8548,
+    "n_unknown_windows_flagged": 257
+   },
+   "curves": [
+    {
+     "n_per_class": 0,
+     "n_added": 0,
+     "n_test": 482,
+     "acc": 0.3527,
+     "acc_std": 0.0,
+     "acc_per_seed": [
+      0.3527,
+      0.3527,
+      0.3527
+     ]
+    },
+    {
+     "n_per_class": 2,
+     "n_added": 15,
+     "n_test": 467,
+     "acc": 0.8965,
+     "acc_std": 0.034,
+     "acc_per_seed": [
+      0.8608,
+      0.8865,
+      0.9422
+     ]
+    },
+    {
+     "n_per_class": 5,
+     "n_added": 36,
+     "n_test": 446,
+     "acc": 0.9507,
+     "acc_std": 0.0402,
+     "acc_per_seed": [
+      0.8969,
+      0.9619,
+      0.9933
+     ]
+    }
+   ],
+   "enrolled_classes_detail": {
+    "LED照明": {
+     "n_in_holdout": 117,
+     "recall_after": 1.0
+    },
+    "吸尘器": {
+     "n_in_holdout": 20,
+     "recall_after": 1.0
+    },
+    "抽油烟机": {
+     "n_in_holdout": 33,
+     "recall_after": 1.0
+    },
+    "洗衣机": {
+     "n_in_holdout": 173,
+     "recall_after": 0.9474
+    },
+    "电取暖器": {
+     "n_in_holdout": 40,
+     "recall_after": 0.5526
+    },
+    "电视": {
+     "n_in_holdout": 20,
+     "recall_after": 1.0
+    },
+    "电风扇": {
+     "n_in_holdout": 1,
+     "recall_after": null
+    },
+    "电饭煲": {
+     "n_in_holdout": 78,
+     "recall_after": 0.9868
+    }
+   },
+   "n_test_2": 467,
+   "acc_2": 0.8965,
+   "acc_2_std": 0.034
+  },
+  "PM_batch1": {
+   "n_train": 488,
+   "n_holdout": 655,
+   "n_added_2": 12,
+   "open_set_before": {
+    "n_holdout": 655,
+    "n_seen_windows": 348,
+    "n_unseen_windows": 307,
+    "unseen_classes": [
+     "冰箱",
+     "吹风机",
+     "空调"
+    ],
+    "seen_classes": [
+     "LED照明",
+     "抽油烟机",
+     "电视"
+    ],
+    "closed_set_acc_before": 0.9971,
+    "full_sample_acc_before": 0.5298,
+    "auroc_knn": 0.9447,
+    "threshold_train_loo": -1.2936,
+    "target_known_accept": 0.95,
+    "known_accept_rate_at_thr": 0.5431,
+    "unknown_reject_rate_at_thr": 0.9316,
+    "known_acc_among_accepted": 0.9947,
+    "open_set_acc_before": 0.7237,
+    "n_unknown_windows_flagged": 286
+   },
+   "curves": [
+    {
+     "n_per_class": 0,
+     "n_added": 0,
+     "n_test": 655,
+     "acc": 0.5298,
+     "acc_std": 0.0,
+     "acc_per_seed": [
+      0.5298,
+      0.5298,
+      0.5298
+     ]
+    },
+    {
+     "n_per_class": 2,
+     "n_added": 12,
+     "n_test": 643,
+     "acc": 0.9902,
+     "acc_std": 0.0015,
+     "acc_per_seed": [
+      0.9891,
+      0.9922,
+      0.9891
+     ]
+    },
+    {
+     "n_per_class": 5,
+     "n_added": 30,
+     "n_test": 625,
+     "acc": 0.9947,
+     "acc_std": 0.002,
+     "acc_per_seed": [
+      0.9952,
+      0.9968,
+      0.992
+     ]
+    }
+   ],
+   "enrolled_classes_detail": {
+    "LED照明": {
+     "n_in_holdout": 116,
+     "recall_after": 1.0
+    },
+    "冰箱": {
+     "n_in_holdout": 95,
+     "recall_after": 0.9892
+    },
+    "吹风机": {
+     "n_in_holdout": 20,
+     "recall_after": 0.7222
+    },
+    "抽油烟机": {
+     "n_in_holdout": 112,
+     "recall_after": 1.0
+    },
+    "电视": {
+     "n_in_holdout": 120,
+     "recall_after": 0.9915
+    },
+    "空调": {
+     "n_in_holdout": 192,
+     "recall_after": 1.0
+    }
+   },
+   "n_test_2": 643,
+   "acc_2": 0.9902,
+   "acc_2_std": 0.0015
+  }
+ },
+ "skipped": {
+  "PM_batch2": {
+   "n_holdout": 6,
+   "reason": "留出窗太少(<30)"
+  }
+ },
+ "weighted": {
+  "0": {
+   "acc_weighted": 0.4547,
+   "n_test_total": 1137,
+   "n_added_total": 0
+  },
+  "2": {
+   "acc_weighted": 0.9508,
+   "n_test_total": 1110,
+   "n_added_total": 27
+  },
+  "5": {
+   "acc_weighted": 0.9764,
+   "n_test_total": 1071,
+   "n_added_total": 66
+  }
+ },
+ "elapsed_s": 0.8,
+ "verify_target": {
+  "target": 0.9517,
+  "metric": "两折（AM/PM_batch1）按测试窗数加权的 2 窗/类全样本准确率",
+  "actual": 0.9508,
+  "passed": true
+ }
+}

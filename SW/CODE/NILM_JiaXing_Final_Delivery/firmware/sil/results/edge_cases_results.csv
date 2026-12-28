@@ -1,0 +1,26 @@
+﻿case,stage,rc,status,detail,elapsed_ms
+edge_zero,features,0,PASS,finite=True n_feat=27 qual=True,51.77
+edge_zero,analyze_all21,0,PASS,decision=REJECT base_acc=False guard_en=False guard_acc=False score=-9.9926929473877 guard_score=0 probsum=1.000000,58.71
+edge_zero,analyze_multiload,0,PASS,decision=REJECT base_acc=False guard_en=True guard_acc=False score=-13.0571889877319 guard_score=-13.749400138855 probsum=1.000000,65.47
+edge_dc,features,0,PASS,finite=True n_feat=27 qual=True,129.21
+edge_dc,analyze_all21,0,PASS,decision=REJECT base_acc=False guard_en=False guard_acc=False score=-2012158.875 guard_score=0 probsum=1.000000,53.74
+edge_dc,analyze_multiload,0,PASS,decision=REJECT base_acc=False guard_en=True guard_acc=False score=-11.4667367935181 guard_score=-2122370.25 probsum=1.000000,57.56
+edge_sine_inphase,features,0,PASS,finite=True n_feat=27 qual=True,41.98
+edge_sine_inphase,analyze_all21,0,PASS,decision=REJECT base_acc=False guard_en=False guard_acc=False score=-3.2061288356781 guard_score=0 probsum=1.000000,47.49
+edge_sine_inphase,analyze_multiload,0,PASS,decision=REJECT base_acc=True guard_en=True guard_acc=False score=-0.216364502906799 guard_score=-2.48438835144043 probsum=1.000000,66.05
+edge_sine_quad,features,0,PASS,finite=True n_feat=27 qual=True,69.67
+edge_sine_quad,analyze_all21,0,PASS,decision=REJECT base_acc=False guard_en=False guard_acc=False score=-1.7661018371582 guard_score=0 probsum=1.000000,82.68
+edge_sine_quad,analyze_multiload,0,PASS,decision=REJECT base_acc=False guard_en=True guard_acc=False score=-3.34172224998474 guard_score=-3.81749868392944 probsum=1.000000,69.38
+edge_harm3,features,0,PASS,finite=True n_feat=27 qual=True,74.16
+edge_harm3,analyze_all21,0,PASS,decision=ACCEPT:吸尘器 base_acc=True guard_en=False guard_acc=False score=-0.691615045070648 guard_score=0 probsum=1.000000,150.07
+edge_harm3,analyze_multiload,0,PASS,decision=REJECT base_acc=False guard_en=True guard_acc=False score=-0.487596094608307 guard_score=-2.31514525413513 probsum=1.000000,114.01
+edge_short,features,0,PASS,finite=True n_feat=27 qual=True,78.62
+edge_short,analyze_all21,0,PASS,decision=REJECT base_acc=False guard_en=False guard_acc=False score=-4.65496492385864 guard_score=0 probsum=1.000000,104.04
+edge_short,analyze_multiload,0,PASS,decision=REJECT base_acc=False guard_en=True guard_acc=False score=-3.11703968048096 guard_score=-3.50997066497803 probsum=1.000000,73.83
+edge_noise,features,0,PASS,finite=True n_feat=27 qual=True,75.28
+edge_noise,analyze_all21,0,PASS,decision=REJECT base_acc=False guard_en=False guard_acc=False score=-12.5911951065063 guard_score=0 probsum=1.000000,89.31
+edge_noise,analyze_multiload,0,PASS,decision=REJECT base_acc=False guard_en=True guard_acc=False score=-12.620774269104 guard_score=-13.2066583633423 probsum=1.000000,201.66
+neg_missing_bin,cli_negative,2,PASS,expected_rc=2 stderr=读取二进制失败,68.84
+neg_bad_model,cli_negative,2,PASS,expected_rc=2 stderr=未知模型: bad_model,82.19
+neg_bad_mode,cli_negative,2,PASS,expected_rc=2 stderr=未知 mode: bad_mode,94.85
+neg_missing_args,cli_negative,2,PASS,expected_rc=2 stderr=features 需要 --vbin --ibin,137.26
