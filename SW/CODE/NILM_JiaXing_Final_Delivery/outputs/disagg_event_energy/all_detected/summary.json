@@ -1,12 +1,13 @@
 {
  "generated_by": "scripts/s50_event_energy.py",
- "generated_at": "2026-12-28 14:16:09",
+ "generated_at": "2026-12-29 22:53:01",
  "inputs": {
   "events": "outputs/events/events_detected.csv",
   "recognition": null,
   "label_cols": [
    "cls_truth"
   ],
+  "truth_replay": true,
   "filter": null,
   "n_rows_input": 509
  },
@@ -77,6 +78,8 @@
   "off_match_policy": "safe",
   "unknown_policy": "ignore",
   "bus_compared_sessions": 6,
+  "session_abs_residual_kwh": 1.674491,
+  "overallocated_sessions": 3,
   "bus_total_kwh": 5.546361,
   "attributed_share_of_bus_pct": 90.842,
   "unattributed_residual_kwh": 0.507931
@@ -1177,5 +1180,5 @@
   "class_energy_summary_csv": "outputs/disagg_event_energy/all_detected/class_energy_summary.csv",
   "summary_json": "outputs/disagg_event_energy/all_detected/summary.json"
  },
- "elapsed_s": 0.92
+ "elapsed_s": 0.7
 }

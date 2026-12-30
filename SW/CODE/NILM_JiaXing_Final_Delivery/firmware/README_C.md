@@ -14,7 +14,7 @@
   源码、主机目标文件与 ARM ELF 均无 malloc/calloc/realloc/free；
 - 事件：优化参数不变（s42 `OPT_PARAMS`），功率 int16 0.5 W/LSB 静态缓冲 + 固定容量 float32 算法；
 - **目标 MCU 实测（arm-none-eabi-gcc 12.3.1，Cortex-M4F hard-float，-Os）**：
-  - Flash **236,640 B = 231.09 kB**（400 kB 预算占 57.77%，余 168.91 kB；512 kB 物理占 45.14%）；
+  - Flash **236,968 B = 231.41 kB**（400 kB 预算占 57.85%，余 168.59 kB；512 kB 物理占 45.20%）；
   - RAM（含 8,196 B 栈预留）**91,032 B = 88.90 kB**（100 kB 预算占 88.90%，余 11.10 kB；144 kB 物理占 61.74%）；
   - 最大单函数栈帧 4,360 B（特征提取），次大 3,448 B（事件后处理）。
 
@@ -76,11 +76,12 @@ h13_ratio, h15_ratio, thd_i, zero_frac, halfwave, conduction_angle, vi_major, vi
 - 精度：全链路 double 累加、float32 输出；SIL 对 58 片段 ×27 维 = 1566 点与 Python 参考最大绝对误差 **1.18e-7**；
 - 栈开销约 4.4 kB；27 维输出 108 B/样本，主模型取 Fisher Top-16、守门/备选模型取 Fisher Top-20。
 
-模型输入特征（列索引保存在 `nilm_model.h` 的 `selected_indices`）：
-- `nilm_model_multiload`（16 维）：`pf, abs_pf, h3..h13_ratio, thd_i, halfwave, conduction_angle, vi_major, vi_q1..q4`；
-- `nilm_model_all21`（16 维）：`logQ, q_over_s, form_i, h3..h15_ratio, thd_i, zero_frac, halfwave, conduction_angle, vi_q1, vi_q2`；
-- `nilm_model_guard_multiload`（20 维）：`pf, abs_pf, form_i, h3..h13_ratio, thd_i, zero_frac, halfwave, conduction_angle,
-  vi_major, vi_q1..q4, h5_sin, vi_aspect`；门限 -0.342119。
+模型列索引以 `src/nilm_model_data.c` 为准，按候选向量从零编号。
+- multiload 主模型取 1、2、5–10、12、13、15–20 列，门限 −0.29131943。
+- all21 主模型取 0、3–13、15、17–19 列，门限 −1.73174703。
+- multiload 守门模型在对应主模型上增加 form_i、h2_cos、h5_sin 和 vi_aspect，门限 −0.418520898。
+- 按已知类接受且正确、范围外拒识合计，58 个片段在端侧量化回放为 45/58，原始精度离线为 46/58。
+
 
 ## 3. 静态内存架构
 
@@ -153,7 +154,7 @@ $py = "C:\Users\dychint\.dsh\dsh-runtimes\dsh-primary-runtime\dependencies\pytho
 
 | 资源 | 字节 | 预算/物理占比 |
 |---|---|---|
-| Flash `.isr_vector 64 + .text 26,032 + .rodata 210,448 + .data 初值 96` | **236,640 B (231.09 kB)** | 400 kB 占 57.77%；512 kB 占 45.14% |
+| Flash `.isr_vector 64 + .text 26,360 + .rodata 210,448 + .data 初值 96` | **236,968 B (231.41 kB)** | 400 kB 占 57.85%；512 kB 占 45.20% |
 | SRAM `.data 96 + .bss 82,740` | 82,836 B (80.89 kB) | — |
 | 栈预留 `.stack_reserve` | 8,196 B | — |
 | SRAM 合计（含栈） | **91,032 B (88.90 kB)** | 100 kB 占 88.90%；144 kB 占 61.74% |
@@ -183,7 +184,7 @@ $py = "C:\Users\dychint\.dsh\dsh-runtimes\dsh-primary-runtime\dependencies\pytho
 - phase20 单独（`--model phase20`）：top1 0.5690、接受率 0.4655、已接受准确率 1.0000、范围内接受并正确 0.7105（27/38）、范围外拒识 1.0000；
   但闭集 multiload val 0.9947 / 5 折 CV 0.9523，all21 val/test 0.9688/0.9781，略低于 compact16；
 - **compact16 + phase20 守门（默认）**：top1 0.5690（不降）、接受率 0.4483（26/58）、已接受准确率 1.0000、
-  范围内接受并正确 0.6842（26/38）、范围外拒识 1.0000。C SIL int16 口径下因 1 个电视边界片段被拒，接受数 25，top1/已接受准确率不变（量化边界：base score -0.256→-0.311 越过 -0.2913 门限）。
+  范围内接受并正确 0.6842（26/38）、范围外拒识 1.0000。C SIL int16 量化后，电视片段的基础分数从 −0.256 降至 −0.311，低于 −0.2913 门限。已接受 25 个均正确，全体片段的第一候选正确数为 34/58，原始精度为 33/58。
 
 ## 7. 限制与移植建议
 

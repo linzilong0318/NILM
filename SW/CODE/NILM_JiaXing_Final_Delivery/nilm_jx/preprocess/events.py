@@ -390,7 +390,7 @@ class CusumDetector(BaseDetector):
                     half = 0.5 * float(dev.max()) if dev.size else 0.0
                     cand = np.where(dev >= half)[0]
                     k = lo + int(cand[0]) if cand.size else i
-                    if k + 6 <= n:
+                    if 0 < k and k + 6 <= n:
                         dp = float(np.median(x[k + 1:k + 6]) - np.median(x[max(0, k - 5):k]))
                     else:
                         dp = float(x[i] - ref)

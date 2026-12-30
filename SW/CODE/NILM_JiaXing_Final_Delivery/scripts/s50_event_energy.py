@@ -4,7 +4,7 @@
 功能
 ----
 1) 读取事件检测记录 CSV（至少包含 session, t, dp, direction；类别列可由 --label-col 指定，
-   或通过 --recognition 提供独立识别结果表，按 session+t 最近时刻合并）；
+   或通过 --recognition 提供独立识别结果表，同会话先按唯一编号、再按时间一对一关联）；
 2) 对每条事件按“ON/OFF/MODE + 识别类别”维护分类活跃实例，积分得到各分类电量；
 3) 按本地时区（默认 UTC+8）切分日/周/月/年日历周期，输出：
    - 逐事件归因表 event_attribution.csv
@@ -88,7 +88,7 @@ def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--events", default=DEFAULT_EVENTS)
     ap.add_argument("--recognition", default="", help="可选：独立识别结果 CSV（session,t,pred_class[,accepted] 或 event_id,pred_class）")
-    ap.add_argument("--label-col", default="", help="事件表中作为识别类别的列名；留空则依次尝试 pred_class/recognized_class/class_label/cls_pred/top1_label/cls_truth")
+    ap.add_argument("--label-col", default="", help="类别列，默认按整表选择预测列，无预测和标签列时才回放 cls_truth")
     ap.add_argument("--recognition-tol", type=float, default=2.0)
     ap.add_argument("--filter-col", default="")
     ap.add_argument("--filter-value", default="")
@@ -130,12 +130,14 @@ def main(argv=None):
     rows = read_csv_rows(args.events)
     if args.filter_col:
         rows = [r for r in rows if str(r.get(args.filter_col, "")).strip() == str(args.filter_value)]
+    if args.recognition and args.label_col:
+        ap.error("--recognition 与 --label-col 指定了两种标签来源，请只选择一种")
     if args.recognition:
         rec_rows = read_csv_rows(args.recognition)
         rows = EE.merge_recognition(rows, rec_rows, tol_s=args.recognition_tol)
-    label_cols = (args.label_col,) if args.label_col else ("pred_class", "recognized_class",
-                                                          "class_label", "cls_pred",
-                                                          "top1_label", "cls_truth", "label")
+    label_cols = (args.label_col,) if args.label_col else EE.event_label_columns(rows)
+    if args.recognition:
+        label_cols = ("pred_class",)
     events = EE.parse_event_rows(rows, label_cols=label_cols)
     sessions = sorted(set(e.session for e in events))
     windows, bus = load_series_windows(args.series_dir, sessions)
@@ -164,6 +166,7 @@ def main(argv=None):
             "recognition": (os.path.relpath(os.path.abspath(args.recognition), PKG_ROOT).replace("\\", "/")
                             if args.recognition else None),
             "label_cols": list(label_cols),
+            "truth_replay": "cls_truth" in label_cols,
             "filter": {"col": args.filter_col, "value": args.filter_value} if args.filter_col else None,
             "n_rows_input": len(rows),
         },

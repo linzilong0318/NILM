@@ -8,8 +8,8 @@
   "standard": {
    "gap_s": 10,
    "n_total": 129,
-   "n_rapid_dual": 4,
-   "n_pulse_edge": 1,
+   "n_rapid_dual": 0,
+   "n_pulse_edge": 0,
    "note": "gap=10 s 支路阶跃真值；gap≤5 起纳入快速循环双沿",
    "rules": {
     "ms_transient_opt": {
@@ -60,26 +60,26 @@
    "rule_by_kind": {
     "ms_transient_opt": {
      "rapid_dual": {
-      "n": 4,
-      "tp": 4,
-      "R": 1.0
+      "n": 0,
+      "tp": 0,
+      "R": 0.0
      },
      "normal": {
-      "n": 125,
-      "tp": 121,
-      "R": 0.968
+      "n": 129,
+      "tp": 125,
+      "R": 0.969
      }
     },
     "vote3_opt": {
      "rapid_dual": {
-      "n": 4,
-      "tp": 4,
-      "R": 1.0
+      "n": 0,
+      "tp": 0,
+      "R": 0.0
      },
      "normal": {
-      "n": 125,
-      "tp": 119,
-      "R": 0.952
+      "n": 129,
+      "tp": 123,
+      "R": 0.9535
      }
     }
    }
@@ -87,8 +87,8 @@
   "expanded_gap5": {
    "gap_s": 5,
    "n_total": 143,
-   "n_rapid_dual": 42,
-   "n_pulse_edge": 10,
+   "n_rapid_dual": 41,
+   "n_pulse_edge": 11,
    "note": "gap=5 s 支路阶跃真值；gap≤5 起纳入快速循环双沿",
    "rules": {
     "ms_transient_opt": {
@@ -139,26 +139,26 @@
    "rule_by_kind": {
     "ms_transient_opt": {
      "rapid_dual": {
-      "n": 42,
-      "tp": 32,
-      "R": 0.7619
+      "n": 41,
+      "tp": 30,
+      "R": 0.7317
      },
      "normal": {
-      "n": 101,
-      "tp": 97,
-      "R": 0.9604
+      "n": 102,
+      "tp": 98,
+      "R": 0.9608
      }
     },
     "vote3_opt": {
      "rapid_dual": {
-      "n": 42,
-      "tp": 32,
-      "R": 0.7619
+      "n": 41,
+      "tp": 30,
+      "R": 0.7317
      },
      "normal": {
-      "n": 101,
-      "tp": 95,
-      "R": 0.9406
+      "n": 102,
+      "tp": 96,
+      "R": 0.9412
      }
     }
    }
@@ -166,8 +166,8 @@
   "rapid_gap3": {
    "gap_s": 3,
    "n_total": 155,
-   "n_rapid_dual": 63,
-   "n_pulse_edge": 14,
+   "n_rapid_dual": 62,
+   "n_pulse_edge": 15,
    "note": "gap=3 s 支路阶跃真值；gap≤5 起纳入快速循环双沿",
    "rules": {
     "ms_transient_opt": {
@@ -218,26 +218,26 @@
    "rule_by_kind": {
     "ms_transient_opt": {
      "rapid_dual": {
-      "n": 63,
-      "tp": 43,
-      "R": 0.6825
+      "n": 62,
+      "tp": 40,
+      "R": 0.6452
      },
      "normal": {
-      "n": 92,
-      "tp": 88,
-      "R": 0.9565
+      "n": 93,
+      "tp": 89,
+      "R": 0.957
      }
     },
     "vote3_opt": {
      "rapid_dual": {
-      "n": 63,
-      "tp": 43,
-      "R": 0.6825
+      "n": 62,
+      "tp": 40,
+      "R": 0.6452
      },
      "normal": {
-      "n": 92,
-      "tp": 86,
-      "R": 0.9348
+      "n": 93,
+      "tp": 87,
+      "R": 0.9355
      }
     }
    }
@@ -245,8 +245,8 @@
   "rapid_gap2": {
    "gap_s": 2,
    "n_total": 162,
-   "n_rapid_dual": 74,
-   "n_pulse_edge": 17,
+   "n_rapid_dual": 73,
+   "n_pulse_edge": 18,
    "note": "gap=2 s 支路阶跃真值；gap≤5 起纳入快速循环双沿",
    "rules": {
     "ms_transient_opt": {
@@ -297,26 +297,26 @@
    "rule_by_kind": {
     "ms_transient_opt": {
      "rapid_dual": {
-      "n": 74,
-      "tp": 46,
-      "R": 0.6216
+      "n": 73,
+      "tp": 43,
+      "R": 0.589
      },
      "normal": {
-      "n": 88,
-      "tp": 85,
-      "R": 0.9659
+      "n": 89,
+      "tp": 86,
+      "R": 0.9663
      }
     },
     "vote3_opt": {
      "rapid_dual": {
-      "n": 74,
-      "tp": 46,
-      "R": 0.6216
+      "n": 73,
+      "tp": 43,
+      "R": 0.589
      },
      "normal": {
-      "n": 88,
-      "tp": 83,
-      "R": 0.9432
+      "n": 89,
+      "tp": 84,
+      "R": 0.9438
      }
     }
    }
@@ -628,7 +628,7 @@
    }
   }
  },
- "elapsed_s": 2.8,
+ "elapsed_s": 2.0,
  "params": {
   "mean_shift": {
    "win_s": [

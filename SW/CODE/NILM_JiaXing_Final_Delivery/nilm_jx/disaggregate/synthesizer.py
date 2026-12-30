@@ -1,18 +1,9 @@
 # -*- coding: utf-8 -*-
-"""方法D：波形合成近似（会议 A+ 方法：互相关对齐 + 幅值归一化 + PEF 相位修正）。
+"""方法D：在同相电压基波参考系内合成电流波形。
 
-原理
-----
-把每个单负载的【实测整周期电流波形】当作模板，按三步合成多负载电流：
-  1) 互相关对齐：把模板基波与目标电压基波做循环互相关，取使相关最大的循环移位 τ_k
-     （消除不同采集批次的采样相位偏差）；
-  2) 幅值归一化：模板除以自身工作点电流（a_k = 1 对应 P_ref_k），合成电流
-     i_syn(θ) = Σ_k a_k · i_k(θ − τ_k)；
-  3) PEF 相位修正：把每个模板电流旋转到【目标相电压基波】参考系（保留各自 PF 角），
-     使不同负荷的功率因数在叠加时不被抵消。
-幅值系数 a_k 用非负最小二乘（投影梯度）拟合实测整周期波形得到——这就是
-"快速近似分解"：只需 1 个周期波形 + 少量乘法，端侧算力极低。
-
+单负荷与观测均已逐阶去除采样起点偏移。将模板归一到单位有效值，
+非负最小二乘拟合电流有效值，再将各列与参考电压点乘求有功。
+保留电流相对电压的相角和基波占比。
 评估（与实测多负载波形对比）：
   * 功率误差（W / %）与电量误差
   * THD 误差（百分点）
@@ -66,7 +57,7 @@ def build_templates(n_harm: int = N_HARM, n_out: int = N_OUT):
     out = {}
     for k, lab in enumerate(labels):
         i_cyc = _cycle_from_harm(fp[k], n_out)
-        # 归一化：模板 = 单位工作点电流（幅值 1 对应 Pref_k）
+        # 归一化：模板 = 单位有效值电流（系数单位为 A）
         nrm = np.sqrt(np.mean(i_cyc ** 2)) + 1e-12
         i_cyc = i_cyc / nrm
         v_cyc = np.sqrt(2.0) * 233.0 * np.cos(2 * np.pi * np.arange(n_out) / n_out)
@@ -117,8 +108,8 @@ def run(feat: dict, priors=None, circuit=None, n_harm: int = N_HARM,
 
     对每一相、每个 1 s 窗：
       1) 由 15 次谐波重构实测整周期电流波形 x(θ)（PEF 参考系，电压为 √2·Vrms·cosθ）；
-      2) 把该相字典里各类模板按 align_lag 对齐后拼成字典矩阵；
-      3) nnls_pg 求幅值 a_k -> 功率 P_k = a_k * P_ref_k；
+      2) 把该相字典里各类模板直接拼成字典矩阵；
+      3) nnls_pg 求幅值 a_k -> 功率 P_k = a_k * mean(v * i_k)；
       4) 合成波形 i_syn，与 x 比较功率/THD/V-I 几何量。
     返回 P_hat(n,6)、波形对比表、耗时。
     """
@@ -143,14 +134,9 @@ def run(feat: dict, priors=None, circuit=None, n_harm: int = N_HARM,
         labs = [l for l in labels_all if circuit.get(l, 0) in brs]
         if not labs:
             continue
-        # ---- 1)+3) 模板互相关对齐 + PEF 相位修正（每相只做一次）
-        Dc = np.zeros((n_out, len(labs)))
-        for j, lab in enumerate(labs):
-            it = tmpl[lab]["i"].copy()
-            it = it / (np.sqrt(np.mean(it ** 2)) + 1e-12)     # 幅值归一化（单位 RMS）
-            tau = align_lag(it, ref_cos)                       # 互相关对齐
-            Dc[:, j] = np.roll(it, tau)
-            lags[f"{phase}:{lab}"] = int(tau)
+        # 模板与观测已按各自电压参考对齐，再对电流作互相关移位会改变功率因数角。
+        Dc = np.column_stack([tmpl[lab]["i"] for lab in labs])
+        lags.update({f"{phase}:{lab}": 0 for lab in labs})
         L = float(np.linalg.norm(Dc, 2) ** 2) + 1e-12
         # ---- 2) 实测整周期电流波形（PEF 参考系），批量构造 X(n_out, n)
         idxs = np.arange(0, n, max(1, sub_sample))
@@ -169,8 +155,8 @@ def run(feat: dict, priors=None, circuit=None, n_harm: int = N_HARM,
             A = A_new
         Isyn = Dc @ A
         # ---- 5) 幅值 -> 有功（Vrms*I*PF），可选按实测相功率守恒
-        ph_ang = np.array([np.angle(tmpl[l]["ifp"][0]) for l in labs])
-        Pk_all = Vrms[idxs, pi][None, :] * A * np.cos(ph_ang)[:, None]
+        pf = (np.sqrt(2.0) * ref_cos @ Dc) / n_out
+        Pk_all = Vrms[idxs, pi][None, :] * A * pf[:, None]
         Pk_all = np.maximum(Pk_all, 0.0)
         if conserve:
             tot = Pk_all.sum(axis=0)[None, :]

@@ -12,7 +12,7 @@
   power_based.py   方法A：事件驱动功率分摊（ΔP 字典子集匹配 + 活跃集合滚动）
   sparse.py        方法B：分相谐波相量字典 + FISTA 稀疏编码（L1 + 非负）
   nmf.py           方法C：功率/谐波特征矩阵的非负矩阵分解（乘性更新）
-  synthesizer.py   方法D：单负载波形互相关对齐 + 幅值归一化 + PEF 相位修正合成（会议 A+ 法）
+  synthesizer.py   方法D：按电压参考重构单位有效值波形，非负拟合电流并折算有功
   vi_subtract.py   方法E：V-I 轨迹幅度归一化相减（辅助验证/单负荷识别）
   ../evaluate/disagg.py  统一评估（逐秒 / 电量 / 占比 / 误报漏报 / 耗时）
 
@@ -37,7 +37,8 @@ from .. import config as C
 from ..io import loader as L
 from ..utils import signal as S
 
-T4_CACHE = os.path.join(C.CACHE_ROOT, "t4")
+# 旧缓存采用相反的 DFT 虚部符号和单次相角补偿，不可混用。
+T4_CACHE = os.path.join(C.CACHE_ROOT, "t4", "dft_neg_h_v2")
 PRIOR_NPZ = os.path.join(T4_CACHE, "prior_lib.npz")
 PRIOR_JSON = os.path.join(T4_CACHE, "prior_lib.json")
 FEAT_DIR = os.path.join(T4_CACHE, "feat")
@@ -92,7 +93,7 @@ def block_phasors(x: np.ndarray, win: int = C.FS, n_harm: int = N_HARM):
     nb = n // win
     blocks = np.asarray(x[:n], dtype=np.float64).reshape(nb, win)
     blocks = blocks - blocks.mean(axis=1, keepdims=True)
-    bc, bs = _harm_basis(win)
+    bc, bs = _harm_basis(win, n_harm=n_harm)
     a = blocks @ bc / win            # Re((1/n)Σ x e^{-jwt})
     b = -(blocks @ bs) / win         # Im((1/n)Σ x e^{-jwt})
     # 标准相量约定 x = Re(√2 X e^{jwt}) -> X = √2 (a + j b)（RMS 幅值，相位 = 初相）
@@ -100,10 +101,18 @@ def block_phasors(x: np.ndarray, win: int = C.FS, n_harm: int = N_HARM):
 
 
 def rotate_to_vref(ivals: np.ndarray, v1: np.ndarray) -> np.ndarray:
-    """把电流谐波相量旋转到"电压基波过零"参考系（相间可比）。"""
-    v1 = np.asarray(v1, np.complex128)
-    ref = np.angle(v1)
-    return ivals * np.exp(-1j * ref)[:, None]
+    """各阶按 h 倍电压基波相角去除共同时间偏移。列从 h=1 起连续排列。"""
+    v1 = np.asarray(v1, np.complex128).reshape(-1)
+    ivals = np.asarray(ivals, np.complex128)
+    if ivals.ndim != 2 or ivals.shape[0] != v1.size:
+        raise ValueError("每一电流相量窗必须对应一个电压基波参考")
+    orders = np.arange(1, ivals.shape[1] + 1)
+    return ivals * np.exp(-1j * np.angle(v1)[:, None] * orders)
+
+
+def _phasor_median(ph):
+    """对正交分量分别取中位数，避免按复数实部排序后任意选择虚部。"""
+    return np.median(ph.real, axis=0) + 1j * np.median(ph.imag, axis=0)
 
 
 def single_load_stats(path: str, n_harm: int = N_HARM):
@@ -145,7 +154,7 @@ def single_load_stats(path: str, n_harm: int = N_HARM):
     ph = block_phasors(iblk.ravel(), win=C.FS, n_harm=n_harm)   # (n_mask, n_harm)
     vph = block_phasors(vb[mask].ravel(), win=C.FS, n_harm=1)  # (n_mask,1)
     ph = rotate_to_vref(ph, vph[:, 0])
-    fp = np.median(ph, axis=0)
+    fp = _phasor_median(ph)
     amps = np.abs(ph)
     thd = 100.0 * np.sqrt(np.sum(amps[:, 1:] ** 2, axis=1)) / np.maximum(amps[:, 0], 1e-12)
     # 平均整周期模板（活动段中功率最接近中位数的那 10 s）
@@ -254,7 +263,7 @@ def build_prior_library(verbose: bool = True, use_cache: bool = True):
             "Vrms": float(np.median([e["Vrms"] for e in es])),
             "channel": int(np.bincount([e["channel"] for e in es]).argmax()),
             "n_seg": len(es),
-            "fp_complex": np.median(np.stack([e["fp_complex"] for e in es]), axis=0),
+            "fp_complex": _phasor_median(np.stack([e["fp_complex"] for e in es])),
             "P_levels": sorted({round(v, 1) for e in es for v in e["P_levels"]}),
         }
     # 类别 -> 支路（来自单负载录制通道；与真值事件 cid 一致性可对照）
@@ -397,10 +406,9 @@ def build_phase_features(sid: str, verbose: bool = True):
                 ib = z[f"MCB{k}_I"][:n].reshape(nb, win).astype(np.float64)
                 vb = z[f"MCB{k}_V"][:n].reshape(nb, win).astype(np.float64)
                 # 整秒块同步 DFT（6400 = 50*128 整周期，无泄漏）：X = √2 (a + j b)，RMS 幅值
-                iph = (ib @ bc + 1j * (ib @ bs)) * (SQ2 / win)
-                v1 = (vb @ bc1 + 1j * (vb @ bs1)) * (SQ2 / win)
-                # PEF 相位修正：各支路电流旋转到【自身电压基波】参考系（保留 PF，跨支路可比）
-                Hbr[:, k - 1, :] = iph * np.exp(-1j * np.angle(v1[:, 0]))[:, None]
+                iph = (ib @ bc - 1j * (ib @ bs)) * (SQ2 / win)
+                v1 = (vb @ bc1 - 1j * (vb @ bs1)) * (SQ2 / win)
+                Hbr[:, k - 1, :] = rotate_to_vref(iph, v1)
                 Vr[:, k - 1] = np.sqrt((vb ** 2).mean(axis=1))
                 pbr[:, k - 1] = (vb * ib).mean(axis=1)
             t_all.append(ts[:n:win])

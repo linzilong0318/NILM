@@ -166,8 +166,10 @@ def main(argv=None):
     model_names = sorted(models.keys())
     guard = None
     guard_path = os.path.join(MODEL_ROOT, "steady_multiload_phase20_knn_deploy.json")
-    if "steady_multiload" in models and os.path.exists(guard_path):
+    if "steady_multiload" in models:
         guard = DEP.load_deploy_model(guard_path)
+        if guard["classes"] != models["steady_multiload"]["classes"] or guard["feature_names_all"] != list(CP.PHASE_FEATURE_NAMES):
+            raise ValueError("phase20 守门模型与主模型类别或特征顺序不兼容")
     print(f"[offline] models: {model_names}" + (f" (+ phase20 guard for steady_multiload, thr={guard['open_set']['threshold']:.4f})" if guard else ""))
     inp = os.path.abspath(args.input)
     if os.path.isfile(inp):
@@ -284,8 +286,7 @@ def main(argv=None):
         key = model_name.replace("steady_", "")
         truth = [r for r in rows_s if r["true_class"]]
         accepted = [r for r in rows_s if r[f"{key}_accepted"] == 1]
-        correct = [r for r in rows_s if r[f"{key}_pred"] == r["true_class"]] if truth else []
-        corr_acc = [r for r in accepted if r["true_class"] and r[f"{key}_pred"] == r["true_class"]]
+        correct = [r for r in truth if r[f"{key}_pred"] == r["true_class"]] if truth else []
         out = {
             "n_windows": len(rows_s),
             "n_with_truth": len(truth),
@@ -293,11 +294,7 @@ def main(argv=None):
             "rejected": len(rows_s) - len(accepted),
             "accept_rate": round(len(accepted) / len(rows_s), 4),
             "top1_accuracy_all_truth": round(len(correct) / len(truth), 4) if truth else None,
-            "accepted_correct": len(corr_acc),
-            "accepted_accuracy": round(len(corr_acc) / max(len(accepted), 1), 4) if accepted else None,
-            "open_set_accuracy": round(
-                (len(corr_acc) + sum(1 for r in rows_s if r["true_class"] and r[f"{key}_accepted"] == 0)) /
-                max(len(truth), 1), 4) if truth else None,
+            **DEP.open_set_counts(truth, key, set(models[model_name]["classes"])),
         }
         return out
 
@@ -339,11 +336,12 @@ def main(argv=None):
                 if out_scope else None,
             }
         if mn == "steady_all21" and truth_rows:
+            in_scope = [r for r in truth_rows if r["true_class"] in all21_classes]
             entry["all21_scope"] = {
-                "in_scope_n": len(truth_rows),
+                "in_scope_n": len(in_scope),
                 "accept_and_correct": round(
-                    sum(1 for r in truth_rows if r["all21_accepted"] == 1 and r["all21_pred"] == r["true_class"]) /
-                    max(len(truth_rows), 1), 4),
+                    sum(1 for r in in_scope if r["all21_accepted"] == 1 and r["all21_pred"] == r["true_class"]) /
+                    len(in_scope), 4) if in_scope else None,
             }
         summary["models"][mn] = entry
     summary["elapsed_s"] = round(time.time() - t0, 2)

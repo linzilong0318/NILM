@@ -3,11 +3,12 @@
 
 产出
 ----
-  outputs/events/truth_standard_129.csv        §16.4 标准真值（支路阶跃 gap=10 s）
-  outputs/events/truth_expanded_gap5_143.csv   扩增真值（gap=5 s，含部分快速双沿）
-  outputs/events/truth_rapid_gap3_155.csv      补录真值（gap=3 s，补全 ≥4 s 周期的快速循环双沿）
-  outputs/events/truth_audited_all.csv         三口径合并总表（含来源/分支/快速标记/总线校验）
-  outputs/metrics/event_truth_audit.json       优化路径在三口径下的召回率/FDR/分档/漏检样本
+  outputs/events/truth_standard.csv           支路阶跃 gap=10 s
+  outputs/events/truth_expanded_gap5.csv      支路阶跃 gap=5 s
+  outputs/events/truth_rapid_gap3.csv         支路阶跃 gap=3 s
+  outputs/events/truth_rapid_gap2.csv         支路阶跃 gap=2 s
+  outputs/events/truth_audited_all.csv        四种间隔的参考事件与快速标志
+  outputs/metrics/event_truth_audit.json      整体指标和统一配对后的分层召回率
 
 说明
 ----
@@ -71,23 +72,30 @@ def build_truth(sid, ser, gap):
             groups.append(cur)
             cur = [r]
     groups.append(cur)
-    # 同一支路事件序列，用于标记“快速双沿”
-    by_branch = {}
-    for r in raw:
-        by_branch.setdefault(r["branch"], []).append(r["t"])
+    # 只比较同一支路、不同组的相邻原始沿。组均值不能用作任一支路的实际投切时刻。
+    previous = {}
+    nearest = [None] * len(groups)
+    pulse_edges = set()
+    for gi, group in enumerate(groups):
+        for edge in group:
+            br = edge["branch"]
+            if br in previous:
+                prev_gi, prev = previous[br]
+                if prev_gi != gi:
+                    dt = edge["t"] - prev["t"]
+                    for idx in (prev_gi, gi):
+                        if nearest[idx] is None or dt < nearest[idx]:
+                            nearest[idx] = dt
+                    if dt <= 10.0 and np.sign(edge["dp"]) != np.sign(prev["dp"]):
+                        pulse_edges.add(prev_gi)
+            previous[br] = gi, edge
     rows = []
     events = []
     for gi, g in enumerate(groups):
         tt = float(np.mean([x["t"] for x in g]))
         dp = float(np.sum([x["dp"] for x in g]))
         branches = sorted(set(x["branch"] for x in g))
-        # 与该组同支路最近事件间隔（前后）
-        same_gap = 999.0
-        for br in branches:
-            for ts in by_branch[br]:
-                if abs(ts - tt) < 1e-6:
-                    continue
-                same_gap = min(same_gap, abs(ts - tt))
+        same_gap = nearest[gi]
         # 总线短窗/长窗诊断
         def med_step(a0, a1, b0, b1):
             m1 = (t5 >= tt + a0) & (t5 <= tt + a1)
@@ -103,19 +111,12 @@ def build_truth(sid, ser, gap):
         if m_pk1.sum() and m_pk2.sum():
             peak = float(max(np.max(np.abs(p5[m_pk2] - np.median(p5[m_pk1]))),
                              np.max(np.abs(p5[m_pk1] - np.median(p5[m_pk2])))))
-        is_rapid = same_gap <= 10.0
-        # 与同支路下一沿是否反向（脉冲双沿）
-        nxt = None
-        for r in raw:
-            if r["branch"] in branches and r["t"] > tt + 1e-6:
-                if nxt is None or r["t"] < nxt["t"]:
-                    nxt = r
-        pulse_edge = bool(nxt is not None and (nxt["t"] - tt) <= 10.0 and np.sign(nxt["dp"]) != np.sign(dp))
+        is_rapid = same_gap is not None and same_gap <= 10.0
         rows.append({
             "session": sid, "truth_id": gi + 1, "t_rel": round(tt - t0, 2), "t_epoch": round(tt, 3),
             "dp_w": round(dp, 1), "branches": "+".join(str(b) for b in branches),
-            "n_branches": len(branches), "same_branch_nearest_gap_s": round(same_gap, 2) if same_gap < 900 else None,
-            "is_rapid_dual": int(is_rapid), "pulse_edge": int(pulse_edge),
+            "n_branches": len(branches), "same_branch_nearest_gap_s": round(same_gap, 2) if same_gap is not None else None,
+            "is_rapid_dual": int(is_rapid), "pulse_edge": int(gi in pulse_edges),
             "step_short_w": None if not np.isfinite(step_short) else round(step_short, 1),
             "step_long_w": None if not np.isfinite(step_long) else round(step_long, 1),
             "peak_w": None if not np.isfinite(peak) else round(peak, 1),
@@ -136,6 +137,21 @@ def eval_rule(det, truth):
         "FDR": round(fp / max(tp + fp, 1e-9), 4),
         "R_within_3s": round(tp3 / max(tp3 + fn3, 1e-9), 4),
     }
+
+
+def recall_by_kind(sessions):
+    """按全精度真值索引分层。每个会话统一配对，检测结果不得在两层分别认领。"""
+    counts = {name: {"n": 0, "tp": 0} for name in ("rapid_dual", "normal")}
+    for det, truth, rows in sessions:
+        pairs, _, _, _ = S42.match_global(det, truth, 6.0)
+        matched = {i for i, _, _, _ in pairs}
+        for i, row in enumerate(rows):
+            group = counts["rapid_dual" if row["is_rapid_dual"] else "normal"]
+            group["n"] += 1
+            group["tp"] += int(i in matched)
+    for group in counts.values():
+        group["R"] = round(group["tp"] / max(group["n"], 1), 4)
+    return counts
 
 
 def rapid_aware_events(ev, series):
@@ -228,16 +244,8 @@ def main():
             }
         # 按快速/普通真值分别召回（仅主配置两路径）
         for rn in ("ms_transient_opt", "vote3_opt"):
-            for grp_name, pred in (("rapid_dual", lambda r: r["is_rapid_dual"] == 1),
-                                   ("normal", lambda r: r["is_rapid_dual"] == 0)):
-                hits = tot = 0
-                for s in SESSIONS:
-                    rs = [r for r in rows_by[s][name] if pred(r)]
-                    tr = [(r["t_epoch"], r["dp_w"]) for r in rs]
-                    _, a, _, b = S42.match_global(det_by[s][rn], tr, 6.0)
-                    hits += a; tot += a + b
-                out["truth_sets"][name].setdefault("rule_by_kind", {}).setdefault(rn, {})[grp_name] = {
-                    "n": tot, "tp": hits, "R": round(hits / max(tot, 1), 4)}
+            out["truth_sets"][name].setdefault("rule_by_kind", {})[rn] = recall_by_kind(
+                (det_by[s][rn], truth_by[s][name], rows_by[s][name]) for s in SESSIONS)
 
     for sid in SESSIONS:
         out["per_session"][sid] = {}

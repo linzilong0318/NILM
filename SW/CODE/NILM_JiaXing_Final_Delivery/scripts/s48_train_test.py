@@ -128,7 +128,7 @@ def group_cv_knn(d, k: int = 5, topk: int = 30):
         "macro_f1_mean": round(float(np.mean(macro)), 4),
         "macro_f1_std": round(float(np.std(macro)), 4),
         "per_fold": fold_rows,
-        "protocol": "按片段 group 分组 5 折（fold 列）；每折 Fisher-30 + 标准化 + kNN 仅在训练折拟合",
+        "protocol": f"按片段 group 分组 {len(accs)} 折（fold 列）；每折 Fisher-{topk} + 标准化 + kNN 仅在训练折拟合",
     }
 
 

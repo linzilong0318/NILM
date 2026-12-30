@@ -205,24 +205,20 @@ def run_session(sid, verbose=True):
                             Act=rA["Act"], labels=np.array(rA["labels"], dtype=object))
     # ---------------- 方法B
     print("--- 方法B 分相谐波稀疏编码")
-    lam_best, best_mae = None, np.inf
-    for lam in (0.02, 0.05, 0.10):
-        with E.ResourceMonitor() as mon:
-            rB = MB.run(feat, lam_frac=lam, verbose=False)
-        m = E.per_branch_metrics(P_true, rB["P_hat"])["overall"]["mae"]
-        print("    lam=%.2f -> MAE=%.1fW (%.1fs)" % (lam, m, rB["runtime_s"]))
-        if m < best_mae:
-            best_mae, lam_best, rB_best, mem_b = m, lam, rB, mon.peak_mb
-    results["B_sparse"] = E.summarize_all("B_sparse", P_true, rB_best["P_hat"], t,
-                                          runtime_s=rB_best["runtime_s"], peak_mb=mem_b,
+    # 两场使用同一预设值，支路真值仅用于事后评估。
+    lam = 0.10
+    with E.ResourceMonitor() as mon:
+        rB = MB.run(feat, lam_frac=lam, verbose=False)
+    results["B_sparse"] = E.summarize_all("B_sparse", P_true, rB["P_hat"], t,
+                                          runtime_s=rB["runtime_s"], peak_mb=mon.peak_mb,
                                           circuit_prior=D.circuit_prior())
-    results["B_sparse"]["lam_frac"] = lam_best
-    results["B_sparse"]["fit_resid_mean"] = float(np.mean(rB_best["fit_resid"]))
-    results["B_sparse"]["nnz_mean"] = rB_best["nnz_mean"]
+    results["B_sparse"]["lam_frac"] = lam
+    results["B_sparse"]["fit_resid_mean"] = float(np.mean(rB["fit_resid"]))
+    results["B_sparse"]["nnz_mean"] = rB["nnz_mean"]
     np.savez_compressed(os.path.join(DIS, f"{sid}_B_sparse.npz"),
-                        P_hat=rB_best["P_hat"], P_true=P_true, P_bus=p_bus, t=t,
-                        P_class=rB_best["P_class"],
-                        labels=np.array(rB_best["labels"], dtype=object))
+                        P_hat=rB["P_hat"], P_true=P_true, P_bus=p_bus, t=t,
+                        P_class=rB["P_class"],
+                        labels=np.array(rB["labels"], dtype=object))
     # ---------------- 方法C
     print("--- 方法C NMF")
     for tag, rnd in (("C_nmf_prior", False), ("C_nmf_rnd", True)):
@@ -267,11 +263,11 @@ def run_session(sid, verbose=True):
     print("  绘图 ...")
     fig_stacked(t, P_true, "GT branch power (cumulative) %s" % sid,
                 os.path.join(FIG, f"fig_{sid}_stack_truth.png"))
-    fig_stacked(t, rB_best["P_hat"], "B_sparse estimate (cumulative) %s" % sid,
+    fig_stacked(t, rB["P_hat"], "B_sparse estimate (cumulative) %s" % sid,
                 os.path.join(FIG, f"fig_{sid}_stack_est_B.png"))
     fig_stacked(t, rA["P2"], "A2_share estimate (cumulative) %s" % sid,
                 os.path.join(FIG, f"fig_{sid}_stack_est_A2.png"))
-    fig_err_ts(t, P_true, rB_best["P_hat"], "per-second |err| (60s MAE) B_sparse %s" % sid,
+    fig_err_ts(t, P_true, rB["P_hat"], "per-second |err| (60s MAE) B_sparse %s" % sid,
                os.path.join(FIG, f"fig_{sid}_err_ts_B.png"))
     fig_class_mae({k: results[k]["per_second"]["branches"] for k in results
                    if k.startswith(("A2", "B_", "C_nmf_prior", "D_"))},

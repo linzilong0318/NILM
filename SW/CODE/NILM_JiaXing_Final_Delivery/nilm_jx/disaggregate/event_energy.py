@@ -15,7 +15,7 @@
 
 算法
 ----
-- ON 事件：为对应类别新增一个活跃实例（功率 = |ΔP|）；
+- ON 事件：为对应类别新增一个活跃实例（功率 = |ΔP|）；6
 - OFF 事件：优先在同类活跃实例中按功率最接近原则匹配并移除；若识别为未知，
   则在全类别活跃实例中按功率容差匹配（容差 = max(abs_tol, rel_tol·max(P,|ΔP|))）；
 - MODE/STEP 事件：对对应类别活跃实例做功率增量更新（ΔP 可正可负）；
@@ -949,6 +949,10 @@ def attach_bus_comparison(result: Dict[str, Any], bus_series: Dict[str, Dict[str
     bus_rows = [r for r in sess_rows if r.get("bus_total_kwh") is not None]
     bus_tot = sum(r.get("bus_total_kwh", 0.0) for r in bus_rows)
     result["summary"]["bus_compared_sessions"] = len(bus_rows)
+    result["summary"]["session_abs_residual_kwh"] = round(
+        sum(abs(r["unattributed_residual_kwh"]) for r in bus_rows), 6)
+    result["summary"]["overallocated_sessions"] = sum(
+        r["unattributed_residual_kwh"] < 0 for r in bus_rows)
     if bus_tot > 0:
         # 仅统计参与了总线对比的会话归因电量，避免未提供总线序列的会话混入分子。
         attr_bus = sum(r.get("attributed_total_kwh", 0.0) for r in bus_rows)

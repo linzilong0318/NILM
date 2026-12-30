@@ -340,14 +340,13 @@ def load_models():
     return models
 
 
-def metrics_from_rows(rows, model_key, subset=None):
+def metrics_from_rows(rows, model_key, classes, subset=None):
     rr = [r for r in rows if r["model_key"] == model_key and (subset is None or subset(r))]
     if not rr:
         return None
     n = len(rr)
     top1_ok = sum(1 for r in rr if r["c_pred"] == r["true_class"])
     acc = sum(1 for r in rr if r["c_accepted"])
-    corr_acc = sum(1 for r in rr if r["c_accepted"] and r["c_pred"] == r["true_class"])
     rej = sum(1 for r in rr if not r["c_accepted"])
     base_acc = sum(1 for r in rr if r["c_base_accepted"])
     guard_rr = [r for r in rr if r["c_guard_enabled"]]
@@ -357,9 +356,7 @@ def metrics_from_rows(rows, model_key, subset=None):
         "base_accept_rate": round(base_acc / n, 4),
         "guard_accept_rate": round(guard_acc / len(guard_rr), 4) if guard_rr else None,
         "accept_rate": round(acc / n, 4), "accepted_n": acc, "rejected_n": rej,
-        "accepted_accuracy": round(corr_acc / max(acc, 1), 4),
-        "accepted_correct": corr_acc,
-        "open_set_accuracy": round((corr_acc + rej) / n, 4),
+        **DEP.open_set_counts(rr, "c", classes),
     }
 
 
@@ -451,11 +448,12 @@ def stage_pred_clips(manifest_rows, py_feats, models):
     write_csv(os.path.join(RES_DIR, "prediction_parity_clips.csv"), rows)
     summary = {}
     for mk in ("all21", "multiload"):
-        summary[f"{mk}_overall"] = metrics_from_rows(rows, mk)
+        classes = set(models["steady_" + mk]["classes"])
+        summary[f"{mk}_overall"] = metrics_from_rows(rows, mk, classes)
         summary[f"{mk}_all21_test"] = metrics_from_rows(
-            rows, mk, lambda r: r["dataset"] == "all21" and r["split"] == "test")
+            rows, mk, classes, lambda r: r["dataset"] == "all21" and r["split"] == "test")
         summary[f"{mk}_multiload_test"] = metrics_from_rows(
-            rows, mk, lambda r: r["dataset"] == "multiload" and r["split"] == "test")
+            rows, mk, classes, lambda r: r["dataset"] == "multiload" and r["split"] == "test")
     multi_classes = set(models["steady_multiload"]["classes"])
     sub_in = [r for r in rows if r["model_key"] == "multiload" and r["true_class"] in multi_classes]
     sub_out = [r for r in rows if r["model_key"] == "multiload" and r["true_class"] not in multi_classes]

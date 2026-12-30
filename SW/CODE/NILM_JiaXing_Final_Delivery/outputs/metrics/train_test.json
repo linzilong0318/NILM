@@ -5239,7 +5239,7 @@
       "macro_f1": 0.5833
      }
     ],
-    "protocol": "按片段 group 分组 5 折（fold 列）；每折 Fisher-30 + 标准化 + kNN 仅在训练折拟合"
+    "protocol": "按片段 group 分组 5 折（fold 列）；每折 Fisher-16 + 标准化 + kNN 仅在训练折拟合"
    },
    "elapsed_s": 6.5
   },
@@ -6654,7 +6654,7 @@
       "macro_f1": 0.8654
      }
     ],
-    "protocol": "按片段 group 分组 5 折（fold 列）；每折 Fisher-30 + 标准化 + kNN 仅在训练折拟合"
+    "protocol": "按片段 group 分组 5 折（fold 列）；每折 Fisher-16 + 标准化 + kNN 仅在训练折拟合"
    },
    "elapsed_s": 1.5
   },
@@ -10214,7 +10214,7 @@
       "macro_f1": 0.4784
      }
     ],
-    "protocol": "按片段 group 分组 5 折（fold 列）；每折 Fisher-30 + 标准化 + kNN 仅在训练折拟合"
+    "protocol": "按片段 group 分组 5 折（fold 列）；每折 Fisher-20 + 标准化 + kNN 仅在训练折拟合"
    },
    "elapsed_s": 1.5
   },
@@ -11287,7 +11287,7 @@
       "macro_f1": 0.8634
      }
     ],
-    "protocol": "按片段 group 分组 5 折（fold 列）；每折 Fisher-30 + 标准化 + kNN 仅在训练折拟合"
+    "protocol": "按片段 group 分组 5 折（fold 列）；每折 Fisher-20 + 标准化 + kNN 仅在训练折拟合"
    },
    "elapsed_s": 0.6
   }

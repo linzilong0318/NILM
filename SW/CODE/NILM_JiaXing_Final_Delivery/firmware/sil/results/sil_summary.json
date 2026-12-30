@@ -805,7 +805,12 @@
     "rejected_n": 0,
     "accepted_accuracy": 1.0,
     "accepted_correct": 58,
-    "open_set_accuracy": 1.0
+    "open_set_accuracy": 1.0,
+    "known_n": 58,
+    "known_correct_accepted": 58,
+    "known_rejected": 0,
+    "unknown_n": 0,
+    "unknown_rejected": 0
    },
    "all21_all21_test": {
     "n": 42,
@@ -817,7 +822,12 @@
     "rejected_n": 0,
     "accepted_accuracy": 1.0,
     "accepted_correct": 42,
-    "open_set_accuracy": 1.0
+    "open_set_accuracy": 1.0,
+    "known_n": 42,
+    "known_correct_accepted": 42,
+    "known_rejected": 0,
+    "unknown_n": 0,
+    "unknown_rejected": 0
    },
    "all21_multiload_test": {
     "n": 16,
@@ -829,7 +839,12 @@
     "rejected_n": 0,
     "accepted_accuracy": 1.0,
     "accepted_correct": 16,
-    "open_set_accuracy": 1.0
+    "open_set_accuracy": 1.0,
+    "known_n": 16,
+    "known_correct_accepted": 16,
+    "known_rejected": 0,
+    "unknown_n": 0,
+    "unknown_rejected": 0
    },
    "multiload_overall": {
     "n": 58,
@@ -841,7 +856,12 @@
     "rejected_n": 33,
     "accepted_accuracy": 1.0,
     "accepted_correct": 25,
-    "open_set_accuracy": 1.0
+    "open_set_accuracy": 0.7759,
+    "known_n": 38,
+    "known_correct_accepted": 25,
+    "known_rejected": 13,
+    "unknown_n": 20,
+    "unknown_rejected": 20
    },
    "multiload_all21_test": {
     "n": 42,
@@ -853,7 +873,12 @@
     "rejected_n": 31,
     "accepted_accuracy": 1.0,
     "accepted_correct": 11,
-    "open_set_accuracy": 1.0
+    "open_set_accuracy": 0.7381,
+    "known_n": 22,
+    "known_correct_accepted": 11,
+    "known_rejected": 11,
+    "unknown_n": 20,
+    "unknown_rejected": 20
    },
    "multiload_multiload_test": {
     "n": 16,
@@ -865,7 +890,12 @@
     "rejected_n": 2,
     "accepted_accuracy": 1.0,
     "accepted_correct": 14,
-    "open_set_accuracy": 1.0
+    "open_set_accuracy": 0.875,
+    "known_n": 16,
+    "known_correct_accepted": 14,
+    "known_rejected": 2,
+    "unknown_n": 0,
+    "unknown_rejected": 0
    },
    "multiload_in_scope": {
     "n": 38,

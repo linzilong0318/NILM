@@ -49,6 +49,8 @@ def _knn_dist_scores_excluding_groups(Z: np.ndarray, groups: np.ndarray, k: int 
     Z = np.asarray(Z, dtype=np.float64)
     groups = np.asarray(groups).astype(str)
     n = Z.shape[0]
+    if groups.shape != (n,) or np.unique(groups).size < 2:
+        raise ValueError("留组标定需要每窗一个组号且至少两个不同组")
     k = int(min(max(1, k), max(1, n - 1)))
     out = np.full(n, np.inf, dtype=np.float64)
     Z2 = (Z ** 2).sum(axis=1)
@@ -58,8 +60,7 @@ def _knn_dist_scores_excluding_groups(Z: np.ndarray, groups: np.ndarray, k: int 
         d2[groups == groups[i]] = np.inf
         finite = d2[np.isfinite(d2)]
         if finite.size == 0:
-            out[i] = 0.0
-            continue
+            raise ValueError("无有限的组外邻居，无法标定开放集门限")
         kk = min(k, finite.size)
         part = np.partition(finite, kk - 1)[:kk]
         out[i] = float(np.sqrt(max(float(part.mean()), 0.0)))
@@ -72,6 +73,8 @@ def fit_deploy_knn(Xtr: np.ndarray, ytr, topk: int = DEFAULT_TOPK, k: int = DEFA
     """在训练集上拟合可部署 kNN 模型字典（Fisher 选特征、标准化、原型、开放集门限）。"""
     Xtr = np.asarray(Xtr, dtype=np.float64)
     ytr = np.asarray(ytr).astype(str)
+    if not np.isfinite(Xtr).all() or k < 1 or not 0 < target_accept <= 1:
+        raise ValueError("训练特征须有限，k 为正数，目标接受率在 (0,1] 内")
     topk = int(min(max(1, topk), Xtr.shape[1]))
     sc = SEL.fisher_score(Xtr, ytr)
     cols = np.where(SEL.rank_topk(sc, topk))[0]
@@ -94,7 +97,6 @@ def fit_deploy_knn(Xtr: np.ndarray, ytr, topk: int = DEFAULT_TOPK, k: int = DEFA
         "feature_set": str(feature_set),
         "input_dim": int(Xtr.shape[1]),
         "feature_names_all": None,  # 由 attach_feature_names 填入
-        "selected_features": None,  # 由 attach_feature_names 填入
         "model": "knn",
         "k": int(k),
         "weights": "distance",
@@ -155,6 +157,38 @@ def load_deploy_model(path_or_dict):
     return m
 
 
+def open_set_counts(rows, key, classes):
+    """仅评有标签样本。已知类需接受且判对，范围外类需拒识。"""
+    truth = [r for r in rows if r["true_class"]]
+    known = [r for r in truth if r["true_class"] in classes]
+    accepted = [r for r in truth if r[key + "_accepted"]]
+    hits = sum(r[key + "_accepted"] and r[key + "_pred"] == r["true_class"] for r in known)
+    rejected = sum(not r[key + "_accepted"] for r in known)
+    unknown_ok = len(truth) - len(accepted) - rejected
+    return {
+        "known_n": len(known), "known_correct_accepted": hits,
+        "known_rejected": rejected, "unknown_n": len(truth) - len(known),
+        "unknown_rejected": unknown_ok, "accepted_correct": hits,
+        "accepted_accuracy": round(hits / len(accepted), 4) if accepted else None,
+        "open_set_accuracy": round((hits + unknown_ok) / len(truth), 4) if truth else None,
+    }
+
+
+
+def _stable_neighbors(d2, k):
+    """仅对入围近邻排序。第 k 位跨界并列时按原型行号打破平局。"""
+    if k >= d2.shape[1]:
+        return np.argsort(d2, axis=1, kind="stable")
+    part = np.argpartition(d2, (k - 1, k), axis=1)[:, :k + 1]
+    vals = np.take_along_axis(d2, part, axis=1)
+    tie = vals[:, k - 1] == vals[:, k]
+    order = np.lexsort((part[:, :k], vals[:, :k]), axis=1)
+    idx = np.take_along_axis(part[:, :k], order, axis=1)
+    if tie.any():
+        idx[tie] = np.argsort(d2[tie], axis=1, kind="stable")[:, :k]
+    return idx
+
+
 def predict_deploy(model: dict, Xall: np.ndarray, batch: int = 512):
     """按与 C 端完全相同的公式推理。
 
@@ -163,6 +197,8 @@ def predict_deploy(model: dict, Xall: np.ndarray, batch: int = 512):
     """
     m = load_deploy_model(model) if not isinstance(model, dict) or "_proto" not in model else model
     Z = (np.asarray(Xall, dtype=np.float64)[:, m["_idx"]] - m["_mean"]) / m["_scale"]
+    valid = np.isfinite(Z).all(axis=1)
+    Z[~valid] = 0.0
     P = m["_proto"]
     plab = m["_plab"]
     classes = list(m["classes"])
@@ -180,18 +216,20 @@ def predict_deploy(model: dict, Xall: np.ndarray, batch: int = 512):
         d2 = P2[None, :] - 2.0 * (Zb @ P.T) + (Zb ** 2).sum(axis=1)[:, None]
         np.maximum(d2, 0.0, out=d2)
         # 稳定排序：距离相同时按原型索引，与 C 的稳定选择一致
-        idx = np.argsort(d2, axis=1, kind="stable")[:, :k]
+        idx = _stable_neighbors(d2, k)
         dd = np.take_along_axis(d2, idx, axis=1)
         w = 1.0 / (np.sqrt(dd) + 1e-9)
         lab = plab[idx]
-        for j in range(k):
-            for c in range(K):
-                probs[s:e, c] += np.where(lab[:, j] == c, w[:, j], 0.0)
+        np.add.at(probs[s:e], (np.arange(e - s)[:, None], lab), w)
         ps = probs[s:e].sum(axis=1, keepdims=True)
         probs[s:e] = np.where(ps > 0, probs[s:e] / np.where(ps > 0, ps, 1.0), 1.0 / K)
         scores[s:e] = -np.sqrt(np.maximum(dd.mean(axis=1), 0.0))
         d2min[s:e] = np.sqrt(np.maximum(dd[:, 0], 0.0))
         d2mean[s:e] = np.sqrt(np.maximum(dd.mean(axis=1), 0.0))
+    # 无效窗只给出拒识状态，不能把占位向量的邻居当成真实分类结果。
+    scores[~valid] = -np.inf
+    d2min[~valid] = d2mean[~valid] = np.inf
+    probs[~valid] = 0.0
     top1 = np.argmax(probs, axis=1)
     # 次优（top2）
     Ptmp = probs.copy()
@@ -202,11 +240,12 @@ def predict_deploy(model: dict, Xall: np.ndarray, batch: int = 512):
         "probs": probs,
         "top1_index": top1,
         "top2_index": top2,
-        "top1_label": [classes[int(i)] for i in top1],
-        "top2_label": [classes[int(i)] for i in top2],
+        "top1_label": [classes[int(i)] if ok else "" for i, ok in zip(top1, valid)],
+        "top2_label": [classes[int(i)] if ok else "" for i, ok in zip(top2, valid)],
         "confidence": probs[np.arange(n), top1],
         "score": scores,
-        "accepted": scores >= thr,
+        "accepted": valid & (scores >= thr),
+        "valid": valid,
         "threshold": thr,
         "d2_min": d2min,
         "d2_topk_mean": d2mean,
