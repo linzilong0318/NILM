@@ -11,6 +11,7 @@ __pycache__/
 # Generated experiment artifacts & C build outputs
 artifacts/
 edge_mcu/build/
+edge_mcu_static/build/
 
 # OS / IDE
 .DS_Store
